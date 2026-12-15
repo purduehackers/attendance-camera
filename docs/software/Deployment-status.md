@@ -1,4 +1,67 @@
-# Deployment handoff — November 9, 2026
+# Deployment status — December 14, 2026
+
+[Live camera](https://attendance.purduehackers.com/live) opens the annotated stream.
+[Dashboard](https://attendance.purduehackers.com/) manages sessions and calibration.
+Both use Purdue Hackers ID with organizer or admin access. An active session is
+optional for the live view. Without a session, crossings appear briefly on screen
+and do not change stored attendance totals.
+
+At the evening check the Pi was offline and the worker flagged the active
+session for reconciliation. Verify the headcount before relying on occupancy.
+The existing production path uses reverse SSH to loopback port 18554, the
+Python worker, Rust bridge, Redis and Vercel. The Pi preview is at
+`http://<PI_TAILSCALE_IP>:8889/cam/` on the tailnet when online.
+
+The [Bun gateway](Gateway.md) is enabled privately on phack.sh. Both paths
+export [Prometheus metrics](Metrics.md). Private TLS, synthetic streaming and
+a real Prometheus scrape passed. Shared Caddy, DNS and the Pi remain unchanged.
+
+The deployed worker uses four concurrent single-threaded ONNX calls at a
+90 fps ceiling. One tracker consumes results in camera order. The
+[server replays](Head-detection.md#vga-at-90-fps) passed at VGA90 and
+1080p30. The Pi stayed offline and still needs the [capture switch](Install.md#higher-frame-rates).
+Turning it on alone resumes the previous 1080p30 profile.
+
+The restart preserved every row of the calibration, active session and
+minute tables. Both private metrics sockets reported a healthy worker.
+To roll back, restore `src/attendance_camera/{capture,config,runtime}.py`,
+`pyproject.toml`, `uv.lock` and `local/server.toml` from
+`local/head-backups/20261215T045655Z-parallel90` on the server, then restart
+only `attendance-server`. The old worker ignores `inference.py`. Keep the
+live database. The preceding 30 fps backup is `20261215T035041Z-fps`.
+
+## Earlier on-camera checks
+
+The worker uses [the single-pass head profile](../../install/head-live.example.toml).
+The installed boundary is horizontal at 53.68% of frame height. A head moving down
+enters, and a head moving up exits. The operator confirmed the order of one
+round trip and a replay counted one exit followed by one entry. The Pi sends
+1080p30. The server downsizes to 720p and processes 30 frames per second.
+A 30-second check received 901 distinct frames through the bridge with no
+skipped frames at the detector. The live page reports input, model and view
+rates separately. Group accuracy and other lighting still need measurement.
+
+The live viewer with separate rates is `dpl_5MbHppa6Vw5HcUGCqx3Wh3jYRMqV`.
+To revert only the first-observation tracking change, restore the two Python
+files in `local/head-backups/20261215T002649Z` and restart the worker.
+The rollback for the 30 fps profile is the 12 fps backup at
+`local/head-backups/20261215T001535Z`. Its matching web deployment is
+`dpl_DvQUHFi11dW8LC3XxH1NtzLL7Bvn`. Restore only source, config and binary
+from that snapshot as described below. Keep the live SQLite database.
+
+The pre-change source, service binary, configuration, and SQLite snapshot are in
+`local/head-backups/20261215T000318Z` on the PH server. To roll back the server,
+stop both user services, restore the paths listed in its `files.json`, and start
+both services again. The old calibration has its own key. Preserve the current
+database to retain any newer sessions. The previous web release is
+`dpl_HYsqFwm7aaUYsbSk5VVnrdxZi9bh`.
+
+## Historical notes
+
+The November work below describes earlier approaches. The Pi publisher was never
+needed for the current deployment. Keep the existing SSH tunnel in service.
+
+## November 9 handoff (historical)
 
 The authenticated dashboard is live at **https://attendance.purduehackers.com**. Sign in with Purdue Hackers ID; only the signed `organizer` or `admin` role is accepted. Sessions expire after one hour. The Vercel project is `attendance-camera` in the `purdue-hackers` team and deploys from this repository's `main` branch.
 
@@ -21,7 +84,7 @@ The old generated `local/redis-attendance.acl` is superseded; do not append it.
 Short-lived authentication state uses expiring `attendance:v1:auth:*` keys.
 Video and control messages continue to use transient Pub/Sub.
 
-## Remaining: install the Pi publisher
+## Historical alternative — Pi publisher
 
 The Pi still provides its H.264 1920×1080 30 fps feed, but SSH closes before authentication. An earlier shell also reported an I/O error. The new publisher cannot be installed until shell access is restored.
 

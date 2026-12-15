@@ -17,3 +17,9 @@ pyproject.toml
 
 web/node_modules
 web/.astro
+gateway
+output
+result.json
+build
+*.log
+*.gcode

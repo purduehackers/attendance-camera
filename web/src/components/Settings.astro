@@ -1,0 +1,37 @@
+---
+import { X, ArrowUpDown, RotateCcw } from '@lucide/astro';
+const inputs = [
+  ['position', 'Line position',10,90], ['deadband', 'Buffer',.5,15],
+  ['x_min', 'Left',0,90], ['x_max','Right',10,100],
+  ['y_min', 'Top',0,90], ['y_max','Bottom',10,100],
+] as const;
+---
+<dialog id="camera" aria-labelledby="settings-title">
+  <form id="calibration-form">
+    <div class="row"><h2 id="settings-title">Camera settings</h2><button type="button" class="plain icon" data-close aria-label="Close settings"><X/></button></div>
+    <p id="diagnostics" class="muted"></p>
+    <div id="editor">
+      <canvas id="sample" width="960" height="540" aria-label="Doorway preview"></canvas>
+      <div id="region">
+        <div id="guide"></div>
+        {['nw','ne','sw','se','line'].map(c => <span class="handle" data-handle={c}></span>)}
+        <span id="enter-arrow"></span>
+      </div>
+    </div>
+    <p class="muted" id="edit-help">Drag the corners around the doorway and move the center line to the threshold.</p>
+    <fieldset id="calibration-fields">
+      <div class="row presets">
+        <select id="axis" aria-label="Line direction"><option value="y">Horizontal line</option><option value="x">Vertical line</option></select>
+        <button id="reverse" class="btn" type="button"><ArrowUpDown/><span>Reverse direction</span></button>
+        <button type="button" id="reset" aria-label="Reset changes" title="Reset changes" class="plain icon"><RotateCcw/></button>
+      </div>
+      <details class="precise">
+        <summary>Precise adjustments (%)</summary>
+        <div class="fields">{inputs.map(([id,label,min,max]) => <label>{label}<input id={id} type="number" step="any" min={min} max={max} required/></label>)}</div>
+      </details>
+    </fieldset>
+    <p id="calibration-warning" class="message" hidden>Changing the boundary during a session will require a new headcount.</p>
+    <p id="calibration-error" class="error" role="alert" hidden></p>
+    <div class="buttons"><button class="btn" type="button" data-close>Cancel</button><button class="primary btn" id="save" type="submit">Save boundary</button></div>
+  </form>
+</dialog>

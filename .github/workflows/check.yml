@@ -3,13 +3,10 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  transport:
+  gateway:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
       - uses: astral-sh/setup-uv@v7
         with:
           version: '0.13.7'
@@ -19,8 +16,22 @@ jobs:
       - run: bun install --cwd web --frozen-lockfile
       - run: bun test web/tests
       - run: bun run --cwd web build
+      - run: bun install --cwd gateway --frozen-lockfile --ignore-scripts
+      - run: bun run --cwd gateway check
+      - run: uv sync --locked --no-dev
+      - run: DEMO_WORKER_BIN="$PWD/.venv/bin/attendance-server" uv run scripts/test_gateway.py
       - name: Verify committed dashboard assets
         run: git diff --exit-code -- web/built && test -z "$(git ls-files --others --exclude-standard web/built)"
+  legacy-transport:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: '0.13.7'
       - run: sudo apt-get update && sudo apt-get install -y redis-server
       - run: cargo fmt --check
       - run: cargo clippy --locked --all-targets -- -D warnings
@@ -36,7 +47,7 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_config.py -v
       - run: python scripts/check_artifacts.py
-      - run: bash -n install/install.sh
+      - run: bash -n install/install.sh && bash -n scripts/camera-profile.sh
       - name: Check Python syntax without importing Fusion
         run: |
           python - <<'PY'
@@ -56,4 +67,4 @@ jobs:
           version: '0.13.7'
       - run: uv sync --locked
       - run: uv run pytest -q
-      - run: uv run ruff check src/attendance_camera tests/test_counting.py tests/test_store.py tests/test_server.py tests/test_vision.py
+      - run: uv run ruff check src tests scripts/benchmark_pipeline.py

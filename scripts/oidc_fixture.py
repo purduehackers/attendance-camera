@@ -80,6 +80,10 @@ class Identity(BaseHTTPRequestHandler):
         overrides = {"wrong-nonce": {"nonce": "wrong"}, "wrong-audience": {"aud": "other-app"},
                      "wrong-issuer": {"iss": "https://wrong.example"}, "expired": {"exp": now - 60},
                      "wrong-hash": {"at_hash": "wrong"}}
+        if scenario.startswith("wrong-") or scenario == "expired":
+            claims["roles"] = ["organizer"]
+        if scenario == "short-lived":
+            claims.update(roles=["organizer"], exp=now + 3)
         claims.update(overrides.get(scenario, {}))
         key = Ed25519PrivateKey.generate() if scenario == "wrong-signature" else self.key
         self.reply({"access_token": access, "token_type": "Bearer", "expires_in": 3600,

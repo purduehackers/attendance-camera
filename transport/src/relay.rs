@@ -68,6 +68,7 @@ pub async fn router() -> Result<Router> {
     Ok(Router::new()
         .route("/healthz", get(|| async { "ok" }))
         .route("/ingest", get(ingest))
+        .route("/api/live", get(live))
         .route("/api/auth/login", get(login))
         .route("/api/auth/callback/purduehackers", get(callback))
         .route("/api/auth/logout", post(logout))
@@ -143,6 +144,9 @@ async fn authorize(mut state: Relay, request: HttpRequest, next: Next) -> Respon
             .await
         {
             Ok(true) => {}
+            Ok(false) if matches!(path, "/live" | "/live/") => {
+                return Redirect::to("/login?next=live").into_response();
+            }
             Ok(false) if path == "/" => return Redirect::to("/login").into_response(),
             Ok(false) => return error(StatusCode::UNAUTHORIZED, "Sign in with Purdue Hackers ID."),
             Err(_) => {
@@ -156,8 +160,12 @@ async fn authorize(mut state: Relay, request: HttpRequest, next: Next) -> Respon
     next.run(request).await
 }
 
-async fn login(State(mut state): State<Relay>) -> Response {
-    match state.auth.login(&mut state.connection).await {
+async fn login(State(mut state): State<Relay>, uri: axum::http::Uri) -> Response {
+    match state
+        .auth
+        .login(&mut state.connection, uri.query() == Some("next=live"))
+        .await
+    {
         Ok(response) => response,
         Err(_) => Redirect::to("/login?reason=unavailable").into_response(),
     }
@@ -185,6 +193,52 @@ async fn logout(State(mut state): State<Relay>, headers: HeaderMap) -> Response 
 }
 
 static WEB: include_dir::Dir<'_> = include_dir::include_dir!("$CARGO_MANIFEST_DIR/web/built");
+
+async fn live(State(state): State<Relay>, headers: HeaderMap, ws: WebSocketUpgrade) -> Response {
+    if headers
+        .get(header::ORIGIN)
+        .is_none_or(|v| v != state.origin.as_str())
+    {
+        return error(StatusCode::FORBIDDEN, "Use the attendance dashboard.");
+    }
+    ws.max_message_size(128)
+        .max_frame_size(128)
+        .on_upgrade(move |socket| async move {
+            let _ = timeout(state.lifetime, watch(state, headers, socket)).await;
+        })
+}
+
+async fn watch(mut state: Relay, headers: HeaderMap, mut socket: WebSocket) -> Result<()> {
+    let mut sub = state.client.get_async_pubsub().await?;
+    sub.subscribe(format!("{}:frames", state.namespace)).await?;
+    let mut messages = sub.on_message();
+    let mut lease = tokio::time::interval(Duration::from_secs(3));
+    loop {
+        tokio::select! {
+            _ = lease.tick() => {
+                if !state.auth.authenticated(&headers, &mut state.connection).await? {
+                    socket.send(Message::Text("expired".into())).await?;
+                    return Ok(());
+                }
+                let _: usize = redis::cmd("PUBLISH")
+                    .arg(format!("{}:watch",state.namespace)).arg("live")
+                    .query_async(&mut state.connection).await?;
+            }
+            incoming = socket.recv() => match incoming {
+                Some(Ok(Message::Ping(_) | Message::Pong(_))) => {}
+                _ => return Ok(()),
+            },
+            message = messages.next() => {
+                let Some(message) = message else { return Ok(()) };
+                let bytes = message.get_payload_bytes();
+                if crate::live::frame(bytes).is_some() {
+                    timeout(Duration::from_secs(1),
+                        socket.send(Message::Binary(Bytes::copy_from_slice(bytes)))).await??;
+                }
+            }
+        }
+    }
+}
 
 async fn ingest(State(state): State<Relay>, ws: WebSocketUpgrade) -> Response {
     ws.max_message_size(MAX_FRAME)
@@ -254,6 +308,7 @@ async fn api(State(state): State<Relay>, request: HttpRequest) -> Response {
     if method == "GET" || method == "HEAD" {
         let asset = match path.as_str() {
             "/" => "index.html",
+            "/live" | "/live/" => "live/index.html",
             "/login" => "login/index.html",
             other if other.starts_with("/_astro/") => &other[1..],
             _ => "",
@@ -265,6 +320,8 @@ async fn api(State(state): State<Relay>, request: HttpRequest) -> Response {
                 "text/css; charset=utf-8"
             } else if asset.ends_with(".js") {
                 "text/javascript; charset=utf-8"
+            } else if asset.ends_with(".woff2") {
+                "font/woff2"
             } else {
                 "application/octet-stream"
             };

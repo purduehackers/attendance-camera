@@ -1,23 +1,47 @@
-# Video transport and public dashboard
+# Video transport and organizer dashboard
 
-The Rust transport connects the Pi to the PH counting service through Vercel and the existing PH Redis server. The organizer dashboard is intended for `https://attendance.purduehackers.com`. It uses Purdue Hackers ID and requires a verified `organizer` or `admin` role; camera publishing uses a separate token.
+This is the legacy route still serving the public hostname. The [two-process
+gateway](Gateway.md) is staged privately. [Prometheus metrics](Metrics.md)
+are available on both paths.
+
+The live feed uses the Pi's existing reverse SSH tunnel. Only the PH server
+decodes the incoming RTSP stream for detection. Authenticated viewers share
+the processed frames. The Mac is optional.
 
 ```mermaid
 flowchart LR
-  Pi[Pi: H.264 camera] -->|WSS, stream copy| Relay[Vercel: Rust relay]
-  Relay -->|TLS Pub/Sub| Redis[Shared PH Redis]
-  Redis --> Bridge[PH: Rust bridge]
-  Bridge -->|loopback MPEG-TS| Worker[PH: Python + ONNX counting]
-  Browser[Organizer browser] <-->|authenticated HTTPS| Relay
-  Bridge <-->|loopback API| Worker
-  Worker --> Counts[(SQLite aggregate counts)]
+  Pi[Pi / MediaMTX] -->|RTSP over SSH| Worker[PH server / Python + ONNX]
+  Worker -->|Session totals| DB[(SQLite)]
+  Worker <-->|Loopback HTTP| Bridge[PH server / Rust bridge]
+  Bridge <-->|Frames and commands| Redis[PH Redis Pub/Sub]
+  Redis <--> Relay[Vercel / Rust relay]
+  Relay <-->|Authenticated WebSocket| Viewer[Live camera page]
+  Relay <-->|HTTPS| Dashboard[Attendance dashboard]
+  Relay <--> ID[Purdue Hackers ID]
 ```
 
-Rust owns the transport, reconnect buffering, authentication and HTTP relay. The counting worker continues to use native ONNX Runtime and OpenCV through Python. Moving those calls to Rust would not inherently accelerate model inference. No throughput improvement is claimed without measurement.
+The browser opens `/api/live` on the same origin. The relay checks the organizer
+session on connection and every three seconds, and renews a seven-second viewer
+lease on the `:watch` channel. While a lease exists, the bridge asks the private
+worker for `/internal/frame?after=N&wait=1`. The worker waits for the next frame
+for up to 250 ms. It returns 204 for unchanged frames and
+503 for unavailable video. Each new message on `:frames` carries a JSON line
+with normalized boxes, calibration, transient crossing feedback and capture time,
+followed by the corresponding JPEG. Frames older than two seconds are discarded.
+The browser redraws the optional overlays and replaces pending frames when slow.
+The socket rotates after four minutes. An annotated snapshot fallback is labeled
+separately. Hidden tabs disconnect and clear their image.
+
+The server analyzes frames continuously. It encodes JPEGs only on demand.
+The December 14 scene averaged about 74 KB per frame at 720p, or about 18 Mbps
+per active live viewer. Use the dashboard snapshot for longer idle monitoring.
+
+The remainder describes service configuration and the optional Pi publisher
+transport. That alternative is inactive on the mounted camera.
 
 ## What is stored
 
-The Pi remuxes H.264 into MPEG-TS with FFmpeg `-c:v copy`; it does not re-encode. Compressed video travels through Vercel and the shared PH Redis instance. For video and control, Redis **Pub/Sub only** is used: no video keys, streams, lists or recordings are created. Pub/Sub payloads are not included in Redis snapshots. The Pi retains at most two seconds / 4 MiB of unacknowledged compressed data in RAM. The bridge and decoder have bounded live buffers. Preview JPEGs travel through the authenticated dashboard API and are not saved by the application. Aggregate session data stays in the existing PH SQLite database. Authentication uses expiring Redis keys: ten-minute login state (PKCE verifier, nonce and hashed browser binding), one-hour opaque sessions (hashed key, authorization marker only), and a one-minute login rate counter. Provider tokens and profile details are not retained.
+With the optional publisher, the Pi remuxes H.264 into MPEG-TS with FFmpeg `-c:v copy`; it does not re-encode. Compressed video travels through Vercel and the shared PH Redis instance. For video and control, Redis **Pub/Sub only** is used: no video keys, streams, lists or recordings are created. Pub/Sub payloads are not included in Redis snapshots. The Pi retains at most two seconds / 4 MiB of unacknowledged compressed data in RAM. The bridge and decoder have bounded live buffers. Preview JPEGs travel through the authenticated dashboard API and are not saved by the application. Aggregate session data stays in the existing PH SQLite database. Authentication uses expiring Redis keys: ten-minute login state (PKCE verifier, nonce and hashed browser binding), one-hour opaque sessions (hashed key, authorization marker only), and a one-minute login rate counter. Provider tokens and profile details are not retained.
 
 This architecture sends live imagery through Vercel. It is not an entirely local video path. Application logs contain neither frames nor credentials; no recording/upload/archive endpoints are provided.
 
@@ -66,7 +90,7 @@ systemctl --user daemon-reload
 systemctl --user enable --now attendance-bridge
 ```
 
-The bridge listens only on `127.0.0.1:18555`. The worker API stays on `127.0.0.1:8000`. After the new live transport is verified, set `ATTENDANCE_CAMERA_URL=http://127.0.0.1:18555/cam.ts` in the worker's private environment and restart `attendance-server`. No Caddy route or additional public server listener is required.
+The bridge listens only on `127.0.0.1:18555`. The worker API stays on `127.0.0.1:8000`. Only when intentionally switching to the optional publisher, set `ATTENDANCE_CAMERA_URL=http://127.0.0.1:18555/cam.ts` in the worker's private environment and restart `attendance-server`. No Caddy route or additional public server listener is required.
 
 ## Pi publisher service
 

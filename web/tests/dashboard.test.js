@@ -1,96 +1,120 @@
 import {expect, test} from 'bun:test';
 import {readFileSync} from 'node:fs';
 import {createContext, runInContext} from 'node:vm';
+import {changes, minutes, peak, series} from '../src/scripts/report.js';
 
-const source = readFileSync(new URL('../src/scripts/dashboard.js', import.meta.url), 'utf8');
-const settle = async () => { for (let i = 0; i < 30; i++) await Promise.resolve(); };
+const header = 'session_id,minute,incoming,outgoing,correction,occupancy\r\n';
 
-function dashboard() {
-  const elements = new Map(), listeners = new Map(), revoked = [];
-  const element = id => {
-    if (!elements.has(id)) elements.set(id, {
-      textContent: '', hidden: false, handlers: {},
-      addEventListener(name, callback) { this.handlers[name] = callback; },
-      setAttribute(name, value) { this[name] = value; },
-      removeAttribute(name) { delete this[name]; },
-      replaceChildren() {}, append() {},
+test('CSV is scoped to the requested session and includes corrections', () => {
+  const csv = header + 'abc,120,8,2,-1,6\r\n';
+  expect(minutes(csv,'abc')).toEqual([{time:120,incoming:8,outgoing:2,correction:-1,occupancy:6}]);
+  expect(minutes(header,'abc')).toEqual([]);
+  expect(()=>minutes(csv,'def')).toThrow();
+  expect(()=>minutes(header+'abc,120,8,2,-1,NaN','abc')).toThrow();
+  expect(()=>minutes('<html>Login</html>','abc')).toThrow();
+});
+
+test('sparse minutes carry the last estimate into a clipped range and preserve live totals', () => {
+  const s = {started_at:65,baseline:3,occupancy:7};
+  const rows = minutes(header+'abc,120,8,2,-1,8\nabc,780,0,2,0,6\n','abc');
+  expect(peak(s,rows)).toBe(8);
+  expect(series(s,rows,1,4200)).toEqual([
+    {time:600,value:8},{time:840,value:6,correction:0},{time:4200,value:7,correction:0}
+  ]);
+  expect(series({...s,ended_at:900},rows,0,4200).at(-1).time).toBe(900);
+  expect(peak({...s,baseline:14},rows)).toBe(14);
+  expect(peak({...s,occupancy:12},[])).toBe(12);
+});
+
+test('new sessions and corrections have honest time and count labels', () => {
+  const s = {started_at:65,baseline:1,occupancy:1};
+  expect(series(s,[],0,65).length).toBe(2);
+  const a = {incoming:1,outgoing:4,correction:3};
+  expect(changes(a,a,720)).toEqual([]);
+  const events = changes(a,{incoming:3,outgoing:5,correction:1},720,false);
+  expect(events.map(e=>e.label)).toEqual(['Entered × 2','Exited','Correction -2']);
+  expect(events.every(e=>e.time===720 && !e.precise)).toBe(true);
+});
+
+// Simulate the monitor in isolation. No real connection, camera or user session.
+function monitor() {
+  const elements = new Map(), listeners = {}, rendered = [], events = [];
+  const get = id => {
+    if (id==='session' || id==='sample' || id==='camera') return null;
+    if (!elements.has(id)) elements.set(id,{
+      hidden:false, parentElement:{style:{}},
+      getContext:()=>({resetTransform(){},clearRect(){},drawImage(image){rendered.push(image);},scale(){}}),
+      getAttribute:()=> 'false',setAttribute(){},toggleAttribute(){},removeAttribute(){},
+      dispatchEvent(e){events.push(e.detail);},
     });
     return elements.get(id);
   };
-  const status = {fresh: true, calibrated: true, calibration: {axis: 'y', inside: 'positive'}};
-  const replies = {
-    '/api/status': () => Response.json(status),
-    '/api/sessions': () => Response.json([]),
-    '/api/preview.jpg': () => new Response('jpeg', {headers: {'Content-Type': 'image/jpeg'}}),
-  };
-  let urlId = 0, decode = async () => {};
-  const context = createContext({
-    document: {hidden: false, getElementById: element, createElement: element,
-      addEventListener: (name, callback) => listeners.set(name, callback)},
-    fetch: async path => replies[path](),
-    location: {assign: path => { context.redirect = path; }},
-    Image: class { decode() { return decode(); } },
-    URL: {createObjectURL: () => `blob:${++urlId}`, revokeObjectURL: url => revoked.push(url)},
-    AbortController, setTimeout: () => 1, clearTimeout() {},
+  const env = createContext({
+    document:{hidden:false,getElementById:get,addEventListener:(name,callback)=>{listeners[name]=callback;}},
+    location:{href:'https://example.org/',replace:path=>{env.redirect=path;}},
+    window:{addEventListener(){}}, CustomEvent:class {constructor(_,data){this.detail=data.detail;}},
+    AbortController,URL,TextDecoder,Blob,performance:{now:()=>5000},
+    setTimeout(){},clearTimeout(){},setInterval(){},
+    WebSocket:class {constructor(){env.socket=this;}close(){}},
+    fetch:async()=>new Response('image',{status:200}),createImageBitmap:async()=>({close(){}}),
   });
-  runInContext(source, context);
-  return {context, element, replies, revoked, listeners, setDecode: callback => { decode = callback; }};
+  const source = readFileSync(new URL('../src/scripts/live.js',import.meta.url),'utf8');
+  runInContext(source.replaceAll('export function','function'),env);
+  return {env,get,listeners,rendered,events};
 }
 
-test('the preview starts without a click, reports a lost frame, then recovers', async () => {
-  const {context, element, replies, revoked} = dashboard();
-  await settle();
-  expect(element('preview').src).toBe('blob:1');
-  expect(element('preview').hidden).toBe(false);
-  replies['/api/preview.jpg'] = () => new Response('', {status: 503});
-  await context.preview();
-  expect(element('preview').src).toBeUndefined();
-  expect(element('preview').hidden).toBe(true);
-  expect(element('preview-status').textContent).toContain('Reconnecting');
-  expect(revoked).toContain('blob:1');
-  replies['/api/preview.jpg'] = () => new Response('jpeg', {headers: {'Content-Type': 'image/jpeg'}});
-  await context.preview();
-  expect(element('preview').hidden).toBe(false);
-  expect(element('preview-status').textContent).toBe('Live camera preview');
+test('the viewer connects automatically, clears stale frames, and recovers', async () => {
+  const {env,get,rendered}=monitor();
+  expect(env.socket).toBeDefined();
+  await env.checkFeed();
+  expect(rendered).toHaveLength(1);
+  expect(get('source').textContent).toBe('Snapshots');
+  env.fetch=async()=>new Response(null,{status:503});
+  await env.checkFeed();
+  expect(get('waiting').hidden).toBe(false);
+  env.fetch=async()=>new Response('image');
+  await env.checkFeed();
+  expect(get('waiting').hidden).toBe(true);
 });
 
-test('successful polling clears its own error without hiding a failed action', async () => {
-  const {context, element, replies} = dashboard();
-  await settle();
-  const healthy = replies['/api/status'];
-  replies['/api/status'] = () => Response.json({detail: 'Disconnected'}, {status: 503});
-  await context.refresh();
-  expect(element('error').textContent).toBe('Disconnected');
-  replies['/api/action'] = () => Response.json({detail: 'Calibration rejected'}, {status: 422});
-  await context.change('/api/action', 'PUT', {});
-  replies['/api/status'] = healthy;
-  await context.refresh();
-  expect(element('connection').textContent).toBe('Camera connected');
-  expect(element('error').textContent).toBe('Calibration rejected');
-  replies['/api/action'] = () => Response.json({ok: true});
-  await context.change('/api/action', 'PUT', {});
-  expect(element('error').hidden).toBe(true);
+test('hiding the page during snapshot decode discards the pending frame', async () => {
+  const {env,listeners,rendered}=monitor();
+  let closed=false;
+  env.createImageBitmap=async()=>{
+    env.document.hidden=true;
+    listeners.visibilitychange();
+    return {close(){closed=true;}};
+  };
+  await env.checkFeed();
+  expect(closed).toBe(true);
+  expect(rendered).toHaveLength(0);
 });
 
-test('hiding the preview while a frame decodes discards the pending frame', async () => {
-  const {context, element, revoked, setDecode} = dashboard();
-  await settle();
-  let finish;
-  setDecode(() => new Promise(resolve => { finish = resolve; }));
-  const pending = context.preview();
-  await settle();
-  element('preview-toggle').handlers.click();
-  finish(); await pending;
-  expect(element('preview-wrap').hidden).toBe(true);
-  expect(element('preview').src).toBeUndefined();
-  expect(revoked).toEqual(['blob:1', 'blob:2']);
+test('expired preview credentials return to sign-in',async()=>{
+  const {env}=monitor();
+  env.fetch=async()=>new Response(null,{status:401});
+  await env.checkFeed();
+  expect(env.redirect).toBe('/login');
 });
 
-test('preview authentication expiry redirects to sign-in and clears the image', async () => {
-  const {context, element, replies} = dashboard();
-  await settle();
-  replies['/api/preview.jpg'] = () => new Response('', {status: 401});
-  await context.preview();
-  expect(context.redirect).toBe('/login');
-  expect(element('preview').src).toBeUndefined();
+test('a crossing indicator held over multiple frames produces only one preview event',()=>{
+  const {env,events}=monitor();
+  const info={boxes:[],calibrated:true,calibration:{axis:'y'},crossing:[1,0]};
+  for (const crossing of [[1,0],[1,0],null,[0,1]]) env.display({close(){}},{...info,crossing});
+  expect(events).toEqual([[1,0],[0,1]]);
+});
+
+test('VGA and HD frames keep their aspect ratio in both viewers', () => {
+  const {env,get}=monitor();
+  const video=get('video'), sample=get('test-sample');
+  env.document.getElementById=id => id === 'sample' ? sample : get(id);
+  const info={boxes:[],calibrated:true,calibration:{axis:'y'}};
+  for (const [width,height] of [[640,480],[1280,720]]) {
+    env.display({width,height,close(){}},info);
+    env.drawSample();
+    for (const target of [video,sample]) {
+      expect([target.width,target.height]).toEqual([width,height]);
+      expect(target.parentElement.style.aspectRatio).toBe(width+' / '+height);
+    }
+  }
 });

@@ -43,11 +43,29 @@ pub async fn run() -> Result<()> {
         .route("/healthz", get(|| async { "ok" }))
         .with_state(video.clone());
     let listener = tokio::net::TcpListener::bind(address).await?;
+    let metrics = crate::metrics::StreamStats::default();
+    if let Some(path) = std::env::var_os("ATTENDANCE_METRICS_SOCKET") {
+        let (stats, backend, token) = (metrics.clone(), backend.clone(), token.clone());
+        // A permissions or socket failure must not take down the video bridge.
+        tokio::spawn(async move {
+            if let Err(error) = crate::metrics::serve(path.into(), stats, backend, token).await {
+                eprintln!("Attendance metrics listener stopped: {error}");
+            }
+        });
+    }
     let video_task = tokio::spawn(video_loop(client.clone(), prefix.clone(), video));
+    let live_task = tokio::spawn(crate::live::publish(
+        client.clone(),
+        prefix.clone(),
+        backend.clone(),
+        token.clone(),
+        metrics,
+    ));
     let rpc_task = tokio::spawn(request_loop(client, prefix, backend, token));
     tokio::select! {
         result = axum::serve(listener, app) => { result?; },
         result = video_task => { result??; },
+        result = live_task => { result??; },
         result = rpc_task => { result??; },
         _ = tokio::signal::ctrl_c() => {},
     }
@@ -166,7 +184,9 @@ async fn request_loop(
                             .await
                             .unwrap_or_else(|_| unavailable("Attendance worker is unavailable."))
                     };
-                    cache.push_back((request.id, now_ms(), reply.clone()));
+                    if request.method != "GET" {
+                        cache.push_back((request.id, now_ms(), reply.clone()));
+                    }
                     reply
                 };
                 let _: usize = timeout(

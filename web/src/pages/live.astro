@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Monitor from '../components/Monitor.astro';
+---
+<Layout title="Live camera" authenticated focus>
+  <div class="row heading"><h1>Live camera</h1><span id="session" class="muted" role="status"></span></div>
+  <Monitor/>
+</Layout>
+<script>
+  import '../scripts/live.js';
+</script>

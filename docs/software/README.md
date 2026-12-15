@@ -6,6 +6,10 @@ MediaMTX on the Pi provides the camera feed. A separate Python server performs l
 
 ## Contents
 
+- [Server gateway and architecture](./Gateway.md)
+- [Head detection and benchmarks](./Head-detection.md)
+- [Prometheus metrics](./Metrics.md)
+- [Deployment status](./Deployment-status.md)
 - [Setup](./Setup.md)
 - [Install](./Install.md)
 - [Local Development](./LocalDevelopment.md)

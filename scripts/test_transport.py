@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["httpx>=0.28,<1", "websockets>=15,<17", "redis>=6,<8", "pyjwt[crypto]>=2.10,<3"]
+# dependencies = ["httpx>=0.28,<1", "websockets>=15,<17", "redis>=6,<8", "pyjwt[crypto]>=2.10,<3", "prometheus-client>=0.21,<1"]
 # ///
 """Exercise real Redis + two Rust relay processes + bridge, without camera footage.
 
@@ -10,7 +10,7 @@ Requires redis-server on PATH. Creates isolated processes/ports and deletes test
 import asyncio
 import base64
 from contextlib import ExitStack
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
@@ -25,47 +25,12 @@ import uuid
 from urllib.parse import parse_qs, urlsplit, urlencode
 
 import httpx
+from prometheus_client.parser import text_string_to_metric_families
 import redis.asyncio as redis
 from websockets.asyncio.client import connect
 from websockets.exceptions import ConnectionClosed, InvalidStatus
 from oidc_fixture import Identity
-
-
-def port():
-    with socket.socket() as sock:
-        sock.bind(("127.0.0.1", 0))
-        return sock.getsockname()[1]
-
-
-class Backend(BaseHTTPRequestHandler):
-    mutations = 0
-
-    def log_message(self, *_):
-        pass
-
-    def do_GET(self):
-        body = json.dumps({"source": "fixture", "path": self.path}).encode()
-        self.send_response(200)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
-
-    def do_POST(self):
-        self.rfile.read(int(self.headers.get("Content-Length", 0)))
-        Backend.mutations += 1
-        self.do_GET()
-
-
-async def wait_ready(http, url):
-    for _ in range(100):
-        try:
-            if (await http.get(url + "/healthz")).status_code == 200:
-                return
-        except httpx.TransportError:
-            pass
-        await asyncio.sleep(0.05)
-    raise AssertionError(f"Service failed to start: {url}")
+from worker_fixture import Backend, port, wait_ready
 
 
 async def check(stack, directory):
@@ -110,19 +75,60 @@ async def check(stack, directory):
            "PH_ID_ISSUER": Identity.issuer,
            "RELAY_SESSION_SECONDS": "3", "PUBLIC_ORIGIN": f"http://127.0.0.1:{a_port}"}
     await asyncio.sleep(0.15)
-    spawn(["target/debug/attendance-bridge"], env)
+    metrics_socket = Path(directory) / "m.sock"
+    with socket.socket(socket.AF_UNIX) as stale:
+        stale.bind(str(metrics_socket))
+    spawn(["target/debug/attendance-bridge"], {**env, "ATTENDANCE_METRICS_SOCKET": str(metrics_socket)})
     for number in (a_port, b_port):
         spawn(["target/debug/relay"], {**env, "RELAY_BIND": f"127.0.0.1:{number}"})
     a, b, bridge = [f"http://127.0.0.1:{p}" for p in (a_port, b_port, bridge_port)]
     async with httpx.AsyncClient(timeout=5) as http:
         await asyncio.gather(*(wait_ready(http, url) for url in (a, b, bridge)))
+        assert (await http.get(bridge + "/metrics")).status_code == 404
+        transport = httpx.AsyncHTTPTransport(uds=str(metrics_socket))
+
+        async def scrape():
+            async with httpx.AsyncClient(transport=transport) as client:
+                result = await client.get("http://localhost/metrics")
+            assert result.status_code == 200
+            assert "text/plain; version=0.0.4" in result.headers["content-type"]
+            assert all(s not in result.text for s in [token, "sensitive-camera-url", "private-id"])
+            samples = [sample for family in text_string_to_metric_families(result.text)
+                       for sample in family.samples]
+            assert samples and all(not s.labels for s in samples)
+            return {s.name: s.value for s in samples}
+
+        values = await scrape()
+        assert metrics_socket.stat().st_mode & 0o777 == 0o660
+        assert values["attendance_worker_up"] == values["attendance_camera_fresh"] == 1
+        assert values["attendance_camera_frames_processed_total"] == 120
+        assert values["attendance_camera_inference_seconds"] == 0.0205
+        assert values["attendance_stream_frames_published_total"] == 0
+        assert values["attendance_session_active"] == 0
+        assert "attendance_session_occupancy" not in values
+        Backend.session = dict(occupancy=11, incoming=7, outgoing=3,
+                               needs_reconciliation=True, id="private-id")
+        Backend.fresh = False
+        values = await scrape()
+        assert values["attendance_camera_fresh"] == 0
+        assert "attendance_camera_detections" not in values
+        assert "attendance_camera_inference_seconds" not in values
+        assert values["attendance_session_occupancy"] == 11
+        assert values["attendance_session_needs_reconciliation"] == 1
+        Backend.available = False
+        values = await scrape()
+        assert values["attendance_worker_up"] == 0 and "attendance_camera_fresh" not in values
+        Backend.available = Backend.fresh = True
+        Backend.session = None
         assert (await http.get(a + "/api/status")).status_code == 401
         assert (await http.get(a + "/api/status", auth=("organizer", token))).status_code == 401
         assert (await http.get(a + "/")).headers["location"] == "/login"
         assert (await http.get(a + "/login")).status_code == 200
+        assert (await http.get(a + "/live")).headers["location"] == "/login?next=live"
+        assert (await http.get(a + "/api/live")).status_code == 401
 
-        async def begin(scenario="organizer"):
-            response = await http.get(a + "/api/auth/login")
+        async def begin(scenario="organizer", live=False):
+            response = await http.get(a + "/api/auth/login" + ("?next=live" if live else ""))
             assert response.status_code == 303, response.text
             query = parse_qs(urlsplit(response.headers["location"]).query)
             assert set(query["scope"][0].split()) == {"openid", "profile", "roles"}
@@ -161,6 +167,28 @@ async def check(stack, directory):
         callback = await begin()
         assert (await http.get(callback)).headers["location"] == "/"
         assert (await http.get(a + "/")).status_code == 200
+        callback = await begin(live=True)
+        assert (await http.get(callback)).headers["location"] == "/live"
+        assert (await http.get(a + "/live")).status_code == 200
+        assert (await http.get(a + "/internal/frame")).status_code == 404
+        assert (await http.get(a + "/metrics")).status_code == 404
+        live_url = a.replace("http", "ws") + "/api/live"
+        cookie = {"Cookie": "attendance-session=" + http.cookies.get("attendance-session")}
+        for origin, headers, expected in [(a, {}, 401), ("https://example.com", cookie, 403)]:
+            try:
+                async with connect(live_url, origin=origin, additional_headers=headers):
+                    raise AssertionError("Invalid camera viewer accepted")
+            except InvalidStatus as exc:
+                assert exc.response.status_code == expected
+        async with connect(live_url, origin=a, additional_headers=cookie) as viewer:
+            async with asyncio.timeout(3):
+                first, second = await viewer.recv(), await viewer.recv()
+            assert first != second and first.endswith(b"\xff\xd8fixture\xff\xd9")
+        values = await scrape()
+        assert values["attendance_stream_frames_published_total"] >= 2
+        assert values["attendance_stream_bytes_published_total"] >= len(first) + len(second)
+        print("PASS: private Prometheus scrape, frame counters, worker and session state")
+        print("PASS: authenticated live stream, sign-in return, origin check, distinct frames")
         print("PASS: PKCE, signed organizer/admin roles, state binding, replay protection, invalid token rejection, logout")
         for endpoint in (a, b):
             response = await http.get(endpoint + "/api/status")

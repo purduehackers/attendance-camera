@@ -1,0 +1,11 @@
+# Merge this job into /etc/monitoring/prometheus-scrape-configs.yml after
+# mounting /proj/attendance/sockets at /run/attendance in VictoriaMetrics.
+scrape_configs:
+  - job_name: attendance
+    scrape_interval: 10s
+    scrape_timeout: 5s
+    static_configs:
+      - targets: ['phack.sh']
+        labels:
+          instance: attendance-camera
+          __unix_socket__: /run/attendance/attendance-metrics.sock

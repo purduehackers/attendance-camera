@@ -1,8 +1,12 @@
 # Attendance server
 
-The server reads the Pi's RTSP feed, detects people with YOLOX on the CPU, associates detections with ByteTrack, and counts movement across a calibrated boundary. FastAPI serves the organizer dashboard and API. SQLite stores sessions and per-minute counts.
+The server reads the Pi's RTSP feed, detects heads on the CPU, associates detections with ByteTrack, and counts movement across a calibrated boundary. The legacy YOLOX person detector remains available. FastAPI serves the organizer dashboard and API. SQLite stores sessions and per-minute counts.
 
-The [Rust transport](./Transport.md) adds an authenticated Vercel dashboard and Pi-to-server video path using the existing PH Redis service. It supplies the worker with a loopback MPEG-TS URL. Direct RTSP and the SSH tunnel remain supported for testing and rollback; the worker itself still runs as a systemd user service under `p-attendance`.
+The [Bun gateway](Gateway.md) runs alongside the worker on phack.sh. Both the
+gateway and legacy bridge export [Prometheus metrics](Metrics.md) on private
+sockets. See [deployment status](Deployment-status.md) for the cutover state.
+
+The [Rust transport](./Transport.md) serves the dashboard and [live page](https://attendance.purduehackers.com/live) through Vercel. The PH server receives RTSP via the Pi's SSH tunnel. Redis carries control messages and on-demand previews to signed-in organizers.
 
 The [project proposal](https://app.notion.com/p/309181f3b6ed810da202d23c8989e9c7) calls for rolling occupancy, local computation on PH-owned hardware and no stored personal data. This implementation does not identify people or estimate unique visitors. Someone leaving and returning creates an exit and another entrance.
 
@@ -14,10 +18,14 @@ Use Python 3.12 and uv on the PH server:
 git clone https://github.com/purduehackers/attendance-camera.git
 cd attendance-camera
 uv sync --locked --no-dev
-uv run attendance-server fetch-model
-mkdir -p local
-cp install/server.example.toml local/server.toml
+mkdir -p local/models
+# Install the dynamic ONNX file described in Head-detection.md before starting.
+cp install/head-live.example.toml local/server.toml
 ```
+
+See [head model preparation](Head-detection.md) for the export and expected
+hash. The legacy person profile uses `install/server.example.toml` and
+`uv run attendance-server fetch-model`.
 
 Set `ATTENDANCE_CAMERA_URL` to a reachable RTSP URL, and `ATTENDANCE_TOKEN` to a randomly generated password of at least 24 characters. Put them in a private `local/server.env`, with mode 600; never commit it. The dashboard username is `organizer`. The systemd unit reads that file directly. For an interactive shell, export these variables before running:
 
@@ -92,7 +100,18 @@ A session survives application restart, but is flagged for reconciliation. Disco
 
 ## Models and performance
 
-Default: **YOLOX-Tiny ONNX, 416 × 416**, CPU inference with three threads, processing target 6 fps. The source feed remains 1080p30. A capture thread drains it into one latest-frame slot instead of building an inference backlog.
+The [live head profile](../../install/head-live.example.toml) uses one dynamic
+ONNX detector at 224×128. The PH server downsizes the 1080p30 input to 720p
+and accepts 640×480 directly. Up to four concurrent ONNX calls run with
+one CPU thread each. The 90 fps limit is a ceiling. A single ByteTrack
+instance receives their results in capture order.
+A 46-frame buffer absorbs short bursts with the oldest frames dropped on
+overflow. Preview encoding runs outside the counting lock. Check `captured_frames`,
+`processed_frames` and `skipped_frames` in `/api/status` for throughput.
+See [head detection](./Head-detection.md) for the model
+hash, calibration and single-person replay results.
+
+Legacy/default library configuration: **YOLOX-Tiny ONNX, 416 × 416**, CPU inference with three threads, processing target 6 fps. The source feed remains 1080p30. A capture thread drains it into one latest-frame slot instead of building an inference backlog.
 
 The model is fetched from the [official YOLOX ONNX release](https://github.com/Megvii-BaseDetection/YOLOX/releases/tag/0.1.1rc0). The downloader verifies a pinned SHA-256 before installing it. This older release is the upstream's published ONNX deployment artifact. Model files are not committed. [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX) is Apache-2.0; [ONNX Runtime](https://github.com/microsoft/onnxruntime) is MIT; [Trackers](https://github.com/roboflow/trackers) and [Supervision](https://github.com/roboflow/supervision) retain their upstream licenses. No model service, API key, remote inference, appearance embedding or facial recognition is used.
 

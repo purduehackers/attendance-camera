@@ -53,6 +53,8 @@ impl AdditionalClaims for Roles {}
 
 #[derive(Deserialize, Serialize)]
 struct Pending {
+    #[serde(default)]
+    live: bool,
     binder: String,
     verifier: String,
     nonce: String,
@@ -173,7 +175,7 @@ impl Auth {
             .await?)
     }
 
-    pub async fn login(&self, connection: &mut ConnectionManager) -> Result<Response> {
+    pub async fn login(&self, connection: &mut ConnectionManager, live: bool) -> Result<Response> {
         // Bound pending login state across all Vercel instances. No video is persisted.
         let count: i64 = redis::Script::new(
             "local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],60) end; return n"
@@ -193,6 +195,7 @@ impl Auth {
             .url();
         let binder = CsrfToken::new_random_len(32);
         let pending = Pending {
+            live,
             binder: digest(binder.secret()),
             verifier: verifier.secret().clone(),
             nonce: nonce.secret().clone(),
@@ -217,8 +220,8 @@ impl Auth {
     ) -> Response {
         let result = self.finish(query, headers, connection).await;
         let mut response = match result {
-            Ok(Some((session, age))) => {
-                let mut response = Redirect::to("/").into_response();
+            Ok(Some((session, age, live))) => {
+                let mut response = Redirect::to(if live { "/live" } else { "/" }).into_response();
                 // Replace the previous session on successful sign-in.
                 if let Some(old) = self.cookie(headers, false) {
                     let _: redis::RedisResult<usize> = redis::cmd("DEL")
@@ -245,7 +248,7 @@ impl Auth {
         query: Callback,
         headers: &HeaderMap,
         connection: &mut ConnectionManager,
-    ) -> Result<Option<(String, i64)>> {
+    ) -> Result<Option<(String, i64, bool)>> {
         ensure!(query.error.is_none(), "Provider denied sign-in");
         ensure!(
             query.iss.as_ref().is_none_or(|iss| iss == &self.issuer),
@@ -316,7 +319,7 @@ impl Auth {
             .arg(age)
             .query_async(connection)
             .await?;
-        Ok(Some((session, age)))
+        Ok(Some((session, age, pending.live)))
     }
 
     pub async fn logout(

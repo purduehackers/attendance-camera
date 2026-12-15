@@ -1,69 +1,98 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Button from '../components/ph/Button.astro';
-import DitherButton from '../components/ph/DitherButton.astro';
-import Field from '../components/ph/Field.astro';
-import Input from '../components/ph/Input.astro';
-import Badge from '../components/ph/Badge.astro';
-const limits = [
-  ['position', 'Line position (%)', 10, 90, 50, 1],
-  ['deadband', 'Boundary buffer (%)', 0.5, 15, 4, 0.5],
-  ['x_min', 'Region left (%)', 0, 90, 10, 1],
-  ['y_min', 'Region top (%)', 0, 90, 10, 1],
-  ['x_max', 'Region right (%)', 10, 100, 90, 1],
-  ['y_max', 'Region bottom (%)', 10, 100, 90, 1],
-] as const;
+import Monitor from '../components/Monitor.astro';
+import Settings from '../components/Settings.astro';
+import {
+  ArrowDownLeft, ArrowUpRight, UsersRound, TrendingUp, SlidersHorizontal, Play,
+  Download, ChevronDown, ChartNoAxesColumn, Pencil, X, Square, Activity, Clock3,
+} from '@lucide/astro';
+const stats = [
+  {id:'occupancy', label:'Occupancy', Icon:UsersRound, title:'Estimated people in the room'},
+  {id:'incoming', label:'Entrances', Icon:ArrowDownLeft, title:'Includes people returning'},
+  {id:'outgoing', label:'Exits', Icon:ArrowUpRight, title:'Since counting began'},
+  {id:'peak', label:'Peak', Icon:TrendingUp, title:'Highest occupancy across the starting count and minute samples'},
+];
 ---
 <Layout authenticated>
-  <div class="page-title">
-    <div><h1 class="ph-headline">Attendance</h1><p class="intro">A live estimate of who's here.</p></div>
-    <Badge color="outline"><span id="connection" role="status">Connecting…</span></Badge>
-  </div>
-  <div id="notice" role="status" class="message" hidden></div>
-  <div id="error" role="alert" class="message" hidden></div>
-  <section class="panel" aria-labelledby="camera-heading">
-    <div class="section-head"><h2 id="camera-heading" class="ph-headline">Camera</h2><Button id="preview-toggle" variant="outline" type="button" aria-expanded="true" aria-controls="preview-wrap">Hide live preview</Button></div>
-    <div id="preview-wrap">
-      <div class="preview-frame"><img id="preview" alt="Live camera view with counting region, line and track centers" hidden /><p id="preview-placeholder">Connecting to camera…</p></div>
-      <p id="preview-status" class="help" role="status">Connecting to camera…</p>
-      <p class="help">The preview updates about once a second. Live frames stay in memory. No footage is recorded.</p>
+  <div class="row heading">
+    <div>
+      <h1 id="title">Hack Night</h1>
+      <p class="sub" id="session-state" role="status">Checking session…</p>
     </div>
+    <button class="btn primary" id="start" disabled><Play/>Start session</button>
+    <button class="btn" id="end" hidden><Square/>End session</button>
+  </div>
+  <div class="message" id="notice" role="status" hidden></div>
+  <div class="error" id="error" role="alert" hidden></div>
+  <section aria-label="Session totals" class="stats">
+    {stats.map(({id,label,Icon,title}) => <div title={title}>
+      <span><Icon/>{label}</span><strong id={id}>—</strong>
+    </div>)}
   </section>
-  <section class="counts" aria-label="Attendance counts">
-    <div class="count main-count"><span class="ph-subheadline">Estimated occupancy</span><strong id="occupancy">—</strong><p>People in the room</p></div>
-    <div class="count"><span class="ph-subheadline">Entrances</span><strong id="incoming">—</strong><p>Includes people returning</p></div>
-    <div class="count"><span class="ph-subheadline">Exits</span><strong id="outgoing">—</strong><p>Since the session started</p></div>
-  </section>
-  <section class="panel">
-    <div class="section-head"><h2 class="ph-headline">Session</h2><span id="session-state">No active session</span></div>
-    <form id="session-form" class="session-controls">
-      <Field for="headcount" label="Current headcount"><Input id="headcount" type="number" min="0" max="10000" value="0" required /></Field>
-      <DitherButton id="start" type="submit" disabled>Start session</DitherButton>
-      <Button id="reconcile" type="button" variant="outline" disabled>Correct occupancy</Button>
-      <Button id="end" type="button" variant="ghost" disabled>End session</Button>
-    </form>
-    <p class="help">Start with an actual headcount. Correct it after interruptions or missed crossings.</p>
-  </section>
-  <section class="panel">
-    <div class="section-head"><h2 class="ph-headline">Counting boundary</h2></div>
-    <form id="calibration-form">
-      <fieldset id="calibration-fields" disabled>
-        <legend class="sr-only">Counting boundary settings</legend>
-        <div class="fields">
-          <Field for="axis" label="Line direction"><select id="axis"><option value="y">Horizontal</option><option value="x">Vertical</option></select></Field>
-          <Field for="inside" label="Entrance moves toward"><select id="inside"><option value="positive">Bottom / right</option><option value="negative">Top / left</option></select></Field>
-          {limits.map(([id,label,min,max,value,step]) => <Field for={id} label={label}><Input id={id} type="number" min={min} max={max} step={step} value={value} required /></Field>)}
+  <div class="workspace">
+    <Monitor/>
+    <section class="activity">
+      <div class="row">
+        <h2>Recent activity</h2>
+        <span id="mode"></span>
+      </div>
+      <div id="feed">
+        <ol id="events"></ol>
+        <div class="empty" id="no-activity">
+          <Activity size={22}/><span>Waiting for crossings</span>
         </div>
-        <p class="help">Keep the region around the passage. Place the line where each person is visible on both sides, and check a walk in each direction.</p>
-        <Button type="submit">Save calibration</Button>
-      </fieldset>
+      </div>
+      <div class="action-row">
+        <button class="btn" id="reconcile" disabled><SlidersHorizontal/>Correct count</button>
+        <button class="btn" id="calibrate" hidden><SlidersHorizontal/>Adjust boundary</button>
+      </div>
+    </section>
+  </div>
+  <section class="trend" aria-labelledby="trend-title">
+    <div class="row">
+      <h2 id="trend-title">Occupancy over time</h2>
+      <div class="switch" id="ranges" role="group" aria-label="Chart range">
+        <button data-hours="1" aria-pressed="false">1h</button>
+        <button data-hours="3" aria-pressed="false">3h</button>
+        <button data-hours="0" aria-pressed="true">Session</button>
+      </div>
+    </div>
+    <p class="muted" id="chart-caption" hidden></p>
+    <div id="chart"></div>
+    <div class="empty" id="no-chart"><ChartNoAxesColumn size={22}/><span>Start a session to see occupancy over time.</span></div>
+  </section>
+  <section class="history">
+    <div class="row"><h2>Previous sessions</h2><button class="plain" id="all" hidden>View all</button></div>
+    <div id="sessions"></div>
+    <p id="no-sessions" class="muted" hidden>No completed sessions yet.</p>
+    <p id="history-error" class="error" hidden role="alert"></p>
+  </section>
+  <footer>Counts are estimates. Entrances include returns. Only aggregate counts are saved.</footer>
+  <template id="session-row">
+    <div class="history-entry">
+      <div class="history-line">
+        <button aria-expanded="false">
+          <ChevronDown/><strong></strong><span class="duration"></span><span class="peak"></span><span class="entries"></span>
+        </button>
+        <a class="plain icon" download title="Download CSV" aria-label="Download CSV"><Download/></a>
+      </div>
+      <div class="details" hidden><p class="muted"></p><div class="plot"></div></div>
+    </div>
+  </template>
+  <template id="event-row">
+    <li><span class="symbol"><ArrowDownLeft/><ArrowUpRight/><Pencil/><Clock3/></span><span class="text"></span><time></time></li>
+  </template>
+  <dialog id="action" aria-labelledby="action-title">
+    <form id="session-form">
+      <div class="row"><h2 id="action-title"></h2><button class="plain icon" type="button" data-close aria-label="Close"><X/></button></div>
+      <p id="action-help" class="muted"></p>
+      <label id="headcount-label">People in the room<input type="number" inputmode="numeric" min="0" max="10000" required id="headcount" /></label>
+      <p id="action-error" class="error" role="alert" hidden></p>
+      <div class="buttons"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit" id="confirm"></button></div>
     </form>
-  </section>
-  <section class="panel history">
-    <h2 class="ph-headline">Recent sessions</h2>
-    <div class="table-wrap"><table><thead><tr><th>Started</th><th>Status</th><th>In</th><th>Out</th><th>Counts</th></tr></thead><tbody id="sessions"></tbody></table></div>
-    <p id="no-sessions" class="help" hidden>No sessions yet. Your completed sessions will appear here.</p>
-  </section>
+  </dialog>
+  <Settings/>
+  <div class="toast" hidden role="status" id="toast"><span></span><button id="undo" hidden>Undo</button></div>
 </Layout>
 <script>
   import '../scripts/dashboard.js';

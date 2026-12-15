@@ -1,0 +1,29 @@
+---
+import {Maximize, Layers, ChevronDown, Check, VideoOff, Scan, Gauge} from '@lucide/astro';
+---
+<section id="monitor" aria-label="Doorway camera">
+  <div class="screen">
+    <canvas width="1280" height="720" id="video" aria-label="Doorway camera with head detections"></canvas>
+    <div class="waiting"><VideoOff size={25}/><p id="waiting" role="status">Connecting to camera…</p></div>
+    <div class="signal" id="signal"><i class="dot"></i><span id="source">Connecting</span></div>
+    <div class="event" id="event" hidden></div>
+    <button id="expand" aria-label="Enter fullscreen" title="Fullscreen"><Maximize size={17}/></button>
+  </div>
+  <div class="bar row">
+    <div class="metrics">
+      <span><Scan/><span id="heads">— heads</span></span>
+      <span title="Frames drawn by this browser"><Gauge/><span id="rate">View — fps</span></span>
+      <span id="pipeline" hidden></span>
+      <span id="inference" title="Model processing time" hidden></span>
+    </div>
+    <details class="popover overlays">
+      <summary class="plain"><Layers/>Overlays<ChevronDown size={13}/></summary>
+      <div class="menu">
+        {[
+          ['boxes','Head boxes',true],['scores','Confidence',false],['line','Counting line',true],['buffer','Buffer',false],
+        ].map(([id,name,on]) => <button class="plain" id={String(id)} aria-pressed={String(on)}><Check/>{name}</button>)}
+        <p id="direction" class="muted"></p>
+      </div>
+    </details>
+  </div>
+</section>
