@@ -101,7 +101,7 @@ A session survives application restart, but is flagged for reconciliation. Disco
 ## Models and performance
 
 The [live head profile](../../install/head-live.example.toml) uses one dynamic
-ONNX detector at 224×128. The PH server downsizes the 1080p30 input to 720p
+ONNX detector at 224×128 for HD and 192×128 for VGA. The PH server downsizes the 1080p30 input to 720p
 and accepts 640×480 directly. Up to four concurrent ONNX calls run with
 one CPU thread each. The 90 fps limit is a ceiling. A single ByteTrack
 instance receives their results in capture order.

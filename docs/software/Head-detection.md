@@ -85,11 +85,26 @@ uv run python scripts/benchmark_pipeline.py local/head-evaluation/frames \
 
 ## VGA at 90 fps
 
-The December 14 server benchmark used 640×480 video and the deployed
-224×128 ONNX head model on phack.sh. The worker preserves aspect ratio,
-so the 4:3 picture occupies 171×128 pixels inside the model input, with
-padding on either side. The model still evaluates the entire tensor.
-At 90 fps a new frame arrives every 11.1 ms.
+The deployed dynamic model uses 192×128 for a 640×480 feed. The 4:3
+image occupies 171×128 pixels, with 10 pixels of left padding and 11
+on the right. The worker removes a whole 32-pixel block of unused padding
+without cropping the picture. HD stays at 224×128. At 90 fps a new frame
+arrives every 11.1 ms.
+
+On December 15 the final VGA profile processed 5,400/5,400 frames on
+phack.sh in 60.03 s, with 33.0 ms median delay, 36.3 ms p95, and 3.24
+CPU cores on average. An additional replay with a 450 ms delivery stall
+processed 2,250/2,250. Both tests used paced synthetic motion and a viewer.
+
+On six center-cropped stills, the original 224-wide tensor missed two partial
+heads. The narrower tensor produced one detection for each of the four
+visible heads and none on the other two images. Four concurrent jobs gave
+the same coordinates and scores as serial inference across 48 replays.
+HD predictions on all six frames were unchanged. The examples were used
+for tuning. A real 4:3 sensor mode can show more of the doorway than this
+crop, so check the detection boxes and calibration on live video.
+
+### Earlier 224×128 measurements
 
 The isolated benchmark raised the sampling ceiling to 90 only in the replay
 process. Six stills were center-cropped to 4:3, panned and given deterministic
@@ -112,7 +127,7 @@ ONNX calls only inside the replay process. The production implementation
 now runs this schedule in the worker and the benchmark imports it directly. The test checks that timestamps
 advance strictly and that every decoded frame is accounted for.
 
-**Production implementation.** Four single-threaded jobs share the model.
+**Worker implementation.** Four single-threaded jobs share the model.
 At most five results are outstanding. A 46-frame capture buffer absorbs
 short bursts and evicts oldest frames if overloaded. Only the ordered
 consumer updates tracking, counts, SQLite and preview metadata. Inference
@@ -121,11 +136,11 @@ The authenticated status API exposes `fps_limit`, `source_fps`,
 `inference_jobs` and `inference_threads`. The source rate is stream metadata.
 Use changes in the frame counters to measure actual throughput.
 
-A fresh one-minute replay of the production implementation processed
+Before trimming the padding, the production implementation processed
 5,400/5,400 frames with 38.0 ms median delay, 42.6 ms p95 and 3.72 CPU cores
 on average. The final three results drained in 30 ms. The same worker
 processed 300/300 at 1080p30 with a 450 ms stall. A post-deployment isolated
-VGA90 replay using the installed configuration and a 450 ms stall processed
+VGA90 replay using the original configuration and a 450 ms stall processed
 3,600/3,600 in 40.03 s. All replays used temporary databases.
 
 A separate authenticated WebSocket test through the private Bun and Caddy
@@ -134,7 +149,7 @@ skipped and the worker reported zero analysis skips. A slow viewer may miss
 previews while counting continues. This measurement excludes public internet
 delivery and browser rendering.
 
-Reproduce from the checkout with the model and the original stills available.
+Benchmark the current worker with the model and the original stills available.
 
 ```sh
 benchmark_attendance_vga() {

@@ -58,6 +58,7 @@ def test_rectangular_live_model_maps_back_to_720p():
     model = HeadModel.__new__(HeadModel)
     model.session, model.input_name = Session(), "images"
     model.input_size, model.input_height = 224, 128
+    model.dynamic_width = True
     result = model.detect(np.zeros((720, 1280, 3), dtype=np.uint8), image_scale=1)
     assert np.allclose(result.xyxy, [[320, 180, 960, 540]])
 
@@ -181,3 +182,33 @@ def test_first_points_follow_the_matched_track_when_detection_order_changes():
             assert not first and not current
     assert len(first) == 2
     assert np.allclose(sorted(first), sorted(current))
+
+
+def test_vga_trims_only_padding_and_does_not_change_hd_or_fixed_inputs():
+    from attendance_camera.vision import HeadModel
+
+    widths = []
+
+    class Session:
+        def run(self, _, inputs):
+            tensor = inputs["images"]
+            widths.append(tensor.shape[-1])
+            # A box covering the central half of the unpadded VGA picture.
+            if tensor.shape[-1] == 192:
+                assert np.allclose(tensor[0, :, :, :10], 114 / 255)
+                assert np.allclose(tensor[0, :, :, 10:181], 0)
+                assert np.allclose(tensor[0, :, :, 181:], 114 / 255)
+                return [np.array([[[10 + 256 / 3], [64], [256 / 3], [64], [0.9]]])]
+            return [np.zeros((1, 5, 1))]
+
+    model = HeadModel.__new__(HeadModel)
+    model.session, model.input_name = Session(), "images"
+    model.input_size, model.input_height = 224, 128
+    model.dynamic_width = True
+    vga = np.zeros((480, 640, 3), dtype=np.uint8)
+    result = model.detect(vga, image_scale=1)
+    assert np.allclose(result.xyxy, [[160, 120, 480, 360]])
+    model.detect(np.zeros((720, 1280, 3), dtype=np.uint8), image_scale=1)
+    model.dynamic_width = False
+    model.detect(vga, image_scale=1)
+    assert widths == [192, 224, 224]

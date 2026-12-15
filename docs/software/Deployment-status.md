@@ -1,4 +1,4 @@
-# Deployment status — December 14, 2026
+# Deployment status — December 15, 2026
 
 [Live camera](https://attendance.purduehackers.com/live) opens the annotated stream.
 [Dashboard](https://attendance.purduehackers.com/) manages sessions and calibration.
@@ -6,7 +6,7 @@ Both use Purdue Hackers ID with organizer or admin access. An active session is
 optional for the live view. Without a session, crossings appear briefly on screen
 and do not change stored attendance totals.
 
-At the evening check the Pi was offline and the worker flagged the active
+At the last check the Pi was offline and the worker flagged the active
 session for reconciliation. Verify the headcount before relying on occupancy.
 The existing production path uses reverse SSH to loopback port 18554, the
 Python worker, Rust bridge, Redis and Vercel. The Pi preview is at
@@ -22,9 +22,11 @@ The deployed worker uses four concurrent single-threaded ONNX calls at a
 1080p30. The Pi stayed offline and still needs the [capture switch](Install.md#higher-frame-rates).
 Turning it on alone resumes the previous 1080p30 profile.
 
-The restart preserved every row of the calibration, active session and
+The restarts preserved every row of the calibration, active session and
 minute tables. Both private metrics sockets reported a healthy worker.
-To roll back, restore `src/attendance_camera/{capture,config,runtime}.py`,
+To undo only the 4:3 padding adjustment, restore `src/attendance_camera/vision.py`
+from `local/head-backups/20261215T050907Z-vga-padding` and restart the worker.
+For a full rollback, also restore `src/attendance_camera/{capture,config,runtime}.py`,
 `pyproject.toml`, `uv.lock` and `local/server.toml` from
 `local/head-backups/20261215T045655Z-parallel90` on the server, then restart
 only `attendance-server`. The old worker ignores `inference.py`. Keep the

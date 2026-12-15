@@ -123,6 +123,7 @@ class HeadModel:
             if isinstance(actual, int) and actual != expected:
                 raise ValueError("Head model input dimensions do not match the configured shape.")
         self.input_name, self.input_size = tensor.name, input_size
+        self.dynamic_width = not isinstance(tensor.shape[3], int)
 
     def detect(self, frame, rotation=0, image_scale=0.65, threshold=0.4):
         if rotation not in (0, 180):
@@ -131,8 +132,14 @@ class HeadModel:
         rotated = cv2.rotate(frame, cv2.ROTATE_180) if rotation else frame
         ratio = min(self.input_size / width, self.input_height / height) * image_scale
         rw, rh = max(1, round(width * ratio)), max(1, round(height * ratio))
-        left, top = (self.input_size - rw) // 2, (self.input_height - rh) // 2
-        canvas = np.full((self.input_height, self.input_size, 3), 114, dtype=np.uint8)
+        # Keep every resized pixel. Trim only complete 32-pixel stride blocks
+        # of excess side padding on dynamic, full-scale inputs. Never mutate
+        # the shared model when a reconnect changes the camera aspect ratio.
+        canvas_width = self.input_size
+        if image_scale == 1 and self.dynamic_width:
+            canvas_width = min(canvas_width, max(192, (rw + 31) // 32 * 32))
+        left, top = (canvas_width - rw) // 2, (self.input_height - rh) // 2
+        canvas = np.full((self.input_height, canvas_width, 3), 114, dtype=np.uint8)
         canvas[top:top + rh, left:left + rw] = cv2.resize(rotated, (rw, rh))
         tensor = np.ascontiguousarray(canvas[:, :, ::-1].transpose(2, 0, 1)[None],
                                      dtype=np.float32) / 255
