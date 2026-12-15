@@ -17,7 +17,7 @@ cleanup() {
   ssh "$target" rm -f "$dir/render_config.py" "$dir/switch_profile.py" '&&' rmdir "$dir" || true
 }
 trap cleanup EXIT
-scp -q "$root/src/render_config.py" "$root/src/switch_profile.py" "$target:$dir/"
+scp -q "$root/apps/camera/src/render_config.py" "$root/apps/camera/src/switch_profile.py" "$target:$dir/"
 if [[ ${3:-} == --apply ]]; then
   ssh -t "$target" sudo python3 -B "$dir/switch_profile.py" "$profile" --apply
 else

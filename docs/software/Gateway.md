@@ -63,13 +63,8 @@ together. [Metrics](Metrics.md) covers both live exporters and scrape setup.
 From a checkout with Bun 1.4.0 and uv, build and test the app.
 
 ```sh
-bun install --cwd web --frozen-lockfile
-bun run --cwd web build
-bun test web/tests
-bun install --cwd gateway --frozen-lockfile --ignore-scripts
-bun run --cwd gateway check
-uv sync --locked
-DEMO_WORKER_BIN="$PWD/.venv/bin/attendance-server" uv run scripts/test_gateway.py
+bun install --frozen-lockfile --ignore-scripts
+make test-gateway
 ```
 
 Set `CADDY_BIN=$(command -v caddy)` on the last command to exercise the proxy
@@ -80,28 +75,30 @@ through a worker outage.
 
 On phack.sh run as `p-attendance` from `~/attendance-camera`. The host uses
 the Linux x64 baseline Bun executable in `local/bin/bun`. Prepare a private
-`local/gateway.env` from [the example](../../install/gateway.env.example).
+`local/gateway.env` from [the example](../../deploy/server/gateway.env.example).
 Reuse the worker token and existing PH ID application credentials. Keep the
 Better Auth secret stable. Leave Redis and Pi credentials out of the file.
 
 ```sh
 umask 077
-install -d -m700 local/gateway-auth local/gateway-app/gateway local/gateway-app/web
+install -d -m700 local/gateway-auth
 install -d -m750 "$HOME/sockets"
 chmod 600 local/gateway.env
-cp gateway/*.ts gateway/package.json gateway/bun.lock local/gateway-app/gateway/
-cp -R web/built local/gateway-app/web/
-local/bin/bun install --cwd local/gateway-app/gateway --frozen-lockfile --production --ignore-scripts
-install -Dm600 install/attendance-gateway.service "$HOME/.config/systemd/user/attendance-gateway.service"
+PATH="$PWD/local/bin:$PATH" deploy/server/stage-gateway.sh local/gateway-app
+install -Dm600 deploy/server/attendance-gateway.service "$HOME/.config/systemd/user/attendance-gateway.service"
 systemctl --user daemon-reload
 systemctl --user enable --now attendance-gateway
 curl -fsS http://127.0.0.1:18080/healthz
 curl -fsS --unix-socket "$HOME/sockets/attendance-gateway.sock" http://localhost/metrics
 ```
 
-For updates, stage a fresh application directory and keep the previous one
-for rollback. Restart only `attendance-gateway`. Its environment, session DB
-and the worker database live outside the application directory.
+The staging script requires a new destination and installs only the gateway’s
+production dependencies. For an update, stage to `local/gateway-next`, save
+the installed unit and stop only `attendance-gateway`. Move the current
+`local/gateway-app` aside, put the new release there and install the matching
+unit. Reload the user manager, start the service and repeat the checks.
+Roll back the unit and release together if either check fails. The environment,
+session DB and worker database stay outside the release.
 
 ## Cutover and rollback
 
@@ -129,7 +126,7 @@ and the worker database live outside the application directory.
    IPv6 RTSP URL and restart `attendance-server`. Check freshness, calibration
    and the capture and processing rates. Restore the old environment and
    restart if direct RTSP fails. Leave the calibration and SQLite files intact.
-3. Append [the Caddy site](../../install/attendance.caddyfile) to the existing
+3. Append [the Caddy site](../../deploy/server/attendance.caddyfile) to the existing
    `/etc/caddy/Caddyfile.d/p-attendance.caddyfile` while retaining
    `attendance.phack.sh`. Validate the combined configuration with
    `caddy adapt --config /etc/caddy/Caddyfile >/dev/null`. An authorized

@@ -24,7 +24,9 @@ Turning it on alone resumes the previous 1080p30 profile.
 
 The restarts preserved every row of the calibration, active session and
 minute tables. Both private metrics sockets reported a healthy worker.
-To undo only the 4:3 padding adjustment, restore `src/attendance_camera/vision.py`
+The following rollback paths refer to the server layout before the
+[monorepo migration](Server.md#updating-an-existing-checkout). Use them only
+with the earlier checkout (`4433447`). To undo only the 4:3 padding adjustment, restore `src/attendance_camera/vision.py`
 from `local/head-backups/20261215T050907Z-vga-padding` and restart the worker.
 For a full rollback, also restore `src/attendance_camera/{capture,config,runtime}.py`,
 `pyproject.toml`, `uv.lock` and `local/server.toml` from
@@ -34,7 +36,7 @@ live database. The preceding 30 fps backup is `20261215T035041Z-fps`.
 
 ## Earlier on-camera checks
 
-The worker uses [the single-pass head profile](../../install/head-live.example.toml).
+The worker uses [the single-pass head profile](../../apps/worker/config/head-live.example.toml).
 The installed boundary is horizontal at 53.68% of frame height. A head moving down
 enters, and a head moving up exits. The operator confirmed the order of one
 round trip and a replay counted one exit followed by one entry. The Pi sends

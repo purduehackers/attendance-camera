@@ -10,6 +10,18 @@ The [Rust transport](./Transport.md) serves the dashboard and [live page](https:
 
 The [project proposal](https://app.notion.com/p/309181f3b6ed810da202d23c8989e9c7) calls for rolling occupancy, local computation on PH-owned hardware and no stored personal data. This implementation does not identify people or estimate unique visitors. Someone leaving and returning creates an exit and another entrance.
 
+## Updating an existing checkout
+
+The worker package now lives in `apps/worker/`. Keep the service working
+directory at the repository root. Before updating, record the running revision,
+stop the worker during an idle window and back up `local/` securely, including
+the calibration, models, environment and SQLite files. After updating, run
+`uv sync --locked --no-dev` from the root to refresh the editable package.
+Restart the worker and check health and session state before resuming counts.
+For rollback, restore the previous code and run its locked sync again.
+Keep the current database. The [Bun service](Gateway.md#reproduce-the-private-service)
+has a separate release directory and service unit.
+
 ## Run
 
 Use Python 3.12 and uv on the PH server:
@@ -20,11 +32,11 @@ cd attendance-camera
 uv sync --locked --no-dev
 mkdir -p local/models
 # Install the dynamic ONNX file described in Head-detection.md before starting.
-cp install/head-live.example.toml local/server.toml
+cp apps/worker/config/head-live.example.toml local/server.toml
 ```
 
 See [head model preparation](Head-detection.md) for the export and expected
-hash. The legacy person profile uses `install/server.example.toml` and
+hash. The legacy person profile uses `apps/worker/config/server.example.toml` and
 `uv run attendance-server fetch-model`.
 
 Set `ATTENDANCE_CAMERA_URL` to a reachable RTSP URL, and `ATTENDANCE_TOKEN` to a randomly generated password of at least 24 characters. Put them in a private `local/server.env`, with mode 600; never commit it. The dashboard username is `organizer`. The systemd unit reads that file directly. For an interactive shell, export these variables before running:
@@ -58,7 +70,7 @@ The supplied unit assumes the checkout is `~/attendance-camera`. Install and ena
 
 ```sh
 mkdir -p ~/.config/systemd/user
-cp install/attendance-server.service ~/.config/systemd/user/
+cp deploy/server/attendance-server.service ~/.config/systemd/user/
 systemctl --user daemon-reload
 systemctl --user enable --now attendance-server.service
 systemctl --user status attendance-server.service
@@ -80,7 +92,7 @@ The Pi can maintain an SSH reverse tunnel to the server's loopback interface. Th
    restrict,port-forwarding,permitlisten="127.0.0.1:18554",permitopen="127.0.0.1:9",command="/usr/bin/false" ssh-ed25519 <PUBLIC_KEY> attendance-camera-tunnel
    ```
 
-4. Fill the placeholders in [`camera-tunnel.service.in`](../../install/camera-tunnel.service.in) locally. Install the rendered unit on the Pi as `/etc/systemd/system/attendance-camera-tunnel.service`, reload systemd and enable it.
+4. Fill the placeholders in [`camera-tunnel.service.in`](../../apps/camera/install/camera-tunnel.service.in) locally. Install the rendered unit on the Pi as `/etc/systemd/system/attendance-camera-tunnel.service`, reload systemd and enable it.
 5. Verify the server is listening only on `127.0.0.1:18554`. Use a different unused loopback port if needed, changing both the unit and key restriction.
 
 The key cannot open an interactive shell and its remote listener is restricted to that loopback port. The tunnel reconnects after network failures and starts after the Pi camera service. Revoke it by stopping the Pi tunnel unit and removing only its dedicated public-key line from the server. Do not replace existing authorized keys or alter the server's tailnet configuration.
@@ -100,7 +112,7 @@ A session survives application restart, but is flagged for reconciliation. Disco
 
 ## Models and performance
 
-The [live head profile](../../install/head-live.example.toml) uses one dynamic
+The [live head profile](../../apps/worker/config/head-live.example.toml) uses one dynamic
 ONNX detector at 224×128 for HD and 192×128 for VGA. The PH server downsizes the 1080p30 input to 720p
 and accepts 640×480 directly. Up to four concurrent ONNX calls run with
 one CPU thread each. The 90 fps limit is a ceiling. A single ByteTrack

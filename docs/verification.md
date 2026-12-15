@@ -5,7 +5,7 @@ The PH server passed [90 fps replay tests](software/Head-detection.md#vga-at-90-
 The Pi was offline during deployment. The new sensor mode and real crossing
 accuracy still need a live check.
 
-The current [v29 prototype](hardware/v29/README.md) has a separate camera pod
+The current [v29 prototype](../hardware/docs/hardware/v29/README.md) has a separate camera pod
 and a flat-back chassis. The repository checker verifies v9–19 manifests
 and mesh topology, v20–26 export hashes, and v27–29 project and mesh hashes.
 It also checks the grouped v29 A1 Mini project. These checks establish file
@@ -19,13 +19,13 @@ Latest camera-path check on November 9: direct Pi RTSP decoded advancing 1920×1
 
 ## Archived CAD check for v25
 
-The [v25 report](../cad/v25/README.md) supersedes the historical v19 CAD/slicer rows below. Only the camera block's recessed lens bevel changes from v24; the external 30 mm mouth, 19 mm throat and complete screw wells/seats remain unchanged. Ten other mesh payloads are byte-identical. Native protected-region comparisons, twelve service/cable motions, 29 tool-access checks, all 21 insert bore/access checks, screw engagement, mesh checks and seven slicer/geometry checks pass. Part 07 was freshly sliced; six unchanged projects were reused. The camera block generates zero support extrusion using partial counterbore bridging and three local nonprinting blockers, with automatic supports still enabled. The longest measured screw-seat bridge gap is about 6.85 mm. The complete set uses 2.7283 cm³ of support. A plain STL does not encode the bridge policy; use the supplied H2D Pro project. Physical fit, bridging quality, screw-seat flatness, warping and loads remain untested.
+The [v25 report](../hardware/cad/v25/README.md) supersedes the historical v19 CAD/slicer rows below. Only the camera block's recessed lens bevel changes from v24; the external 30 mm mouth, 19 mm throat and complete screw wells/seats remain unchanged. Ten other mesh payloads are byte-identical. Native protected-region comparisons, twelve service/cable motions, 29 tool-access checks, all 21 insert bore/access checks, screw engagement, mesh checks and seven slicer/geometry checks pass. Part 07 was freshly sliced; six unchanged projects were reused. The camera block generates zero support extrusion using partial counterbore bridging and three local nonprinting blockers, with automatic supports still enabled. The longest measured screw-seat bridge gap is about 6.85 mm. The complete set uses 2.7283 cm³ of support. A plain STL does not encode the bridge policy; use the supplied H2D Pro project. Physical fit, bridging quality, screw-seat flatness, warping and loads remain untested.
 
 | Area | Evidence and limits |
 |---|---|
 | Deployed service | SSH inspection found `camera-feed.service` active, running and enabled on the Pi. MediaMTX reports v1.21.3; the OS reports Debian 13 / aarch64. No device configuration was changed while preparing this repository. |
 | Configuration provenance | The local source config and unit were compared with their deployed counterparts before replacing the private address/account with placeholders. |
-| Software binary | The official v1.21.3 ARM64 archive checksum was verified and its extracted binary matches the running Pi's binary checksum. The hashes are in `install/mediamtx-release.json`. |
+| Software binary | The official v1.21.3 ARM64 archive checksum was verified and its extracted binary matches the running Pi's binary checksum. The hashes are in `apps/camera/install/mediamtx-release.json`. |
 | Portable configuration | Tests cover substitution, tailnet-only addresses, invalid account names and the intended read-only/non-recording configuration. |
 | Installer | Shell syntax and static checks; not yet run on a fresh Pi. No end-to-end installation test is claimed. |
 | Fusion client | Native Fusion MCP created v19 from the preserved v18 archive. The electronics carrier and its case mounts were replaced; the main housing is fixed to the root assembly for review. Electronics reference shapes are preserved and repositioned. |
@@ -43,4 +43,4 @@ The [v25 report](../cad/v25/README.md) supersedes the historical v19 CAD/slicer 
 | PH Redis and bridge | Uses the existing shared TLS Redis service at `redis.phack.sh:6379`, with the saved dedicated `attendance` account from `/etc/redis/acl.conf` and application namespace `attendance:v1`. `attendance-bridge.service` is enabled and active under `p-attendance`, with `Linger=yes`, zero restarts, about 8 MiB current memory and a 9.1 MiB observed peak during the live test. The saved ACL credential is synchronized with runtime, Vercel and the bridge; the temporary previous credential has been removed. Authentication adds expiring Redis state; footage remains transient. |
 | Pi publisher | ARM64 Linux binary built for the previously observed Debian 13/aarch64 Pi; 2,479,336 bytes, SHA-256 `b4c240999cd66f37e1213ef8f36c0480a589737294f3179532fcdb9631a1b514`. Binary, private configuration, unit and installer are staged in the local and server `local/pi-publisher/` directories. Not installed or executed on the Pi because SSH still closes before login. The configured counting source is the old SSH tunnel, which was unavailable at the latest check. |
 
-Do not interpret a running systemd service as proof of playback on every client, or closed STL geometry as proof of structural strength. See the current [assembly instructions](hardware/v29/README.md) for remaining checks.
+Do not interpret a running systemd service as proof of playback on every client, or closed STL geometry as proof of structural strength. See the current [assembly instructions](../hardware/docs/hardware/v29/README.md) for remaining checks.

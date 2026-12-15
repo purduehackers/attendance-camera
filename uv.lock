@@ -2,6 +2,18 @@ version = 1
 revision = 5
 requires-python = ">=3.12, <3.14"
 
+[manifest]
+members = [
+    "ph-attendance-camera",
+]
+
+[manifest.dependency-groups]
+dev = [
+    { name = "httpx", specifier = ">=0.28,<1" },
+    { name = "pytest", specifier = ">=8,<10" },
+    { name = "ruff", specifier = ">=0.14,<1" },
+]
+
 [[package]]
 name = "annotated-doc"
 version = "0.0.5"
@@ -506,7 +518,7 @@ wheels = [
 [[package]]
 name = "ph-attendance-camera"
 version = "0.1.0"
-source = { editable = "." }
+source = { editable = "apps/worker" }
 dependencies = [
     { name = "av" },
     { name = "fastapi" },
@@ -516,13 +528,6 @@ dependencies = [
     { name = "supervision" },
     { name = "trackers" },
     { name = "uvicorn" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "httpx" },
-    { name = "pytest" },
-    { name = "ruff" },
 ]
 
 [package.metadata]
@@ -535,13 +540,6 @@ requires-dist = [
     { name = "supervision", specifier = ">=0.31.5,<0.32" },
     { name = "trackers", specifier = ">=2.7,<2.8" },
     { name = "uvicorn", specifier = ">=0.54,<0.55" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "httpx", specifier = ">=0.28,<1" },
-    { name = "pytest", specifier = ">=8,<10" },
-    { name = "ruff", specifier = ">=0.14,<1" },
 ]
 
 [[package]]

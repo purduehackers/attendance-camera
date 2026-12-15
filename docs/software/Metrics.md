@@ -28,7 +28,7 @@ ssh -NT -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 \
   -L 127.0.0.1:9816:/proj/attendance/sockets/attendance-metrics.sock hackers
 ```
 
-Use [prometheus.example.yml](../../install/prometheus.example.yml) as a standalone
+Use [prometheus.example.yml](../../deploy/monitoring/prometheus.example.yml) as a standalone
 config or merge its job into `scrape_configs`. Verify the tunnel with
 `curl -fsS http://127.0.0.1:9816/metrics | promtool check metrics`. The local port
 exists only while SSH is running. Use this option on a trusted collector host
@@ -48,7 +48,7 @@ outside the container by mounting only the sockets directory.
    Mount=type=bind,src=/proj/attendance/sockets,dst=/run/attendance,ro=true,bind-propagation=rslave
    ```
 
-2. Append the job in [victoriametrics-attendance.example.yml](../../install/victoriametrics-attendance.example.yml)
+2. Append the job in [victoriametrics-attendance.example.yml](../../deploy/monitoring/victoriametrics-attendance.example.yml)
    to the existing `scrape_configs` list in `/etc/monitoring/prometheus-scrape-configs.yml`.
    Keep the existing jobs. The `__unix_socket__` label follows the server's quota exporter.
 3. Reload systemd and restart VictoriaMetrics for the new mount in a suitable
@@ -95,7 +95,7 @@ Without that environment variable the listener stays disabled.
 
 ```sh
 install -d -m 0750 "$HOME/sockets"
-install -Dm600 install/attendance-bridge.service.d/metrics.conf \
+install -Dm600 deploy/server/attendance-bridge.service.d/metrics.conf \
   "$HOME/.config/systemd/user/attendance-bridge.service.d/metrics.conf"
 systemctl --user daemon-reload
 systemctl --user restart attendance-bridge

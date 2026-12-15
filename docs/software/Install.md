@@ -2,7 +2,7 @@
 
 This captures the working Pi deployment as portable templates, with a new installer for reproducing it. The deployed configuration and binary were checked on 2026-11-08; the installer has not yet been exercised on a fresh Pi. See [verification](../verification.md).
 
-MediaMTX is pinned to [v1.21.3](https://github.com/bluenviron/mediamtx/releases/tag/v1.21.3). The installer downloads the official ARM64 archive, verifies its SHA-256 and the extracted binary against [mediamtx-release.json](../../install/mediamtx-release.json), and installs the upstream license alongside it. No MediaMTX binary is vendored here.
+MediaMTX is pinned to [v1.21.3](https://github.com/bluenviron/mediamtx/releases/tag/v1.21.3). The installer downloads the official ARM64 archive, verifies its SHA-256 and the extracted binary against [mediamtx-release.json](../../apps/camera/install/mediamtx-release.json), and installs the upstream license alongside it. No MediaMTX binary is vendored here.
 
 ## Configure and install
 
@@ -14,11 +14,11 @@ export CAMERA_TAILSCALE_IP='replace-with-pi-tailscale-ip'
 export CAMERA_SERVICE_USER='replace-with-existing-linux-user'
 
 # Optional: inspect the rendered files before installation.
-python3 src/render_config.py \
+python3 apps/camera/src/render_config.py \
   --tailscale-ip "$CAMERA_TAILSCALE_IP" \
   --user "$CAMERA_SERVICE_USER"
 
-sudo bash install/install.sh \
+sudo bash apps/camera/install/install.sh \
   --tailscale-ip "$CAMERA_TAILSCALE_IP" \
   --user "$CAMERA_SERVICE_USER"
 ```
@@ -55,7 +55,7 @@ scripts/camera-profile.sh "$PI_SSH" vga90 --apply
 The helper transfers two Python files to a temporary directory. It requires
 `rpicam-hello`, and uses sudo and `ffprobe` (from FFmpeg) for the switch.
 When working directly on a Pi with a checkout, the equivalent command is
-`sudo python3 src/switch_profile.py vga90 --apply`. A backup is saved beside
+`sudo python3 apps/camera/src/switch_profile.py vga90 --apply`. A backup is saved beside
 the existing MediaMTX configuration. The script preserves the listener, ACL,
 encoder, bitrate and preview. It checks the dimensions and advancing RTSP
 packet timestamps over six seconds, allowing a 3% rate tolerance. A failed
@@ -91,7 +91,7 @@ On the server get its address with `tailscale ip -6`. On the Pi confirm the
 addresses using `tailscale ip`, then supply both optional flags together.
 
 ```sh
-sudo bash install/install.sh \
+sudo bash apps/camera/install/install.sh \
   --user "$CAMERA_SERVICE_USER" --tailscale-ip "$(tailscale ip -4)" \
   --tailscale-ipv6 "$(tailscale ip -6)" --rtsp-reader-ipv6 "$SERVER_TAILSCALE_IPV6"
 ```

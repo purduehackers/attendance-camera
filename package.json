@@ -1,0 +1,11 @@
+{
+  "name": "attendance-camera",
+  "private": true,
+  "packageManager": "bun@1.4.0",
+  "workspaces": ["apps/dashboard", "apps/gateway"],
+  "scripts": {
+    "build": "bun run --cwd apps/dashboard build",
+    "check": "bun run --cwd apps/gateway check",
+    "test": "bun test ./apps/dashboard/tests"
+  }
+}

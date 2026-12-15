@@ -6,6 +6,7 @@ MediaMTX on the Pi provides the camera feed. A separate Python server performs l
 
 ## Contents
 
+- [Public Rust transport](./Transport.md)
 - [Server gateway and architecture](./Gateway.md)
 - [Head detection and benchmarks](./Head-detection.md)
 - [Prometheus metrics](./Metrics.md)

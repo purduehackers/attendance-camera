@@ -12,4 +12,4 @@
 *.brep binary
 *.woff2 binary
 # Preserve byte-for-byte hashes for archived slicer reports.
-cad/**/slice-output.txt -text -whitespace
+hardware/cad/**/slice-output.txt -text -whitespace

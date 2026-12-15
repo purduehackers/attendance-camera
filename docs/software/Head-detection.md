@@ -2,7 +2,7 @@
 
 ## December 14 live profile
 
-The mounted camera uses [head-live.example.toml](../../install/head-live.example.toml)
+The mounted camera uses [head-live.example.toml](../../apps/worker/config/head-live.example.toml)
 and the existing dynamic wesjos YOLOv8n export. The file
 `local/models/v8n-head-dynamic.onnx` has SHA-256
 `8b78edd9332390bd3f45d8e3ad03e02e313a998900f3b00d60b449784f02fa97`.
@@ -79,7 +79,7 @@ To reproduce the worker benchmark, supply a directory containing
 `frame-*.png` inputs and install the configured model first.
 
 ```sh
-uv run python scripts/benchmark_pipeline.py local/head-evaluation/frames \
+uv run python apps/worker/scripts/benchmark_pipeline.py local/head-evaluation/frames \
   --width 1280 --fps 60 --seconds 25 --threads 4 --burst-ms 450
 ```
 
@@ -153,7 +153,7 @@ Benchmark the current worker with the model and the original stills available.
 
 ```sh
 benchmark_attendance_vga() {
-  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 uv run python scripts/benchmark_pipeline.py \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 uv run python apps/worker/scripts/benchmark_pipeline.py \
     local/head-evaluation/frames --width 640 --height 480 --fps 90 --motion "$@"
 }
 benchmark_attendance_vga --jobs 1 --threads 4 --seconds 25
@@ -230,7 +230,7 @@ hoods, hats, different hair, motion blur, darkness, and door occlusion are untes
 The wesjos model card declares AGPL-3.0. The DeepGHS card does not give an explicit
 weight license; its weights remain downloaded local assets and are not committed
 or represented as Apache-2.0. Source revisions and SHA-256 checks are pinned in
-`scripts/prepare_head_models.py`; the export manifest records local ONNX hashes.
+`apps/worker/scripts/prepare_head_models.py`; the export manifest records local ONNX hashes.
 
 ## Doorway and direction
 
@@ -262,9 +262,9 @@ Prepare weights on a development machine; the server does not need PyTorch:
 uv venv local/model-eval --python 3.12
 uv pip install --python local/model-eval/bin/python \
   ultralytics==8.4.213 onnx==1.23.2 onnxruntime==1.32.0
-local/model-eval/bin/python scripts/prepare_head_models.py
-uv run python scripts/evaluate_stills.py \
-  --config install/head-server.example.toml \
+local/model-eval/bin/python apps/worker/scripts/prepare_head_models.py
+uv run python apps/worker/scripts/evaluate_stills.py \
+  --config apps/worker/config/head-server.example.toml \
   --input local/head-evaluation/frames \
   --output local/head-evaluation/onnx \
   --annotations local/head-evaluation/annotations.json
@@ -292,7 +292,7 @@ full-precision graph retained the six-frame result. Its secondary model is the
 same pinned YOLOv8n checkpoint exported with dynamic spatial dimensions:
 
 ```sh
-local/model-eval/bin/python scripts/prepare_head_models.py --dynamic --input-size 512
+local/model-eval/bin/python apps/worker/scripts/prepare_head_models.py --dynamic --input-size 512
 ```
 
 The export's 512-pixel example shape is dynamic; production inference uses 416.
@@ -325,7 +325,7 @@ The new Python files require no production dependency changes.
    4 processed fps; do not assume the development Mac's speed transfers to Xeon.
    Inference must also fit the existing 2 GiB service cap. If it cannot keep up,
    revisit model/input size against independent examples before relying on counts.
-4. Merge the detector/model/head settings from `install/head-server-cpu.example.toml`
+4. Merge the detector/model/head settings from `apps/worker/config/head-server-cpu.example.toml`
    into private `local/server.toml`, preserving database, credentials, camera
    transport, allowed hosts, and existing service ports. Do not overwrite server.env.
 5. Restart the existing worker, verify fresh status and an annotated preview through

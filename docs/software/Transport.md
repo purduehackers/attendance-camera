@@ -66,7 +66,7 @@ The root Cargo manifest defines the native Vercel Rust function at `api/relay.rs
 
 Do not give production credentials to fork/preview builds. Local relay testing uses `RELAY_BIND=127.0.0.1:3000` and `PUBLIC_ORIGIN=http://127.0.0.1:3000`. Only loopback Redis may use unencrypted `redis://`.
 
-The Rust relay embeds the static Astro dashboard in `web/built/`, built from the official Purdue Hackers components and theme. Rebuild with `bun install --cwd web --frozen-lockfile` and `bun run --cwd web build` before Cargo when changing the UI; commit source and generated output together. CI checks for drift.
+The Rust relay embeds the Astro pages from `apps/dashboard/built/`. After `make setup`, run `make build` to regenerate the dashboard before compiling the binaries. Commit source and generated output together. CI checks for drift.
 
 ID sign-in uses authorization code + PKCE S256, a browser-bound random state, a nonce, and the provider's current discovery/JWKS. The OIDC library verifies signature, issuer, audience, expiration and nonce; the relay also verifies `at_hash` when supplied. Only signed `organizer`/`admin` roles create a session. `__Host-attendance` is Secure, HttpOnly and SameSite=Lax; it expires after one hour or earlier if the ID token expires. Roles are rechecked on the next login; removing a role may take up to that session lifetime to take effect. POST sign-out revokes the Redis session. Unauthenticated pages redirect to sign-in, while private API calls return 401. The provider's login session is not logged out globally. No public Basic-auth fallback exists. The PH bridge still uses `ATTENDANCE_TOKEN` for its private loopback API.
 
@@ -81,10 +81,10 @@ sudo -u p-attendance -i
 cd ~/attendance-camera
 cargo build --locked --release --bin attendance-bridge
 install -Dm755 target/release/attendance-bridge local/bin/attendance-bridge
-# Create local/transport.env using install/transport.env.example.
+# Create local/transport.env using deploy/server/transport.env.example.
 # It needs only REDIS_URL, REDIS_NAMESPACE and ATTENDANCE_TOKEN.
 chmod 600 local/transport.env
-cp install/attendance-bridge.service ~/.config/systemd/user/
+cp deploy/server/attendance-bridge.service ~/.config/systemd/user/
 loginctl enable-linger "$USER"
 systemctl --user daemon-reload
 systemctl --user enable --now attendance-bridge
@@ -103,7 +103,7 @@ sudo install -d -m700 /etc/attendance-camera
 # Create /etc/attendance-camera/publisher.env with CAMERA_RELAY_URL,
 # CAMERA_SOURCE and CAMERA_TOKEN only. The system service reads it as root.
 sudo chmod 600 /etc/attendance-camera/publisher.env
-sudo cp install/camera-publisher.service /etc/systemd/system/
+sudo cp apps/camera/install/camera-publisher.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now camera-publisher
 ```
@@ -121,12 +121,8 @@ Each packet carries a stream ID, sequence and capture-side timestamp. Duplicates
 ## Verification
 
 ```bash
-cargo fmt --check
-cargo clippy --locked --all-targets -- -D warnings
-cargo test --locked --all-targets
-cargo build --locked --bins
-uv run scripts/test_transport.py
-uv run pytest -q
+make test-transport
+make test-worker
 ```
 
 The integration test starts an isolated Redis instance, two relay processes, a bridge, a fixture backend and a local Ed25519 OIDC issuer. It checks authentication, CSRF, request limits, cross-instance packet delivery, duplicate suppression, a forced video gap, planned socket rotation, command deduplication, signed organizer/admin authorization, rejected roles and invalid tokens, browser-bound state, callback replay rejection, logout, session expiry, and only expiring authentication keys in Redis. Synthetic transport checks are not camera/counting accuracy validation.

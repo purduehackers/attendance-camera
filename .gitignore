@@ -13,7 +13,7 @@ local/
 *.nmconnection
 recordings/
 captures/
-cad/scripts/fusion-preview.png
+hardware/cad/scripts/fusion-preview.png
 .pytest_cache/
 .ruff_cache/
 dist/
@@ -27,10 +27,12 @@ node_modules/
 
 # Local slicer scratch, raw toolpaths and job results. Keep audited 3MFs.
 /output/
+/hardware/output/
+/hardware/result.json
 /result.json
 *.gcode
-!/cad/v14/slicer/*/slice.log
-!/cad/v15/slicer/*/slice.log
+!/hardware/cad/v14/slicer/*/slice.log
+!/hardware/cad/v15/slicer/*/slice.log
 *.pt
 *.sqlite
 *.sqlite-*

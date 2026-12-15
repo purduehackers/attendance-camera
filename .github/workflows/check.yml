@@ -1,4 +1,4 @@
-name: Check project artifacts
+name: Check attendance camera
 on: [push, pull_request]
 permissions:
   contents: read
@@ -7,25 +7,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            apps
+            deploy/server
+            tests/integration
       - uses: astral-sh/setup-uv@v7
         with:
           version: '0.13.7'
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.4.0'
-      - run: bun install --cwd web --frozen-lockfile
-      - run: bun test web/tests
-      - run: bun run --cwd web build
-      - run: bun install --cwd gateway --frozen-lockfile --ignore-scripts
-      - run: bun run --cwd gateway check
-      - run: uv sync --locked --no-dev
-      - run: DEMO_WORKER_BIN="$PWD/.venv/bin/attendance-server" uv run scripts/test_gateway.py
-      - name: Verify committed dashboard assets
-        run: git diff --exit-code -- web/built && test -z "$(git ls-files --others --exclude-standard web/built)"
+      - run: make test-gateway check-assets
   legacy-transport:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            api
+            apps
+            tests/integration
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -33,38 +35,32 @@ jobs:
         with:
           version: '0.13.7'
       - run: sudo apt-get update && sudo apt-get install -y redis-server
-      - run: cargo fmt --check
-      - run: cargo clippy --locked --all-targets -- -D warnings
-      - run: cargo test --locked --all-targets
-      - run: cargo build --locked --bins
-      - run: uv run scripts/test_transport.py
-  check:
+      - run: make test-transport
+  camera-and-hardware:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s tests -p test_config.py -v
-      - run: python scripts/check_artifacts.py
-      - run: bash -n install/install.sh && bash -n scripts/camera-profile.sh
+      - run: make test-camera test-hardware
       - name: Check Python syntax without importing Fusion
         run: |
           python - <<'PY'
           import ast
+          import subprocess
           from pathlib import Path
-          for path in Path('.').rglob('*.py'):
-              if 'node_modules' in path.parts:
-                  continue
-              ast.parse(path.read_text(), filename=str(path))
+          for path in subprocess.check_output(["git", "ls-files", "*.py"], text=True).splitlines():
+              ast.parse(Path(path).read_text(), filename=path)
           PY
-  server:
+  worker:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            apps
       - uses: astral-sh/setup-uv@v7
         with:
           version: '0.13.7'
-      - run: uv sync --locked
-      - run: uv run pytest -q
-      - run: uv run ruff check src tests scripts/benchmark_pipeline.py
+      - run: make test-worker

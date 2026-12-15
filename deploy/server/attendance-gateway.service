@@ -1,0 +1,24 @@
+[Unit]
+Description=Attendance dashboard, authentication, API and live stream
+After=network-online.target attendance-server.service
+Wants=network-online.target attendance-server.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/attendance-camera/local/gateway-app
+EnvironmentFile=%h/attendance-camera/local/gateway.env
+ExecStartPre=/bin/sh -ec 'if test -S "$ATTENDANCE_METRICS_SOCKET"; then rm -- "$ATTENDANCE_METRICS_SOCKET"; fi'
+ExecStart=%h/attendance-camera/local/bin/bun run apps/gateway/src/main.ts
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/attendance-camera/local/gateway-auth %h/sockets
+MemoryMax=512M
+UMask=0077
+
+[Install]
+WantedBy=default.target
