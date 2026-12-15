@@ -1,0 +1,70 @@
+{
+  "revision": "v29",
+  "black_printed_pieces": 8,
+  "yellow_material_regions": 2,
+  "magnet_discs_10x3_mm": 12,
+  "magnet_pockets": {
+    "diameter_mm": 10.4,
+    "depth_mm": 3.15,
+    "main_cover_pairs": 4,
+    "camera_cap_pairs": 2
+  },
+  "fasteners": {
+    "M3x10": 6,
+    "M2.5x10": 4,
+    "M2x8": 4,
+    "M5x30_owned_knob": 2
+  },
+  "heat_set_inserts": [
+    {
+      "thread": "M3",
+      "OD_mm": 5,
+      "length_mm": 6,
+      "pilot_mm": 4.7,
+      "quantity": 6
+    },
+    {
+      "thread": "M2.5",
+      "OD_mm": 3.5,
+      "length_mm": 4,
+      "pilot_mm": 3.2,
+      "quantity": 4
+    },
+    {
+      "thread": "M2",
+      "OD_mm": 3.2,
+      "length_mm": 4,
+      "pilot_mm": 2.9,
+      "quantity": 4
+    },
+    {
+      "thread": "M5",
+      "OD_mm": 7,
+      "length_mm": 10,
+      "pilot_mm": 6.6,
+      "quantity": 2
+    }
+  ],
+  "straps": {
+    "quantity": 2,
+    "modeled_width_mm": 10,
+    "modeled_thickness_mm": 1,
+    "suggested_length_mm": 300,
+    "slot_width_mm": 14,
+    "slot_height_mm": 3,
+    "slot_end_radius_mm": 1,
+    "slots_through_rear_wall": 4,
+    "physical_route_verified": false
+  },
+  "rubber_pads": 6,
+  "physical_fit_tested": false,
+  "camera_pod_joint": {
+    "screws": "2 x M3 x 10",
+    "insert": "2 x M3 L6 D5",
+    "pilot_mm": 4.7,
+    "screw_clearance_mm": 3.6,
+    "mating_face": "flat, square, nominal zero gap",
+    "register_side_clearance_mm": 0.3,
+    "register_end_clearance_mm": 0.3
+  }
+}

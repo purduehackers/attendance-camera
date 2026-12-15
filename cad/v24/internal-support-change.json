@@ -1,0 +1,141 @@
+{
+  "source_revision": "v23",
+  "changed_parts": [
+    "04",
+    "07"
+  ],
+  "unchanged_clamp_geometry": true,
+  "protected_regions": [
+    {
+      "part": "04",
+      "region": "M3 insert bore and surrounding seat (58, 0)",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "part": "04",
+      "region": "M3 insert bore and surrounding seat (84, 26)",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "part": "04",
+      "region": "M3 insert bore and surrounding seat (110, 0)",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "part": "04",
+      "region": "M3 insert bore and surrounding seat (69, 0)",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "part": "04",
+      "region": "M3 insert bore and surrounding seat (99, 0)",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "part": "04",
+      "region": "M2 insert bore and seating face (73.5, -7.15)",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "part": "04",
+      "region": "M2 insert bore and seating face (73.5, 6.35)",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "part": "04",
+      "region": "M2 insert bore and seating face (94.5, -7.15)",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "part": "04",
+      "region": "M2 insert bore and seating face (94.5, 6.35)",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "part": "07",
+      "region": "M3 flat screw seat and shaft hole (58, 0)",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "part": "07",
+      "region": "M3 driver and washer access void (58, 0)",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "part": "07",
+      "region": "M3 flat screw seat and shaft hole (84, 26)",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "part": "07",
+      "region": "M3 driver and washer access void (84, 26)",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "part": "07",
+      "region": "M3 flat screw seat and shaft hole (110, 0)",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "part": "07",
+      "region": "M3 driver and washer access void (110, 0)",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "part": "07",
+      "region": "Lens collar, aperture and optical flare",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "part": "07",
+      "region": "All exterior surfaces unchanged",
+      "symmetric_difference_mm3": 0.0
+    }
+  ],
+  "component_changes": [
+    {
+      "part": "F1",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "part": "F2",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "part": "02",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "part": "R1",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "part": "R2",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "part": "04",
+      "volume_change_mm3": -151.6427499999935
+    },
+    {
+      "part": "05",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "part": "06",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "part": "07",
+      "volume_change_mm3": 385.3359260665741
+    },
+    {
+      "part": "01",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "part": "03",
+      "volume_change_mm3": 0.0
+    }
+  ]
+}

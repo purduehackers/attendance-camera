@@ -1,0 +1,38 @@
+{
+  "source_project": "/Users/ray/Projects/play/attendance-camera/output/v29/OrcaCube-preserved-before-v29-preview.3mf",
+  "source_sha256": "ee5619b3662e8763ba1aa0fd9f626f7645513f75bdd0d178185e6e5b506b2529",
+  "source_preset": "A1 mini PETG Basic - ObXidian Speed",
+  "global_overrides": {
+    "wall_loops": "4",
+    "sparse_infill_density": "30%",
+    "sparse_infill_pattern": "gyroid",
+    "top_shell_layers": "6",
+    "bottom_shell_layers": "6",
+    "enable_support": "1",
+    "support_type": "normal(auto)",
+    "support_style": "snug",
+    "support_threshold_angle": "45",
+    "support_on_build_plate_only": "0",
+    "support_critical_regions_only": "0",
+    "bridge_no_support": "1",
+    "max_bridge_length": "8",
+    "brim_type": "outer_only",
+    "brim_width": "7",
+    "brim_object_gap": "0.15",
+    "enable_prime_tower": "0",
+    "curr_bed_type": "Textured PEI Plate"
+  },
+  "hook_overrides": {
+    "wall_loops": "6",
+    "sparse_infill_density": "50%"
+  },
+  "models": {
+    "00-fit-coupon": "8a6f99dfdb4f65f6ceebe8bd2b469ebb7ee7e9090635230008690c4f4c45723d",
+    "03-clamp-1": "61786def31a63485723bf5a969af7ad837d20b8773607f9bb1e31bcfee55662a",
+    "03-clamp-2": "5e0d4b29f753427f53ef10db25d3cae2ecc710b799f76087b21aef5fccae224c",
+    "04-pressure-shoe-1": "d03c6107409c8557db5d65258ca15a82479e41315cc6fd0655739b2e8bede518",
+    "04-pressure-shoe-2": "0073245cc0c361edc4620d2b77531cdffa6e55015f008c42dcff1239e2a8080b",
+    "05-camera-cap": "7b7bcf6489f6f18d1148e8f4fa90e650c4cb52b04744f3e932342661c851c0f2",
+    "06-camera-pod": "cd59b9d398d3098124e723a566bd64dce87ce81e5ccfb069caf5df7fcb80d20e"
+  }
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "file": "04-pressure-shoe-1.stl",
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "bounds": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        20.0,
+        20.0,
+        6.0
+      ]
+    ]
+  },
+  {
+    "file": "04-pressure-shoe-2.stl",
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "bounds": [
+      [
+        0.0,
+        7.105427357601002e-15,
+        0.0
+      ],
+      [
+        20.0,
+        20.0,
+        6.0
+      ]
+    ]
+  },
+  {
+    "file": "02-magnetic-cover.stl",
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "bounds": [
+      [
+        0.0,
+        -1.6648169203976236e-16,
+        -5.766205905191211e-16
+      ],
+      [
+        220.0,
+        148.0,
+        42.20000076293945
+      ]
+    ]
+  },
+  {
+    "file": "03-clamp-2.stl",
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "bounds": [
+      [
+        9.999999406318238e-08,
+        1.0000000116860974e-07,
+        -1.5524400004942115e-16
+      ],
+      [
+        112.5,
+        69.5999984741211,
+        26.0
+      ]
+    ]
+  },
+  {
+    "file": "F1-yellow-logo.stl",
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "bounds": [
+      [
+        78.0,
+        84.7947006225586,
+        0.0
+      ],
+      [
+        99.33320617675781,
+        105.38372039794922,
+        0.800000011920929
+      ]
+    ]
+  },
+  {
+    "file": "03-clamp-1.stl",
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "bounds": [
+      [
+        1.0000000116860974e-07,
+        9.999999406318238e-08,
+        -1.4210854715202004e-14
+      ],
+      [
+        112.5,
+        69.5999984741211,
+        26.0
+      ]
+    ]
+  },
+  {
+    "file": "05-camera-cap.stl",
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "bounds": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        57.400001525878906,
+        71.0,
+        4.0
+      ]
+    ]
+  },
+  {
+    "file": "00-fit-coupon.stl",
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "bounds": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        66.0,
+        24.0,
+        6.0
+      ]
+    ]
+  },
+  {
+    "file": "F2-yellow-logo.stl",
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "bounds": [
+      [
+        99.33320617675781,
+        43.61627960205078,
+        0.0
+      ],
+      [
+        142.0,
+        105.38372039794922,
+        0.800000011920929
+      ]
+    ]
+  },
+  {
+    "file": "01-main-chassis.stl",
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "bounds": [
+      [
+        0.0,
+        0.0,
+        1.0000174199831235e-07
+      ],
+      [
+        220.0,
+        114.0,
+        148.0
+      ]
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "release": "https://github.com/bambulab/BambuStudio/releases/tag/v02.09.01.70",
+  "profiles": {
+    "machine/Bambu Lab A1 mini 0.4 nozzle.json": "c9e61a08e6adbf493c851d186fd4beb4281bf9a3a4981e64cfe0e8ec5f909c4b",
+    "machine/fdm_bbl_3dp_001_common.json": "f911d4012d803184927b48d149eb18e30e98317109424ecc988caeb9c204504a",
+    "machine/fdm_machine_common.json": "8adb536acf0fda1ff91e437d6581a2e501ac98b8eea4004115edfd059498c64e",
+    "machine/Bambu Lab A1 mini 0.4 nozzle template machine_start_gcode.json": "5c75a615095122b6de6e2cf9a00b2a27b44061c1328a150b064e91598dc4c262",
+    "machine/Bambu Lab A1 mini 0.4 nozzle template machine_end_gcode.json": "1cd56e099b40c522de5148e53146aab6472d1250a131635b26e4b35d87ad3ccc",
+    "machine/Bambu Lab A1 mini 0.4 nozzle template layer_change_gcode.json": "26d50465465d33a44c3f72cbcfab14fdfe12de862c21fb3ee615a2c609ce768e",
+    "machine/Bambu Lab A1 mini 0.4 nozzle template time_lapse_gcode.json": "385469b86f757ad36e28e639cc091c996973226b79f9968b7cf2bfeefd8bd430",
+    "machine/Bambu Lab A1 mini 0.4 nozzle template change_filament_gcode.json": "85860519e1585207e2f7cc9b3bdc8b84081a25157b92689d3060330e9872d8b1",
+    "process/0.20mm Standard @BBL A1M.json": "63ec2011ff43a0eb639bc550688f16a02dc4c90746d20313748eb19e7d5fb273",
+    "process/fdm_process_single_0.20.json": "cdda8d56d67f62a0faa892cb6efc605ebb5c745bf742f6ead4daaeb6627c182a",
+    "process/fdm_process_single_common.json": "05b38ac1318e465e817978b36da51754f928da0172738a20bb3a8d4a69eb4769",
+    "process/fdm_process_common.json": "01aade8883965f60ec3e481680946a13d1656ed94741d887125938edf4d3e36b",
+    "filament/Bambu PETG Basic @BBL A1M 0.4 nozzle.json": "a6d55c9b262c48736c349c1c5faffb6c432e0826155e40f10b05d9b0b61ddd1d",
+    "filament/Bambu PETG Basic @base.json": "59f26bdc2a5515f48976ed41a88674acc52f99837d55c5e57868a591b7b68c56",
+    "filament/fdm_filament_pet.json": "43761b3156ac2390a255dbf299ac7c013556c1579473eae4f347611b0f203d64",
+    "filament/fdm_filament_common.json": "20cd180533ef29214dea72fb96173758719a263f6109a781a5ecdd22b6ba771f"
+  },
+  "material": "Bambu PETG Basic",
+  "nozzle": "E3D High Flow ObXidian A1 0.4 mm",
+  "flow_limit_mm3_s": 13,
+  "basis": "Official Bambu A1 Mini PETG Basic baseline; custom conservative profile, not E3D tuned MakerWorld preset",
+  "e3d_support": "https://e3d-online.com/pages/bambu-lab-a1-support-obxidian-nozzle",
+  "physical_flow_calibrated": false
+}

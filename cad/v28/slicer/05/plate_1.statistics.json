@@ -1,0 +1,802 @@
+{
+  "version": 1,
+  "generator": "OrcaSlicer 2.5.3",
+  "units": {
+    "time": "s",
+    "length": "mm",
+    "volume": "mm3",
+    "weight": "g"
+  },
+  "summary": {
+    "time": 2892.003,
+    "prepare_time": 378.902,
+    "travel_time": 418.129,
+    "travel_distance": 17526.6,
+    "layer_count": 23,
+    "volume": 11502.237,
+    "weight": 14.3778,
+    "filament_cost": 0.2,
+    "filament_changes": 0,
+    "filaments": [
+      {
+        "id": 1,
+        "length": 4782.07,
+        "volume": 11502.237,
+        "weight": 14.3778,
+        "cost": 0.2,
+        "model": {
+          "volume": 11475.486,
+          "weight": 14.3444
+        },
+        "support": {
+          "volume": 26.751,
+          "weight": 0.0334
+        },
+        "prime_tower": {
+          "volume": 0.0,
+          "weight": 0.0
+        },
+        "flush": {
+          "volume": 0.0,
+          "weight": 0.0
+        }
+      }
+    ],
+    "features": {
+      "Inner wall": {
+        "time": 241.25,
+        "volume": 1292.728,
+        "weight": 1.6159
+      },
+      "Outer wall": {
+        "time": 128.441,
+        "volume": 437.444,
+        "weight": 0.5468
+      },
+      "Overhang wall": {
+        "time": 2.128,
+        "volume": 3.455,
+        "weight": 0.0043
+      },
+      "Sparse infill": {
+        "time": 309.228,
+        "volume": 1435.646,
+        "weight": 1.7946
+      },
+      "Internal solid infill": {
+        "time": 856.679,
+        "volume": 5694.859,
+        "weight": 7.1186
+      },
+      "Top surface": {
+        "time": 259.356,
+        "volume": 724.269,
+        "weight": 0.9053
+      },
+      "Bottom surface": {
+        "time": 226.861,
+        "volume": 652.428,
+        "weight": 0.8155
+      },
+      "Bridge": {
+        "time": 1.194,
+        "volume": 1.87,
+        "weight": 0.0023
+      },
+      "Internal Bridge": {
+        "time": 198.285,
+        "volume": 863.805,
+        "weight": 1.0798
+      },
+      "Gap infill": {
+        "time": 2.526,
+        "volume": 3.646,
+        "weight": 0.0046
+      },
+      "Brim": {
+        "time": 144.808,
+        "volume": 308.229,
+        "weight": 0.3853
+      },
+      "Support": {
+        "time": 7.734,
+        "volume": 17.395,
+        "weight": 0.0217
+      },
+      "Support interface": {
+        "time": 3.415,
+        "volume": 9.357,
+        "weight": 0.0117
+      },
+      "Custom": {
+        "time": 16.185,
+        "volume": 57.106,
+        "weight": 0.0714
+      }
+    }
+  },
+  "layers": [
+    {
+      "z": 0.2,
+      "time": 801.094,
+      "travel_time": 306.415,
+      "volume": 1115.367,
+      "weight": 1.3942,
+      "features": {
+        "Inner wall": {
+          "time": 29.189,
+          "volume": 62.206,
+          "weight": 0.0778
+        },
+        "Outer wall": {
+          "time": 10.048,
+          "volume": 21.326,
+          "weight": 0.0267
+        },
+        "Bottom surface": {
+          "time": 226.861,
+          "volume": 652.428,
+          "weight": 0.8155
+        },
+        "Brim": {
+          "time": 144.808,
+          "volume": 308.229,
+          "weight": 0.3853
+        },
+        "Support": {
+          "time": 7.062,
+          "volume": 14.072,
+          "weight": 0.0176
+        },
+        "Custom": {
+          "time": 16.185,
+          "volume": 57.106,
+          "weight": 0.0714
+        }
+      }
+    },
+    {
+      "z": 0.4,
+      "time": 116.807,
+      "travel_time": 2.378,
+      "volume": 742.912,
+      "weight": 0.9286,
+      "features": {
+        "Inner wall": {
+          "time": 9.296,
+          "volume": 56.019,
+          "weight": 0.07
+        },
+        "Outer wall": {
+          "time": 5.0,
+          "volume": 17.7,
+          "weight": 0.0221
+        },
+        "Internal solid infill": {
+          "time": 99.9,
+          "volume": 669.193,
+          "weight": 0.8365
+        }
+      }
+    },
+    {
+      "z": 0.45,
+      "time": 3.312,
+      "travel_time": 2.503,
+      "volume": 3.323,
+      "weight": 0.0042,
+      "features": {
+        "Support": {
+          "time": 0.673,
+          "volume": 3.323,
+          "weight": 0.0042
+        }
+      }
+    },
+    {
+      "z": 0.6,
+      "time": 116.262,
+      "travel_time": 2.149,
+      "volume": 742.912,
+      "weight": 0.9286,
+      "features": {
+        "Inner wall": {
+          "time": 9.296,
+          "volume": 56.019,
+          "weight": 0.07
+        },
+        "Outer wall": {
+          "time": 5.0,
+          "volume": 17.7,
+          "weight": 0.0221
+        },
+        "Internal solid infill": {
+          "time": 99.608,
+          "volume": 669.193,
+          "weight": 0.8365
+        }
+      }
+    },
+    {
+      "z": 0.7,
+      "time": 2.725,
+      "travel_time": 1.357,
+      "volume": 3.119,
+      "weight": 0.0039,
+      "features": {
+        "Support interface": {
+          "time": 1.239,
+          "volume": 3.119,
+          "weight": 0.0039
+        }
+      }
+    },
+    {
+      "z": 0.8,
+      "time": 131.7,
+      "travel_time": 6.334,
+      "volume": 743.73,
+      "weight": 0.9297,
+      "features": {
+        "Inner wall": {
+          "time": 11.97,
+          "volume": 69.474,
+          "weight": 0.0868
+        },
+        "Outer wall": {
+          "time": 5.0,
+          "volume": 17.7,
+          "weight": 0.0221
+        },
+        "Internal solid infill": {
+          "time": 93.066,
+          "volume": 618.447,
+          "weight": 0.7731
+        },
+        "Top surface": {
+          "time": 14.035,
+          "volume": 37.877,
+          "weight": 0.0473
+        },
+        "Gap infill": {
+          "time": 0.198,
+          "volume": 0.233,
+          "weight": 0.0003
+        }
+      }
+    },
+    {
+      "z": 0.95,
+      "time": 2.777,
+      "travel_time": 1.399,
+      "volume": 3.119,
+      "weight": 0.0039,
+      "features": {
+        "Support interface": {
+          "time": 1.239,
+          "volume": 3.119,
+          "weight": 0.0039
+        }
+      }
+    },
+    {
+      "z": 1.0,
+      "time": 117.102,
+      "travel_time": 4.826,
+      "volume": 710.273,
+      "weight": 0.8878,
+      "features": {
+        "Inner wall": {
+          "time": 11.97,
+          "volume": 69.332,
+          "weight": 0.0867
+        },
+        "Outer wall": {
+          "time": 6.373,
+          "volume": 22.513,
+          "weight": 0.0281
+        },
+        "Internal solid infill": {
+          "time": 92.985,
+          "volume": 618.232,
+          "weight": 0.7728
+        },
+        "Gap infill": {
+          "time": 0.15,
+          "volume": 0.196,
+          "weight": 0.0002
+        }
+      }
+    },
+    {
+      "z": 1.2,
+      "time": 118.976,
+      "travel_time": 5.537,
+      "volume": 713.392,
+      "weight": 0.8917,
+      "features": {
+        "Inner wall": {
+          "time": 11.97,
+          "volume": 69.332,
+          "weight": 0.0867
+        },
+        "Outer wall": {
+          "time": 6.373,
+          "volume": 22.513,
+          "weight": 0.0281
+        },
+        "Internal solid infill": {
+          "time": 93.034,
+          "volume": 618.232,
+          "weight": 0.7728
+        },
+        "Gap infill": {
+          "time": 0.15,
+          "volume": 0.196,
+          "weight": 0.0002
+        },
+        "Support interface": {
+          "time": 0.938,
+          "volume": 3.119,
+          "weight": 0.0039
+        }
+      }
+    },
+    {
+      "z": 1.4,
+      "time": 70.349,
+      "travel_time": 4.623,
+      "volume": 283.372,
+      "weight": 0.3542,
+      "features": {
+        "Inner wall": {
+          "time": 11.67,
+          "volume": 69.332,
+          "weight": 0.0867
+        },
+        "Outer wall": {
+          "time": 6.373,
+          "volume": 22.513,
+          "weight": 0.0281
+        },
+        "Sparse infill": {
+          "time": 46.778,
+          "volume": 191.331,
+          "weight": 0.2392
+        },
+        "Gap infill": {
+          "time": 0.15,
+          "volume": 0.196,
+          "weight": 0.0002
+        }
+      }
+    },
+    {
+      "z": 1.6,
+      "time": 64.563,
+      "travel_time": 4.772,
+      "volume": 268.032,
+      "weight": 0.335,
+      "features": {
+        "Inner wall": {
+          "time": 11.864,
+          "volume": 68.694,
+          "weight": 0.0859
+        },
+        "Outer wall": {
+          "time": 6.538,
+          "volume": 21.838,
+          "weight": 0.0273
+        },
+        "Overhang wall": {
+          "time": 2.128,
+          "volume": 3.455,
+          "weight": 0.0043
+        },
+        "Sparse infill": {
+          "time": 37.036,
+          "volume": 171.979,
+          "weight": 0.215
+        },
+        "Bridge": {
+          "time": 1.194,
+          "volume": 1.87,
+          "weight": 0.0023
+        },
+        "Gap infill": {
+          "time": 0.15,
+          "volume": 0.196,
+          "weight": 0.0002
+        }
+      }
+    },
+    {
+      "z": 1.8,
+      "time": 53.559,
+      "travel_time": 4.346,
+      "volume": 266.72,
+      "weight": 0.3334,
+      "features": {
+        "Inner wall": {
+          "time": 12.533,
+          "volume": 71.261,
+          "weight": 0.0891
+        },
+        "Outer wall": {
+          "time": 6.587,
+          "volume": 23.109,
+          "weight": 0.0289
+        },
+        "Sparse infill": {
+          "time": 28.555,
+          "volume": 170.038,
+          "weight": 0.2125
+        },
+        "Internal solid infill": {
+          "time": 0.61,
+          "volume": 2.116,
+          "weight": 0.0026
+        },
+        "Gap infill": {
+          "time": 0.15,
+          "volume": 0.196,
+          "weight": 0.0002
+        }
+      }
+    },
+    {
+      "z": 2.0,
+      "time": 69.298,
+      "travel_time": 4.425,
+      "volume": 278.224,
+      "weight": 0.3478,
+      "features": {
+        "Inner wall": {
+          "time": 12.533,
+          "volume": 71.261,
+          "weight": 0.0891
+        },
+        "Outer wall": {
+          "time": 6.587,
+          "volume": 23.109,
+          "weight": 0.0289
+        },
+        "Sparse infill": {
+          "time": 44.239,
+          "volume": 181.543,
+          "weight": 0.2269
+        },
+        "Internal solid infill": {
+          "time": 0.61,
+          "volume": 2.116,
+          "weight": 0.0026
+        },
+        "Gap infill": {
+          "time": 0.15,
+          "volume": 0.196,
+          "weight": 0.0002
+        }
+      }
+    },
+    {
+      "z": 2.2,
+      "time": 70.674,
+      "travel_time": 4.308,
+      "volume": 301.289,
+      "weight": 0.3766,
+      "features": {
+        "Inner wall": {
+          "time": 12.533,
+          "volume": 71.261,
+          "weight": 0.0891
+        },
+        "Outer wall": {
+          "time": 6.587,
+          "volume": 23.109,
+          "weight": 0.0289
+        },
+        "Sparse infill": {
+          "time": 45.717,
+          "volume": 204.607,
+          "weight": 0.2558
+        },
+        "Internal solid infill": {
+          "time": 0.61,
+          "volume": 2.116,
+          "weight": 0.0026
+        },
+        "Gap infill": {
+          "time": 0.15,
+          "volume": 0.196,
+          "weight": 0.0002
+        }
+      }
+    },
+    {
+      "z": 2.4,
+      "time": 63.75,
+      "travel_time": 4.191,
+      "volume": 273.787,
+      "weight": 0.3422,
+      "features": {
+        "Inner wall": {
+          "time": 12.533,
+          "volume": 71.261,
+          "weight": 0.0891
+        },
+        "Outer wall": {
+          "time": 6.587,
+          "volume": 23.109,
+          "weight": 0.0289
+        },
+        "Sparse infill": {
+          "time": 38.908,
+          "volume": 177.105,
+          "weight": 0.2214
+        },
+        "Internal solid infill": {
+          "time": 0.61,
+          "volume": 2.116,
+          "weight": 0.0026
+        },
+        "Gap infill": {
+          "time": 0.15,
+          "volume": 0.196,
+          "weight": 0.0002
+        }
+      }
+    },
+    {
+      "z": 2.6,
+      "time": 53.392,
+      "travel_time": 3.906,
+      "volume": 268.784,
+      "weight": 0.336,
+      "features": {
+        "Inner wall": {
+          "time": 12.533,
+          "volume": 71.261,
+          "weight": 0.0891
+        },
+        "Outer wall": {
+          "time": 6.587,
+          "volume": 23.109,
+          "weight": 0.0289
+        },
+        "Sparse infill": {
+          "time": 28.954,
+          "volume": 172.103,
+          "weight": 0.2151
+        },
+        "Internal solid infill": {
+          "time": 0.61,
+          "volume": 2.116,
+          "weight": 0.0026
+        },
+        "Gap infill": {
+          "time": 0.15,
+          "volume": 0.196,
+          "weight": 0.0002
+        }
+      }
+    },
+    {
+      "z": 2.8,
+      "time": 67.334,
+      "travel_time": 4.056,
+      "volume": 282.063,
+      "weight": 0.3526,
+      "features": {
+        "Inner wall": {
+          "time": 12.112,
+          "volume": 69.351,
+          "weight": 0.0867
+        },
+        "Outer wall": {
+          "time": 6.587,
+          "volume": 23.109,
+          "weight": 0.0289
+        },
+        "Sparse infill": {
+          "time": 39.041,
+          "volume": 166.94,
+          "weight": 0.2087
+        },
+        "Internal solid infill": {
+          "time": 2.997,
+          "volume": 18.052,
+          "weight": 0.0226
+        },
+        "Top surface": {
+          "time": 1.797,
+          "volume": 4.416,
+          "weight": 0.0055
+        },
+        "Gap infill": {
+          "time": 0.15,
+          "volume": 0.196,
+          "weight": 0.0002
+        }
+      }
+    },
+    {
+      "z": 3.0,
+      "time": 221.117,
+      "travel_time": 3.79,
+      "volume": 955.846,
+      "weight": 1.1948,
+      "features": {
+        "Inner wall": {
+          "time": 11.97,
+          "volume": 69.332,
+          "weight": 0.0867
+        },
+        "Outer wall": {
+          "time": 6.373,
+          "volume": 22.513,
+          "weight": 0.0281
+        },
+        "Internal Bridge": {
+          "time": 198.285,
+          "volume": 863.805,
+          "weight": 1.0798
+        },
+        "Gap infill": {
+          "time": 0.15,
+          "volume": 0.196,
+          "weight": 0.0002
+        }
+      }
+    },
+    {
+      "z": 3.2,
+      "time": 117.312,
+      "travel_time": 4.919,
+      "volume": 710.273,
+      "weight": 0.8878,
+      "features": {
+        "Inner wall": {
+          "time": 11.97,
+          "volume": 69.332,
+          "weight": 0.0867
+        },
+        "Outer wall": {
+          "time": 6.373,
+          "volume": 22.513,
+          "weight": 0.0281
+        },
+        "Internal solid infill": {
+          "time": 93.034,
+          "volume": 618.232,
+          "weight": 0.7728
+        },
+        "Gap infill": {
+          "time": 0.15,
+          "volume": 0.196,
+          "weight": 0.0002
+        }
+      }
+    },
+    {
+      "z": 3.4,
+      "time": 117.114,
+      "travel_time": 5.112,
+      "volume": 710.273,
+      "weight": 0.8878,
+      "features": {
+        "Inner wall": {
+          "time": 11.67,
+          "volume": 69.332,
+          "weight": 0.0867
+        },
+        "Outer wall": {
+          "time": 6.373,
+          "volume": 22.513,
+          "weight": 0.0281
+        },
+        "Internal solid infill": {
+          "time": 92.985,
+          "volume": 618.232,
+          "weight": 0.7728
+        },
+        "Gap infill": {
+          "time": 0.15,
+          "volume": 0.196,
+          "weight": 0.0002
+        }
+      }
+    },
+    {
+      "z": 3.6,
+      "time": 117.334,
+      "travel_time": 4.934,
+      "volume": 710.273,
+      "weight": 0.8878,
+      "features": {
+        "Inner wall": {
+          "time": 11.97,
+          "volume": 69.332,
+          "weight": 0.0867
+        },
+        "Outer wall": {
+          "time": 6.373,
+          "volume": 22.513,
+          "weight": 0.0281
+        },
+        "Internal solid infill": {
+          "time": 93.034,
+          "volume": 618.232,
+          "weight": 0.7728
+        },
+        "Gap infill": {
+          "time": 0.15,
+          "volume": 0.196,
+          "weight": 0.0002
+        }
+      }
+    },
+    {
+      "z": 3.8,
+      "time": 117.114,
+      "travel_time": 5.112,
+      "volume": 710.273,
+      "weight": 0.8878,
+      "features": {
+        "Inner wall": {
+          "time": 11.67,
+          "volume": 69.332,
+          "weight": 0.0867
+        },
+        "Outer wall": {
+          "time": 6.373,
+          "volume": 22.513,
+          "weight": 0.0281
+        },
+        "Internal solid infill": {
+          "time": 92.985,
+          "volume": 618.232,
+          "weight": 0.7728
+        },
+        "Gap infill": {
+          "time": 0.15,
+          "volume": 0.196,
+          "weight": 0.0002
+        }
+      }
+    },
+    {
+      "z": 4.0,
+      "time": 277.338,
+      "travel_time": 26.738,
+      "volume": 704.88,
+      "weight": 0.8811,
+      "features": {
+        "Outer wall": {
+          "time": 6.349,
+          "volume": 22.424,
+          "weight": 0.028
+        },
+        "Top surface": {
+          "time": 243.525,
+          "volume": 681.976,
+          "weight": 0.8525
+        },
+        "Gap infill": {
+          "time": 0.08,
+          "volume": 0.48,
+          "weight": 0.0006
+        }
+      }
+    }
+  ],
+  "objects": [
+    {
+      "name": "05-camera-cap.stl",
+      "instance": 0,
+      "volume": 11110.151,
+      "weight": 13.8877,
+      "support_volume": 26.751,
+      "support_weight": 0.0334
+    }
+  ]
+}

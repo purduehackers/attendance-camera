@@ -1,0 +1,6 @@
+[2026-11-15 01:01:30.317907] [0x000000020473cf40] [warning] [BambuStudio.cpp:1845 run] cli mode, Current BambuStudio Version 02.09.01.70
+[2026-11-15 01:01:30.345022] [0x000000020473cf40] [warning] [BambuStudio.cpp:4326 run] no filament colors found in projects
+[2026-11-15 01:01:30.837003] [0x000000020473cf40] [error]   [GCodeProcessor.cpp:5973 process_T] Invalid T command (T1001).
+[2026-11-15 01:01:31.738358] [0x000000020473cf40] [error]   [GCodeProcessor.cpp:5973 process_T] Invalid T command (T65535).
+[2026-11-15 01:01:31.738374] [0x000000020473cf40] [error]   [GCodeProcessor.cpp:5973 process_T] Invalid T command (T65279).
+sandbox_extension_issue_file_to_process failed for /tmp/attendance-h2d-audit/studio/BambuStudio.app: 1 (Operation not permitted)

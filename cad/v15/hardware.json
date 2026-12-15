@@ -1,0 +1,115 @@
+{
+  "revision": "v15",
+  "screws": [
+    {
+      "thread": "M3 x 0.5",
+      "length_mm": 8,
+      "quantity": 11,
+      "head": "ISO 4762 / DIN 912 socket cap",
+      "head_envelope_mm": [
+        5.5,
+        3
+      ]
+    },
+    {
+      "thread": "M2 x 0.4",
+      "length_mm": 6,
+      "quantity": 4,
+      "head": "ISO 4762 / DIN 912 socket cap",
+      "head_envelope_mm": [
+        3.8,
+        2
+      ]
+    },
+    {
+      "thread": "M5 x 0.8",
+      "length_mm": 30,
+      "quantity": 2,
+      "head": "star knob",
+      "head_envelope_mm": [
+        25,
+        18
+      ]
+    }
+  ],
+  "heat_set_inserts": [
+    {
+      "model": "RX-M3x5.7",
+      "quantity": 11,
+      "outside_diameter_mm": 4.6,
+      "length_mm": 5.7,
+      "pilot_diameter_mm": 4,
+      "pilot_depth_mm": 6.7
+    },
+    {
+      "model": "RX-M2x4",
+      "quantity": 4,
+      "outside_diameter_mm": 3.6,
+      "length_mm": 4,
+      "pilot_diameter_mm": 3.2,
+      "pilot_depth_mm": 5.5
+    },
+    {
+      "model": "RX-M5x9.5",
+      "quantity": 2,
+      "outside_diameter_mm": 7.1,
+      "length_mm": 9.5,
+      "pilot_diameter_mm": 6.4,
+      "pilot_depth_mm": 10.5
+    }
+  ],
+  "M3_allocation": {
+    "clamp_to_deck": 4,
+    "camera_carrier_to_deck": 2,
+    "pi_keeper": 2,
+    "lens_housing_to_carrier": 3
+  },
+  "washers": {
+    "quantity": 11,
+    "size": "M3 flat",
+    "inside_diameter_mm": 3.2,
+    "outside_diameter_mm": 7,
+    "thickness_mm": 0.5
+  },
+  "loose_nuts": 0,
+  "printed_threads": 0,
+  "printed_knobs": 0,
+  "fasteners_purchased": false,
+  "actual_hardware_fit_verified": false,
+  "shopping": [
+    {
+      "item": "ruthex M2/M3/M4/M5 270-piece metric insert assortment",
+      "amazon_url": "https://www.amazon.com/dp/B08K1BVGN9",
+      "use": "4 RX-M2x4, 11 RX-M3x5.7 and 2 RX-M5x9.5; M4 inserts unused",
+      "evidence": "ruthex brand comparison table on Amazon and GE-KASTEN-001 manufacturer datasheet"
+    },
+    {
+      "item": "K Kwokker M2/M3/M4 hex socket screw, nut and washer assortment",
+      "amazon_url": "https://www.amazon.com/dp/B07K1DV93T",
+      "use": "11 M3x8, 4 M2x6 and 11 M3 flat washers; all supplied nuts and spring washers unused",
+      "evidence": "Amazon listing explicitly lists twenty screws in each required size and M3 flat washers"
+    },
+    {
+      "item": "uxcell M5x30 25 mm star knobs",
+      "amazon_url": "https://www.amazon.com/dp/B0DNK86K61",
+      "use": "2 male M5x0.8x30 knobs; bundled nuts unused",
+      "evidence": "Retained v14 hardware selection; current Amazon page could not be fetched, so availability is unverified"
+    }
+  ],
+  "specification_source": "https://www.igo3d.com/mediafiles/Sonstiges/Ruthex/ruthex_Datenblatt_RX-Serie.pdf",
+  "cad_source": "https://www.ruthex.de/pages/cad-daten",
+  "source_checked_date": "2026-11-15",
+  "note": "Nominal knurl diameter intentionally exceeds the printed pilot. Install all inserts before electronics. Buy the exact metric variants; short, VORON and UNC inserts have different geometry.",
+  "rubber_pads": {
+    "20x10x3mm": 4,
+    "20x16x3mm": 2,
+    "modeled_compressed_thickness_mm": 2.5
+  },
+  "battery_straps": {
+    "quantity": 2,
+    "width_mm": 10,
+    "reused": true
+  },
+  "loose_shoe_retaining_ties": 2,
+  "independent_tether": 1
+}

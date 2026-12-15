@@ -1,0 +1,45 @@
+{
+  "selected": "upright-normal",
+  "results": [
+    {
+      "choice": "upright-normal",
+      "source_sha256": "06bf6b55379258a7c21b57b005c2b389e3345e1159bf0ab3a04fd8fcb0298083",
+      "hours": 11.346,
+      "weight_g": 254.05,
+      "support_g": 20.6861,
+      "settings": {
+        "support_type": "normal(auto)",
+        "support_style": "snug",
+        "support_threshold_angle": "45",
+        "enable_support": "1"
+      }
+    },
+    {
+      "choice": "upright-tree",
+      "source_sha256": "06bf6b55379258a7c21b57b005c2b389e3345e1159bf0ab3a04fd8fcb0298083",
+      "hours": 12.931,
+      "weight_g": 272.276,
+      "support_g": 39.4067,
+      "settings": {
+        "support_type": "tree(auto)",
+        "support_style": "organic",
+        "support_threshold_angle": "45",
+        "enable_support": "1"
+      }
+    },
+    {
+      "choice": "back-down",
+      "source_sha256": "06bf6b55379258a7c21b57b005c2b389e3345e1159bf0ab3a04fd8fcb0298083",
+      "hours": 13.497,
+      "weight_g": 292.048,
+      "support_g": 64.7664,
+      "settings": {
+        "support_type": "normal(auto)",
+        "support_style": "snug",
+        "support_threshold_angle": "45",
+        "enable_support": "1"
+      }
+    }
+  ],
+  "reason": "Least support mass and shortest print of the three measured choices. Integrated rearward camera prevents the backplate lying directly on the bed."
+}

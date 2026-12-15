@@ -1,0 +1,42 @@
+{
+  "source": "output/v25/audit/v25-07-z+-normal-bridges8-partiallybridge",
+  "regions": [
+    {
+      "center_xy_mm": [
+        10.8,
+        34.8
+      ],
+      "bounds_z_mm": [
+        21.5,
+        22.3
+      ],
+      "width_xy_mm": 9,
+      "type": "support_blocker"
+    },
+    {
+      "center_xy_mm": [
+        36.8,
+        60.8
+      ],
+      "bounds_z_mm": [
+        21.5,
+        22.3
+      ],
+      "width_xy_mm": 9,
+      "type": "support_blocker"
+    },
+    {
+      "center_xy_mm": [
+        62.8,
+        34.8
+      ],
+      "bounds_z_mm": [
+        21.5,
+        22.3
+      ],
+      "width_xy_mm": 9,
+      "type": "support_blocker"
+    }
+  ],
+  "printable_geometry_modified": false
+}

@@ -1,0 +1,1055 @@
+[
+  {
+    "id": "000",
+    "name": "REFERENCE - Raspberry Pi4 rotated ports",
+    "body": 0,
+    "bounds": [
+      52.0,
+      8.400000000000006,
+      97.29999999999998,
+      108.0,
+      10.0,
+      182.29999999999998
+    ]
+  },
+  {
+    "id": "001",
+    "name": "REFERENCE - Raspberry Pi4 rotated ports",
+    "body": 1,
+    "bounds": [
+      92.4,
+      -7.599999999999994,
+      167.79999999999998,
+      105.60000000000002,
+      8.400000000000006,
+      185.29999999999998
+    ]
+  },
+  {
+    "id": "002",
+    "name": "REFERENCE - Raspberry Pi4 rotated ports",
+    "body": 2,
+    "bounds": [
+      74.4,
+      -7.599999999999994,
+      167.79999999999998,
+      87.6,
+      8.400000000000006,
+      185.29999999999998
+    ]
+  },
+  {
+    "id": "003",
+    "name": "REFERENCE - Raspberry Pi4 rotated ports",
+    "body": 3,
+    "bounds": [
+      54.5,
+      -5.099999999999994,
+      163.79999999999998,
+      70.5,
+      8.400000000000006,
+      185.29999999999998
+    ]
+  },
+  {
+    "id": "004",
+    "name": "REFERENCE - Raspberry Pi4 rotated ports",
+    "body": 4,
+    "bounds": [
+      101.0,
+      5.200000000000003,
+      103.99999999999999,
+      109.0,
+      8.400000000000006,
+      112.99999999999999
+    ]
+  },
+  {
+    "id": "005",
+    "name": "REFERENCE - Raspberry Pi4 rotated ports",
+    "body": 5,
+    "bounds": [
+      101.0,
+      5.400000000000006,
+      118.79999999999998,
+      109.0,
+      8.400000000000006,
+      127.79999999999998
+    ]
+  },
+  {
+    "id": "006",
+    "name": "REFERENCE - Raspberry Pi4 rotated ports",
+    "body": 6,
+    "bounds": [
+      101.0,
+      5.400000000000006,
+      132.29999999999998,
+      109.0,
+      8.400000000000006,
+      141.29999999999998
+    ]
+  },
+  {
+    "id": "007",
+    "name": "REFERENCE - Raspberry Pi4 rotated ports",
+    "body": 7,
+    "bounds": [
+      95.0,
+      2.4000000000000057,
+      147.79999999999998,
+      109.0,
+      8.400000000000006,
+      154.79999999999998
+    ]
+  },
+  {
+    "id": "008",
+    "name": "REFERENCE - Waveshare RPi Camera G PCB and lens",
+    "body": 0,
+    "bounds": [
+      71.5,
+      -15.649999999999999,
+      -39.7,
+      96.5,
+      8.350000000000001,
+      -38.5
+    ]
+  },
+  {
+    "id": "009",
+    "name": "REFERENCE - Waveshare RPi Camera G PCB and lens",
+    "body": 1,
+    "bounds": [
+      76.0,
+      -8.0,
+      -57.7,
+      92.0,
+      8.0,
+      -39.7
+    ]
+  },
+  {
+    "id": "010",
+    "name": "F1 Front yellow logo 1 - PRINT YELLOW 1",
+    "body": 0,
+    "bounds": [
+      52.0,
+      -39.2,
+      34.3662790697674,
+      73.3332093023256,
+      -38.4,
+      54.9553023255814
+    ]
+  },
+  {
+    "id": "011",
+    "name": "F2 Front yellow logo 2 - PRINT YELLOW 1",
+    "body": 0,
+    "bounds": [
+      73.3332093023256,
+      -39.2,
+      34.3662790697674,
+      116.0,
+      -38.4,
+      96.1337209302325
+    ]
+  },
+  {
+    "id": "012",
+    "name": "02 Glass-side sliding lid - PRINT 1",
+    "body": 0,
+    "bounds": [
+      6.299999999999951,
+      54.39999999999991,
+      92.69999999999996,
+      161.7000000000001,
+      58.400000000000006,
+      190.2
+    ]
+  },
+  {
+    "id": "013",
+    "name": "R1 Glass-side yellow logo 1 - PRINT YELLOW 1",
+    "body": 0,
+    "bounds": [
+      97.333488372093,
+      57.599999999999994,
+      102.845348837209,
+      124.0,
+      58.4,
+      128.581627906977
+    ]
+  },
+  {
+    "id": "014",
+    "name": "R2 Glass-side yellow logo 2 - PRINT YELLOW 1",
+    "body": 0,
+    "bounds": [
+      44.0,
+      57.599999999999994,
+      102.845348837209,
+      97.333488372093,
+      58.4,
+      180.054651162791
+    ]
+  },
+  {
+    "id": "015",
+    "name": "REFERENCE - INIU P51L-E2 115 x 73 x 29 mm",
+    "body": 0,
+    "bounds": [
+      26.49999999999999,
+      22.4,
+      99.60000000000001,
+      141.5,
+      51.4,
+      172.60000000000002
+    ]
+  },
+  {
+    "id": "016",
+    "name": "01 Integral front housing - PRINT 1",
+    "body": 0,
+    "bounds": [
+      -1.000000319744231e-07,
+      -39.2,
+      -60.0000001,
+      168.0000001000001,
+      58.400000000000006,
+      190.5000000000001
+    ]
+  },
+  {
+    "id": "017",
+    "name": "05 Doorframe clamp - PRINT 2",
+    "body": 0,
+    "bounds": [
+      12.0,
+      -14.0,
+      -24.0,
+      38.0,
+      55.599999999999994,
+      88.5
+    ]
+  },
+  {
+    "id": "018",
+    "name": "05 Doorframe clamp - PRINT 2",
+    "body": 0,
+    "bounds": [
+      130.0,
+      -14.0,
+      -24.0,
+      156.0,
+      55.599999999999994,
+      88.5
+    ]
+  },
+  {
+    "id": "019",
+    "name": "06 Pressure shoe - PRINT 2",
+    "body": 0,
+    "bounds": [
+      15.0,
+      31.5,
+      -8.5,
+      35.0,
+      51.5,
+      -2.5
+    ]
+  },
+  {
+    "id": "020",
+    "name": "06 Pressure shoe - PRINT 2",
+    "body": 0,
+    "bounds": [
+      133.0,
+      31.5,
+      -8.5,
+      153.0,
+      51.5,
+      -2.5
+    ]
+  },
+  {
+    "id": "021",
+    "name": "07 Camera block with internal curved cavity - PRINT 1",
+    "body": 0,
+    "bounds": [
+      47.19999999999998,
+      -34.8,
+      -60.000000000015646,
+      120.80000000000001,
+      58.4,
+      -25.999999999999993
+    ]
+  },
+  {
+    "id": "022",
+    "name": "REFERENCE - four M2.5 x 10 Pi screws",
+    "body": 0,
+    "bounds": [
+      53.25,
+      5.8999999999999995,
+      98.55,
+      57.75,
+      18.400000000000002,
+      103.05
+    ]
+  },
+  {
+    "id": "023",
+    "name": "REFERENCE - four M2.5 x 10 Pi screws",
+    "body": 1,
+    "bounds": [
+      53.25,
+      5.8999999999999995,
+      156.55,
+      57.75,
+      18.400000000000002,
+      161.05
+    ]
+  },
+  {
+    "id": "024",
+    "name": "REFERENCE - four M2.5 x 10 Pi screws",
+    "body": 2,
+    "bounds": [
+      102.25,
+      5.8999999999999995,
+      98.55,
+      106.75,
+      18.400000000000002,
+      103.05
+    ]
+  },
+  {
+    "id": "025",
+    "name": "REFERENCE - four M2.5 x 10 Pi screws",
+    "body": 3,
+    "bounds": [
+      102.25,
+      5.8999999999999995,
+      156.55,
+      106.75,
+      18.400000000000002,
+      161.05
+    ]
+  },
+  {
+    "id": "026",
+    "name": "REFERENCE - four M2 x 8 camera screws",
+    "body": 0,
+    "bounds": [
+      71.6,
+      -9.049999999999999,
+      -41.7,
+      75.4,
+      -5.25,
+      -31.7
+    ]
+  },
+  {
+    "id": "027",
+    "name": "REFERENCE - four M2 x 8 camera screws",
+    "body": 1,
+    "bounds": [
+      71.6,
+      4.449999999999999,
+      -41.7,
+      75.4,
+      8.25,
+      -31.7
+    ]
+  },
+  {
+    "id": "028",
+    "name": "REFERENCE - four M2 x 8 camera screws",
+    "body": 2,
+    "bounds": [
+      92.6,
+      -9.049999999999999,
+      -41.7,
+      96.4,
+      -5.25,
+      -31.7
+    ]
+  },
+  {
+    "id": "029",
+    "name": "REFERENCE - four M2 x 8 camera screws",
+    "body": 3,
+    "bounds": [
+      92.6,
+      4.449999999999999,
+      -41.7,
+      96.4,
+      8.25,
+      -31.7
+    ]
+  },
+  {
+    "id": "030",
+    "name": "REFERENCE - purchased M5 x 30 knobs",
+    "body": 0,
+    "bounds": [
+      12.5,
+      31.0,
+      -54.5,
+      37.5,
+      56.0,
+      -6.5
+    ]
+  },
+  {
+    "id": "031",
+    "name": "REFERENCE - purchased M5 x 30 knobs",
+    "body": 1,
+    "bounds": [
+      130.5,
+      31.0,
+      -54.5,
+      155.5,
+      56.0,
+      -6.5
+    ]
+  },
+  {
+    "id": "032",
+    "name": "REFERENCE - six rubber pads",
+    "body": 0,
+    "bounds": [
+      15.0,
+      9.0,
+      51.0,
+      35.0,
+      19.0,
+      53.5
+    ]
+  },
+  {
+    "id": "033",
+    "name": "REFERENCE - six rubber pads",
+    "body": 1,
+    "bounds": [
+      15.0,
+      38.5,
+      78.0,
+      35.0,
+      48.5,
+      80.5
+    ]
+  },
+  {
+    "id": "034",
+    "name": "REFERENCE - six rubber pads",
+    "body": 2,
+    "bounds": [
+      15.0,
+      35.5,
+      -2.5,
+      35.0,
+      51.5,
+      0.0
+    ]
+  },
+  {
+    "id": "035",
+    "name": "REFERENCE - six rubber pads",
+    "body": 3,
+    "bounds": [
+      133.0,
+      9.0,
+      51.0,
+      153.0,
+      19.0,
+      53.5
+    ]
+  },
+  {
+    "id": "036",
+    "name": "REFERENCE - six rubber pads",
+    "body": 4,
+    "bounds": [
+      133.0,
+      38.5,
+      78.0,
+      153.0,
+      48.5,
+      80.5
+    ]
+  },
+  {
+    "id": "037",
+    "name": "REFERENCE - six rubber pads",
+    "body": 5,
+    "bounds": [
+      133.0,
+      35.5,
+      -2.5,
+      153.0,
+      51.50000000000001,
+      0.0
+    ]
+  },
+  {
+    "id": "038",
+    "name": "03 Removable Pi and battery carrier - PRINT 1",
+    "body": 0,
+    "bounds": [
+      12.0,
+      9.999999999999991,
+      96.8,
+      156.0,
+      54.0,
+      162.8
+    ]
+  },
+  {
+    "id": "039",
+    "name": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": 0,
+    "bounds": [
+      14.5,
+      40.5,
+      81.4,
+      21.5,
+      47.5,
+      94.39999999999999
+    ]
+  },
+  {
+    "id": "040",
+    "name": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": 1,
+    "bounds": [
+      28.5,
+      40.5,
+      81.4,
+      35.5,
+      47.5,
+      94.39999999999999
+    ]
+  },
+  {
+    "id": "041",
+    "name": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": 2,
+    "bounds": [
+      132.5,
+      40.5,
+      81.4,
+      139.5,
+      47.5,
+      94.39999999999999
+    ]
+  },
+  {
+    "id": "042",
+    "name": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": 3,
+    "bounds": [
+      146.5,
+      40.5,
+      81.4,
+      153.5,
+      47.5,
+      94.39999999999999
+    ]
+  },
+  {
+    "id": "043",
+    "name": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": 4,
+    "bounds": [
+      65.5,
+      -3.5,
+      81.4,
+      72.5,
+      3.5,
+      94.39999999999999
+    ]
+  },
+  {
+    "id": "044",
+    "name": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": 5,
+    "bounds": [
+      95.5,
+      -3.5,
+      81.4,
+      102.5,
+      3.5,
+      94.39999999999999
+    ]
+  },
+  {
+    "id": "045",
+    "name": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": 6,
+    "bounds": [
+      54.5,
+      -3.5,
+      -41.7,
+      61.5,
+      3.5,
+      -28.700000000000003
+    ]
+  },
+  {
+    "id": "046",
+    "name": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": 7,
+    "bounds": [
+      80.5,
+      22.5,
+      -41.7,
+      87.5,
+      29.5,
+      -28.700000000000003
+    ]
+  },
+  {
+    "id": "047",
+    "name": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": 8,
+    "bounds": [
+      106.5,
+      -3.5,
+      -41.7,
+      113.5,
+      3.5,
+      -28.700000000000003
+    ]
+  },
+  {
+    "id": "048",
+    "name": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": 9,
+    "bounds": [
+      14.5,
+      29.8,
+      97.5,
+      21.5,
+      48.8,
+      104.5
+    ]
+  },
+  {
+    "id": "049",
+    "name": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": 10,
+    "bounds": [
+      146.5,
+      29.8,
+      97.5,
+      153.5,
+      48.8,
+      104.5
+    ]
+  },
+  {
+    "id": "050",
+    "name": "REFERENCE - battery strap 74",
+    "body": 0,
+    "bounds": [
+      69.0,
+      20.049999999999997,
+      94.45,
+      79.0,
+      53.75,
+      176.35000000000002
+    ]
+  },
+  {
+    "id": "051",
+    "name": "REFERENCE - battery strap 108",
+    "body": 0,
+    "bounds": [
+      103.0,
+      20.049999999999997,
+      94.45,
+      113.0,
+      53.75,
+      176.35000000000002
+    ]
+  },
+  {
+    "id": "052",
+    "name": "REFERENCE - Clamp 18.0 M3 insert",
+    "body": 0,
+    "bounds": [
+      15.5,
+      41.5,
+      80.5,
+      20.5,
+      46.5,
+      86.5
+    ]
+  },
+  {
+    "id": "053",
+    "name": "REFERENCE - Clamp 32.0 M3 insert",
+    "body": 0,
+    "bounds": [
+      29.5,
+      41.5,
+      80.5,
+      34.5,
+      46.5,
+      86.5
+    ]
+  },
+  {
+    "id": "054",
+    "name": "REFERENCE - Clamp adjuster 25.0 M5 insert",
+    "body": 0,
+    "bounds": [
+      21.5,
+      40.0,
+      -22.0,
+      28.5,
+      47.0,
+      -12.0
+    ]
+  },
+  {
+    "id": "055",
+    "name": "REFERENCE - Clamp 136.0 M3 insert",
+    "body": 0,
+    "bounds": [
+      133.5,
+      41.5,
+      80.5,
+      138.5,
+      46.5,
+      86.5
+    ]
+  },
+  {
+    "id": "056",
+    "name": "REFERENCE - Clamp 150.0 M3 insert",
+    "body": 0,
+    "bounds": [
+      147.5,
+      41.5,
+      80.5,
+      152.5,
+      46.5,
+      86.5
+    ]
+  },
+  {
+    "id": "057",
+    "name": "REFERENCE - Clamp adjuster 143.0 M5 insert",
+    "body": 0,
+    "bounds": [
+      139.5,
+      40.0,
+      -22.0,
+      146.5,
+      47.0,
+      -12.0
+    ]
+  },
+  {
+    "id": "058",
+    "name": "REFERENCE - Carrier shelf 69.0 M3 insert",
+    "body": 0,
+    "bounds": [
+      66.5,
+      -2.5,
+      80.5,
+      71.5,
+      2.5,
+      86.5
+    ]
+  },
+  {
+    "id": "059",
+    "name": "REFERENCE - Carrier shelf 99.0 M3 insert",
+    "body": 0,
+    "bounds": [
+      96.5,
+      -2.5,
+      80.5,
+      101.5,
+      2.5,
+      86.5
+    ]
+  },
+  {
+    "id": "060",
+    "name": "REFERENCE - Camera block (58.0, 0) M3 insert",
+    "body": 0,
+    "bounds": [
+      55.5,
+      -2.5,
+      -33.5,
+      60.5,
+      2.5,
+      -27.5
+    ]
+  },
+  {
+    "id": "061",
+    "name": "REFERENCE - Camera block (84.0, 26) M3 insert",
+    "body": 0,
+    "bounds": [
+      81.5,
+      23.5,
+      -33.5,
+      86.5,
+      28.5,
+      -27.5
+    ]
+  },
+  {
+    "id": "062",
+    "name": "REFERENCE - Camera block (110.0, 0) M3 insert",
+    "body": 0,
+    "bounds": [
+      107.5,
+      -2.5,
+      -33.5,
+      112.5,
+      2.5,
+      -27.5
+    ]
+  },
+  {
+    "id": "063",
+    "name": "REFERENCE - Camera PCB (73.5, -7.15) M2 insert",
+    "body": 0,
+    "bounds": [
+      71.9,
+      -8.75,
+      -35.0,
+      75.1,
+      -5.549999999999999,
+      -31.0
+    ]
+  },
+  {
+    "id": "064",
+    "name": "REFERENCE - Camera PCB (73.5, 6.35) M2 insert",
+    "body": 0,
+    "bounds": [
+      71.9,
+      4.75,
+      -35.0,
+      75.1,
+      7.949999999999999,
+      -31.0
+    ]
+  },
+  {
+    "id": "065",
+    "name": "REFERENCE - Camera PCB (94.5, -7.15) M2 insert",
+    "body": 0,
+    "bounds": [
+      92.89999999999999,
+      -8.75,
+      -35.0,
+      96.1,
+      -5.549999999999999,
+      -31.0
+    ]
+  },
+  {
+    "id": "066",
+    "name": "REFERENCE - Camera PCB (94.5, 6.35) M2 insert",
+    "body": 0,
+    "bounds": [
+      92.89999999999999,
+      4.75,
+      -35.0,
+      96.1,
+      7.949999999999999,
+      -31.0
+    ]
+  },
+  {
+    "id": "067",
+    "name": "REFERENCE - Pi (55.5, 100.8) M2.5 insert",
+    "body": 0,
+    "bounds": [
+      53.75,
+      10.0,
+      99.05,
+      57.25,
+      14.0,
+      102.55
+    ]
+  },
+  {
+    "id": "068",
+    "name": "REFERENCE - Pi (55.5, 158.8) M2.5 insert",
+    "body": 0,
+    "bounds": [
+      53.75,
+      10.0,
+      157.05,
+      57.25,
+      14.0,
+      160.55
+    ]
+  },
+  {
+    "id": "069",
+    "name": "REFERENCE - Pi (104.5, 100.8) M2.5 insert",
+    "body": 0,
+    "bounds": [
+      102.74999999999999,
+      10.0,
+      99.04999999999998,
+      106.25000000000001,
+      14.0,
+      102.55000000000001
+    ]
+  },
+  {
+    "id": "070",
+    "name": "REFERENCE - Pi (104.5, 158.8) M2.5 insert",
+    "body": 0,
+    "bounds": [
+      102.74999999999999,
+      10.0,
+      157.05,
+      106.25000000000001,
+      14.0,
+      160.55
+    ]
+  },
+  {
+    "id": "071",
+    "name": "REFERENCE - Rear carrier 18 M3 insert",
+    "body": 0,
+    "bounds": [
+      15.5,
+      36.0,
+      98.5,
+      20.5,
+      42.0,
+      103.5
+    ]
+  },
+  {
+    "id": "072",
+    "name": "REFERENCE - Rear carrier 150 M3 insert",
+    "body": 0,
+    "bounds": [
+      147.5,
+      36.0,
+      98.5,
+      152.5,
+      42.0,
+      103.5
+    ]
+  },
+  {
+    "id": "073",
+    "name": "04A Camera mounting spine - PRINT 1",
+    "body": 0,
+    "bounds": [
+      55.0,
+      -11.0,
+      -29.0,
+      113.0,
+      5.000000000000001,
+      88.5
+    ]
+  },
+  {
+    "id": "074",
+    "name": "04B Camera PCB plate - PRINT 1",
+    "body": 0,
+    "bounds": [
+      53.0,
+      -31.0,
+      -38.5,
+      115.0,
+      31.0,
+      -27.5
+    ]
+  },
+  {
+    "id": "075",
+    "name": "REFERENCE - Camera carrier joint 66 M3 insert",
+    "body": 0,
+    "bounds": [
+      63.5,
+      -3.5,
+      -33.5,
+      68.5,
+      1.5,
+      -27.5
+    ]
+  },
+  {
+    "id": "076",
+    "name": "REFERENCE - Camera carrier joint 102 M3 insert",
+    "body": 0,
+    "bounds": [
+      99.5,
+      -3.5,
+      -33.5,
+      104.5,
+      1.5,
+      -27.5
+    ]
+  },
+  {
+    "id": "077",
+    "name": "REFERENCE - two M3 joint screws",
+    "body": 0,
+    "bounds": [
+      63.25,
+      -3.75,
+      -33.5,
+      68.75,
+      1.75,
+      -20.5
+    ]
+  },
+  {
+    "id": "078",
+    "name": "REFERENCE - two M3 joint screws",
+    "body": 1,
+    "bounds": [
+      99.25,
+      -3.75,
+      -33.5,
+      104.75,
+      1.75,
+      -20.5
+    ]
+  },
+  {
+    "id": "079",
+    "name": "REFERENCE - two M3 joint washers",
+    "body": 0,
+    "bounds": [
+      62.5,
+      -4.5,
+      -24.0,
+      69.5,
+      2.5,
+      -23.5
+    ]
+  },
+  {
+    "id": "080",
+    "name": "REFERENCE - two M3 joint washers",
+    "body": 1,
+    "bounds": [
+      98.5,
+      -4.5,
+      -24.0,
+      105.5,
+      2.5,
+      -23.5
+    ]
+  }
+]

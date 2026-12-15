@@ -1,0 +1,6 @@
+[2026-11-17 19:44:14.865086] [0x00000001fd980f40] [warning] [BambuStudio.cpp:1845 run] cli mode, Current BambuStudio Version 02.09.01.70
+[2026-11-17 19:44:14.946629] [0x00000001fd980f40] [warning] [MultiNozzleUtils.cpp:217 load_nozzle_infos_with_compatibility] building nozzle list from filament map and volume types
+[2026-11-17 19:44:20.092532] [0x00000001fd980f40] [error]   [GCodeProcessor.cpp:5973 process_T] Invalid T command (T1001).
+[2026-11-17 19:44:23.396977] [0x00000001fd980f40] [error]   [GCodeProcessor.cpp:5973 process_T] Invalid T command (T65535).
+[2026-11-17 19:44:23.397760] [0x00000001fd980f40] [error]   [GCodeProcessor.cpp:5973 process_T] Invalid T command (T65279).
+sandbox_extension_issue_file_to_process failed for /tmp/attendance-h2d-audit/studio/BambuStudio.app: 1 (Operation not permitted)

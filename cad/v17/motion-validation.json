@@ -1,0 +1,57 @@
+[
+  {
+    "test": "Rear lid and yellow inlays slide completely upward",
+    "positions": 61,
+    "interference": []
+  },
+  {
+    "test": "Unstrapped battery lifts 5 mm",
+    "positions": 6,
+    "interference": []
+  },
+  {
+    "test": "Battery withdraws through rear opening",
+    "positions": 61,
+    "interference": []
+  },
+  {
+    "test": "Pi tray assembly withdraws rearward after battery and side screws removed",
+    "positions": 51,
+    "interference": []
+  },
+  {
+    "test": "Bench PCB lifts off its four standoffs after screws removed",
+    "positions": 16,
+    "interference": []
+  },
+  {
+    "test": "Camera PCB fits on carrier before block is installed",
+    "positions": 21,
+    "interference": []
+  },
+  {
+    "test": "Camera block fits over PCB and lens",
+    "positions": 21,
+    "interference": []
+  },
+  {
+    "test": "Camera module drops out through bottom after shelf screws removed",
+    "positions": 81,
+    "interference": []
+  },
+  {
+    "test": "Pressure shoes retract",
+    "positions": 8,
+    "interference": []
+  },
+  {
+    "test": "M5 knobs retract",
+    "positions": 5,
+    "interference": []
+  },
+  {
+    "test": "Released assembly withdraws from measured frame",
+    "positions": 31,
+    "interference": []
+  }
+]

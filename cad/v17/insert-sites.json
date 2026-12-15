@@ -1,0 +1,317 @@
+[
+  {
+    "component": "REFERENCE - Pi (55.5, 98.5) M2.5 insert",
+    "size": "M2.5",
+    "owner": "03",
+    "entry_mm": [
+      55.5,
+      19.2,
+      98.5
+    ],
+    "axis": "y",
+    "direction": -1,
+    "length_mm": 5.7,
+    "pilot_mm": 4,
+    "outer_diameter_mm": 4.6
+  },
+  {
+    "component": "REFERENCE - Pi (55.5, 156.5) M2.5 insert",
+    "size": "M2.5",
+    "owner": "03",
+    "entry_mm": [
+      55.5,
+      19.2,
+      156.5
+    ],
+    "axis": "y",
+    "direction": -1,
+    "length_mm": 5.7,
+    "pilot_mm": 4,
+    "outer_diameter_mm": 4.6
+  },
+  {
+    "component": "REFERENCE - Pi (104.5, 98.5) M2.5 insert",
+    "size": "M2.5",
+    "owner": "03",
+    "entry_mm": [
+      104.5,
+      19.2,
+      98.5
+    ],
+    "axis": "y",
+    "direction": -1,
+    "length_mm": 5.7,
+    "pilot_mm": 4,
+    "outer_diameter_mm": 4.6
+  },
+  {
+    "component": "REFERENCE - Pi (104.5, 156.5) M2.5 insert",
+    "size": "M2.5",
+    "owner": "03",
+    "entry_mm": [
+      104.5,
+      19.2,
+      156.5
+    ],
+    "axis": "y",
+    "direction": -1,
+    "length_mm": 5.7,
+    "pilot_mm": 4,
+    "outer_diameter_mm": 4.6
+  },
+  {
+    "component": "REFERENCE - Clamp 18.0 M3 insert seat envelope",
+    "size": "M3",
+    "owner": "05",
+    "entry_mm": [
+      18.0,
+      44,
+      80.5
+    ],
+    "axis": "z",
+    "direction": 1,
+    "length_mm": 5.7,
+    "pilot_mm": 4.7,
+    "outer_diameter_mm": null
+  },
+  {
+    "component": "REFERENCE - Clamp 32.0 M3 insert seat envelope",
+    "size": "M3",
+    "owner": "05",
+    "entry_mm": [
+      32.0,
+      44,
+      80.5
+    ],
+    "axis": "z",
+    "direction": 1,
+    "length_mm": 5.7,
+    "pilot_mm": 4.7,
+    "outer_diameter_mm": null
+  },
+  {
+    "component": "REFERENCE - Clamp adjuster 25.0 M5 insert",
+    "size": "M5",
+    "owner": "05",
+    "entry_mm": [
+      25.0,
+      43.5,
+      -12
+    ],
+    "axis": "z",
+    "direction": -1,
+    "length_mm": 9.5,
+    "pilot_mm": 6.4,
+    "outer_diameter_mm": 7.1
+  },
+  {
+    "component": "REFERENCE - Clamp 136.0 M3 insert seat envelope",
+    "size": "M3",
+    "owner": "05",
+    "entry_mm": [
+      136.0,
+      44,
+      80.5
+    ],
+    "axis": "z",
+    "direction": 1,
+    "length_mm": 5.7,
+    "pilot_mm": 4.7,
+    "outer_diameter_mm": null
+  },
+  {
+    "component": "REFERENCE - Clamp 150.0 M3 insert seat envelope",
+    "size": "M3",
+    "owner": "05",
+    "entry_mm": [
+      150.0,
+      44,
+      80.5
+    ],
+    "axis": "z",
+    "direction": 1,
+    "length_mm": 5.7,
+    "pilot_mm": 4.7,
+    "outer_diameter_mm": null
+  },
+  {
+    "component": "REFERENCE - Clamp adjuster 143.0 M5 insert",
+    "size": "M5",
+    "owner": "05",
+    "entry_mm": [
+      143.0,
+      43.5,
+      -12
+    ],
+    "axis": "z",
+    "direction": -1,
+    "length_mm": 9.5,
+    "pilot_mm": 6.4,
+    "outer_diameter_mm": 7.1
+  },
+  {
+    "component": "REFERENCE - Carrier shelf 69.0 M3 insert seat envelope",
+    "size": "M3",
+    "owner": "04",
+    "entry_mm": [
+      69.0,
+      0,
+      80.5
+    ],
+    "axis": "z",
+    "direction": 1,
+    "length_mm": 5.7,
+    "pilot_mm": 4.7,
+    "outer_diameter_mm": null
+  },
+  {
+    "component": "REFERENCE - Carrier shelf 99.0 M3 insert seat envelope",
+    "size": "M3",
+    "owner": "04",
+    "entry_mm": [
+      99.0,
+      0,
+      80.5
+    ],
+    "axis": "z",
+    "direction": 1,
+    "length_mm": 5.7,
+    "pilot_mm": 4.7,
+    "outer_diameter_mm": null
+  },
+  {
+    "component": "REFERENCE - Camera block (58.0, 0) M3 insert seat envelope",
+    "size": "M3",
+    "owner": "04",
+    "entry_mm": [
+      58.0,
+      0,
+      -27.5
+    ],
+    "axis": "z",
+    "direction": -1,
+    "length_mm": 5.7,
+    "pilot_mm": 4.7,
+    "outer_diameter_mm": null
+  },
+  {
+    "component": "REFERENCE - Camera block (84.0, 26) M3 insert seat envelope",
+    "size": "M3",
+    "owner": "04",
+    "entry_mm": [
+      84.0,
+      26,
+      -27.5
+    ],
+    "axis": "z",
+    "direction": -1,
+    "length_mm": 5.7,
+    "pilot_mm": 4.7,
+    "outer_diameter_mm": null
+  },
+  {
+    "component": "REFERENCE - Camera block (110.0, 0) M3 insert seat envelope",
+    "size": "M3",
+    "owner": "04",
+    "entry_mm": [
+      110.0,
+      0,
+      -27.5
+    ],
+    "axis": "z",
+    "direction": -1,
+    "length_mm": 5.7,
+    "pilot_mm": 4.7,
+    "outer_diameter_mm": null
+  },
+  {
+    "component": "REFERENCE - Camera PCB (73.5, -7.15) M2 insert",
+    "size": "M2",
+    "owner": "04",
+    "entry_mm": [
+      73.5,
+      -7.15,
+      -31
+    ],
+    "axis": "z",
+    "direction": -1,
+    "length_mm": 4,
+    "pilot_mm": 3.2,
+    "outer_diameter_mm": 3.6
+  },
+  {
+    "component": "REFERENCE - Camera PCB (73.5, 6.35) M2 insert",
+    "size": "M2",
+    "owner": "04",
+    "entry_mm": [
+      73.5,
+      6.35,
+      -31
+    ],
+    "axis": "z",
+    "direction": -1,
+    "length_mm": 4,
+    "pilot_mm": 3.2,
+    "outer_diameter_mm": 3.6
+  },
+  {
+    "component": "REFERENCE - Camera PCB (94.5, -7.15) M2 insert",
+    "size": "M2",
+    "owner": "04",
+    "entry_mm": [
+      94.5,
+      -7.15,
+      -31
+    ],
+    "axis": "z",
+    "direction": -1,
+    "length_mm": 4,
+    "pilot_mm": 3.2,
+    "outer_diameter_mm": 3.6
+  },
+  {
+    "component": "REFERENCE - Camera PCB (94.5, 6.35) M2 insert",
+    "size": "M2",
+    "owner": "04",
+    "entry_mm": [
+      94.5,
+      6.35,
+      -31
+    ],
+    "axis": "z",
+    "direction": -1,
+    "length_mm": 4,
+    "pilot_mm": 3.2,
+    "outer_diameter_mm": 3.6
+  },
+  {
+    "component": "REFERENCE - Pi tray wall 0 M3 insert seat envelope",
+    "size": "M3",
+    "owner": "01",
+    "entry_mm": [
+      0,
+      13,
+      127
+    ],
+    "axis": "x",
+    "direction": 1,
+    "length_mm": 5.7,
+    "pilot_mm": 4.7,
+    "outer_diameter_mm": null
+  },
+  {
+    "component": "REFERENCE - Pi tray wall 168.0 M3 insert seat envelope",
+    "size": "M3",
+    "owner": "01",
+    "entry_mm": [
+      168.0,
+      13,
+      127
+    ],
+    "axis": "x",
+    "direction": -1,
+    "length_mm": 5.7,
+    "pilot_mm": 4.7,
+    "outer_diameter_mm": null
+  }
+]

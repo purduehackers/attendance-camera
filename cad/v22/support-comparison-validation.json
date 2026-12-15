@@ -1,0 +1,32 @@
+{
+  "same_process_settings": true,
+  "comparison": "Only camera-carrier geometry changed. Same print orientation, Bambu Studio 02.09.01.70, H2D Pro, Generic PETG, 0.4 mm nozzle, 0.20 mm layers. Automatic and bridge supports enabled.",
+  "tree_support": {
+    "revisions": {
+      "v21": {
+        "stl": "cad/v21/stl/04-camera-carrier.stl",
+        "stl_sha256": "2cd8426784b3c124cd62b0e63c161300fe210b30ce5c612f33a8f2f5a83a4fc6",
+        "project": "output/v20/support-audit/v21-04-z+-tree-auto/attendance-v21-04-z+-tree-auto.3mf",
+        "project_sha256": "7d1b59e01ea69b30b873834997d5d1da1308e38b93af2d7146f8ef026f5058a9",
+        "support_extrusion_cm3": 4.3245,
+        "plate_warnings": []
+      },
+      "v22": {
+        "stl": "cad/v22/stl/04-camera-carrier.stl",
+        "stl_sha256": "17f6759aaa254ef2decc0d52421d8658f4cbacd0221b113f17895c66c76fa22f",
+        "project": "output/v20/support-audit/v22-04-z+-tree-auto/attendance-v22-04-z+-tree-auto.3mf",
+        "project_sha256": "107ee828e0b2f21ea860ed8e781e45cdc30708a95fa747273a7ba45a9e71ee9b",
+        "support_extrusion_cm3": 2.1212,
+        "plate_warnings": []
+      }
+    },
+    "reduction_percent": 50.95
+  },
+  "normal_support": {
+    "v21_cm3": 3.2641,
+    "v22_cm3": 1.7802,
+    "reduction_percent": 45.46
+  },
+  "physical_print_tested": false,
+  "portal_profile_reproduced": false
+}

@@ -1,0 +1,16 @@
+{
+  "revision": "v15",
+  "reviewed": [
+    "camera-inserts.png",
+    "clamp-inserts.png",
+    "slicer/04/toolpath-review.png",
+    "slicer/05/toolpath-review.png",
+    "slicer/07/toolpath-review.png"
+  ],
+  "findings": [
+    "Camera carrier shows four M2 board inserts and three M3 dome inserts with PCB and dome hidden.",
+    "Each clamp has two M3 inserts at its top mounting face and an M5 insert in the upper face of the lower jaw.",
+    "Carrier and dome show support paths at their side-facing and curved features; the paired clamps preserve the side-down load path and have perimeter loops around the insert bores."
+  ],
+  "scope": "Sampled generated toolpaths and native CAD views; not a physical print or insertion test."
+}

@@ -1,0 +1,173 @@
+{
+  "revision": "v28",
+  "prototype": true,
+  "physical_print_tested": false,
+  "geometry_and_native": "passed",
+  "mesh_and_project_match": "passed",
+  "slices": {
+    "parts": [
+      {
+        "part": "00",
+        "hours": 0.55,
+        "filament_g": 8.15,
+        "support_cm3": 0.0,
+        "support_g": 0,
+        "support_enabled": "1",
+        "bounds": [
+          [
+            107.279,
+            50.679,
+            0.2
+          ],
+          [
+            143.921,
+            129.321,
+            6.0
+          ]
+        ],
+        "printer": "Bambu Lab A1 mini",
+        "fits_xy": true
+      },
+      {
+        "part": "01",
+        "hours": 11.33,
+        "filament_g": 254.05,
+        "support_cm3": 16.2882,
+        "support_g": 20.6861,
+        "support_enabled": "1",
+        "bounds": [
+          [
+            30.597,
+            97.079,
+            0.2
+          ],
+          [
+            253.403,
+            222.62,
+            148.0
+          ]
+        ],
+        "printer": "Bambu Lab H2D Pro",
+        "fits_xy": true
+      },
+      {
+        "part": "02",
+        "hours": 6.93,
+        "filament_g": 151.18,
+        "support_cm3": 0.4875,
+        "support_g": 0.6191,
+        "support_enabled": "1",
+        "bounds": [
+          [
+            26.38,
+            40.0,
+            0.2
+          ],
+          [
+            308.535,
+            239.621,
+            42.2
+          ]
+        ],
+        "printer": "Bambu Lab H2D Pro",
+        "fits_xy": true
+      },
+      {
+        "part": "03",
+        "hours": 7.74,
+        "filament_g": 140.0,
+        "support_cm3": 0.4368,
+        "support_g": 0.546,
+        "support_enabled": "1",
+        "bounds": [
+          [
+            15.936,
+            27.77,
+            0.2
+          ],
+          [
+            178.804,
+            152.224,
+            26.0
+          ]
+        ],
+        "printer": "Bambu Lab A1 mini",
+        "fits_xy": true
+      },
+      {
+        "part": "04",
+        "hours": 0.36,
+        "filament_g": 3.96,
+        "support_cm3": 0.0005,
+        "support_g": 0.0006,
+        "support_enabled": "1",
+        "bounds": [
+          [
+            109.78,
+            58.179,
+            0.2
+          ],
+          [
+            141.421,
+            121.82,
+            6.0
+          ]
+        ],
+        "printer": "Bambu Lab A1 mini",
+        "fits_xy": true
+      },
+      {
+        "part": "05",
+        "hours": 0.8,
+        "filament_g": 14.38,
+        "support_cm3": 0.0268,
+        "support_g": 0.0334,
+        "support_enabled": "1",
+        "bounds": [
+          [
+            90.779,
+            48.382,
+            0.2
+          ],
+          [
+            160.421,
+            129.52,
+            4.0
+          ]
+        ],
+        "printer": "Bambu Lab A1 mini",
+        "fits_xy": true
+      }
+    ],
+    "total_support_cm3": 17.2398,
+    "all_meshes_manifold": true,
+    "all_plate_paths_fit": true,
+    "physical_print_tested": false
+  },
+  "packages": [
+    {
+      "path": "/Users/ray/Projects/play/attendance-camera/output/v28/attendance-camera-v28-H2D-Pro.zip",
+      "bytes": 5290181,
+      "sha256": "3ff38e2d54d1f2fd9ff33cb19aa8cea0076c6318e0a23b55a1f4c3ce448d91e9",
+      "files": 6
+    },
+    {
+      "path": "/Users/ray/Projects/play/attendance-camera/output/v28/attendance-camera-v28-A1-Mini.zip",
+      "bytes": 5929020,
+      "sha256": "6569467f9ee412096cfcdc1e61ce492950b6e5a39005bad1307aa254903393ed",
+      "files": 8
+    },
+    {
+      "path": "/Users/ray/Projects/play/attendance-camera/output/v28/attendance-camera-v28-print.zip",
+      "bytes": 809228,
+      "sha256": "a3d6c28a1969d90cf5882ae5a9560ae00f2f9bbce8cb1b6d302954eccf185f32",
+      "files": 14
+    },
+    {
+      "path": "/Users/ray/Projects/play/attendance-camera/output/v28/attendance-camera-v28-project.zip",
+      "bytes": 4368292,
+      "sha256": "144e36f80f3221f1a4c8c9607d9847bb71f3b12be7e8923c3c2e5b2ed0be3342",
+      "files": 214
+    }
+  ]
+}

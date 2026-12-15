@@ -1,0 +1,288 @@
+[
+  {
+    "id": "01",
+    "file": "01-integral-front-case.stl",
+    "triangles": 3764,
+    "size_mm": [
+      168.0,
+      250.5,
+      97.6
+    ],
+    "parent": "01",
+    "shared_origin_mm": [
+      -2.220446049250313e-15,
+      -190.5,
+      -39.20000076293945
+    ],
+    "mesh_min_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "connected_components": 1,
+    "closed_manifold": true,
+    "consistent_winding": true,
+    "downward_surface_area_over_45deg_mm2": 3238.68,
+    "overhang_metric_note": "Geometric area only; includes printable holes/bridges and black recesses filled by yellow co-print bodies. Not support volume."
+  },
+  {
+    "id": "02",
+    "file": "02-glass-side-sliding-lid.stl",
+    "triangles": 308,
+    "size_mm": [
+      155.4,
+      97.5,
+      4.0
+    ],
+    "parent": "02",
+    "shared_origin_mm": [
+      6.300000190734863,
+      92.69999694824219,
+      -58.400001525878906
+    ],
+    "mesh_min_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "connected_components": 1,
+    "closed_manifold": true,
+    "consistent_winding": true,
+    "downward_surface_area_over_45deg_mm2": 3431.45,
+    "overhang_metric_note": "Geometric area only; includes printable holes/bridges and black recesses filled by yellow co-print bodies. Not support volume."
+  },
+  {
+    "id": "03",
+    "file": "03-pi-mounting-tray.stl",
+    "triangles": 2072,
+    "size_mm": [
+      140.0,
+      66.0,
+      10.7
+    ],
+    "parent": "03",
+    "shared_origin_mm": [
+      14.0,
+      94.5,
+      -19.200000762939453
+    ],
+    "mesh_min_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "connected_components": 1,
+    "closed_manifold": true,
+    "consistent_winding": true,
+    "downward_surface_area_over_45deg_mm2": 12.05,
+    "overhang_metric_note": "Geometric area only; includes printable holes/bridges and black recesses filled by yellow co-print bodies. Not support volume."
+  },
+  {
+    "id": "04",
+    "file": "04-camera-carrier.stl",
+    "triangles": 4266,
+    "size_mm": [
+      61.994,
+      127.0,
+      61.993
+    ],
+    "parent": "04",
+    "shared_origin_mm": [
+      -30.994304656982422,
+      -13.5,
+      53.0
+    ],
+    "mesh_min_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "connected_components": 1,
+    "closed_manifold": true,
+    "consistent_winding": true,
+    "downward_surface_area_over_45deg_mm2": 1640.82,
+    "overhang_metric_note": "Geometric area only; includes printable holes/bridges and black recesses filled by yellow co-print bodies. Not support volume."
+  },
+  {
+    "id": "05",
+    "file": "05-doorframe-clamp-print-two.stl",
+    "triangles": 1294,
+    "size_mm": [
+      69.6,
+      112.5,
+      26.0
+    ],
+    "parent": "05",
+    "shared_origin_mm": [
+      -14.0,
+      -24.0,
+      -13.0
+    ],
+    "mesh_min_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "connected_components": 1,
+    "closed_manifold": true,
+    "consistent_winding": true,
+    "downward_surface_area_over_45deg_mm2": 149.3,
+    "overhang_metric_note": "Geometric area only; includes printable holes/bridges and black recesses filled by yellow co-print bodies. Not support volume."
+  },
+  {
+    "id": "06",
+    "file": "06-pressure-shoe-print-two.stl",
+    "triangles": 944,
+    "size_mm": [
+      20.0,
+      20.0,
+      6.0
+    ],
+    "parent": "06",
+    "shared_origin_mm": [
+      -10.0,
+      -51.5,
+      2.5
+    ],
+    "mesh_min_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "connected_components": 1,
+    "closed_manifold": true,
+    "consistent_winding": true,
+    "downward_surface_area_over_45deg_mm2": 0,
+    "overhang_metric_note": "Geometric area only; includes printable holes/bridges and black recesses filled by yellow co-print bodies. Not support volume."
+  },
+  {
+    "id": "07",
+    "file": "07-camera-block.stl",
+    "triangles": 11936,
+    "size_mm": [
+      73.6,
+      93.2,
+      34.0
+    ],
+    "parent": "07",
+    "shared_origin_mm": [
+      47.20000076293945,
+      -34.79999923706055,
+      -35.0
+    ],
+    "mesh_min_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "connected_components": 1,
+    "closed_manifold": true,
+    "consistent_winding": true,
+    "downward_surface_area_over_45deg_mm2": 616.81,
+    "overhang_metric_note": "Geometric area only; includes printable holes/bridges and black recesses filled by yellow co-print bodies. Not support volume."
+  },
+  {
+    "id": "F1",
+    "file": "F1-front-yellow-logo-square.stl",
+    "triangles": 16,
+    "size_mm": [
+      21.333,
+      20.589,
+      0.8
+    ],
+    "parent": "01",
+    "shared_origin_mm": [
+      -2.220446049250313e-15,
+      -190.5,
+      -39.20000076293945
+    ],
+    "mesh_min_mm": [
+      52.0,
+      135.5447,
+      0.0
+    ],
+    "connected_components": 1,
+    "closed_manifold": true,
+    "consistent_winding": true,
+    "downward_surface_area_over_45deg_mm2": 0,
+    "overhang_metric_note": "Geometric area only; includes printable holes/bridges and black recesses filled by yellow co-print bodies. Not support volume."
+  },
+  {
+    "id": "F2",
+    "file": "F2-front-yellow-logo-main.stl",
+    "triangles": 28,
+    "size_mm": [
+      42.667,
+      61.767,
+      0.8
+    ],
+    "parent": "01",
+    "shared_origin_mm": [
+      -2.220446049250313e-15,
+      -190.5,
+      -39.20000076293945
+    ],
+    "mesh_min_mm": [
+      73.33321,
+      94.36628,
+      0.0
+    ],
+    "connected_components": 1,
+    "closed_manifold": true,
+    "consistent_winding": true,
+    "downward_surface_area_over_45deg_mm2": 0,
+    "overhang_metric_note": "Geometric area only; includes printable holes/bridges and black recesses filled by yellow co-print bodies. Not support volume."
+  },
+  {
+    "id": "R1",
+    "file": "R1-rear-yellow-logo-square.stl",
+    "triangles": 16,
+    "size_mm": [
+      26.667,
+      25.736,
+      0.8
+    ],
+    "parent": "02",
+    "shared_origin_mm": [
+      6.300000190734863,
+      92.69999694824219,
+      -58.400001525878906
+    ],
+    "mesh_min_mm": [
+      91.03349,
+      10.14536,
+      0.0
+    ],
+    "connected_components": 1,
+    "closed_manifold": true,
+    "consistent_winding": true,
+    "downward_surface_area_over_45deg_mm2": 0,
+    "overhang_metric_note": "Geometric area only; includes printable holes/bridges and black recesses filled by yellow co-print bodies. Not support volume."
+  },
+  {
+    "id": "R2",
+    "file": "R2-rear-yellow-logo-main.stl",
+    "triangles": 28,
+    "size_mm": [
+      53.333,
+      77.209,
+      0.8
+    ],
+    "parent": "02",
+    "shared_origin_mm": [
+      6.300000190734863,
+      92.69999694824219,
+      -58.400001525878906
+    ],
+    "mesh_min_mm": [
+      37.7,
+      10.14536,
+      0.0
+    ],
+    "connected_components": 1,
+    "closed_manifold": true,
+    "consistent_winding": true,
+    "downward_surface_area_over_45deg_mm2": 0,
+    "overhang_metric_note": "Geometric area only; includes printable holes/bridges and black recesses filled by yellow co-print bodies. Not support volume."
+  }
+]

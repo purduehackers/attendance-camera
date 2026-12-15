@@ -1,0 +1,26 @@
+{
+  "revision": "v26",
+  "supplied_lead_mm": 185,
+  "route_is_external": false,
+  "scenarios": [
+    {
+      "exit_height_mm": 109.6,
+      "total_length_mm": 88.64,
+      "remaining_of_185mm_mm": 96.36,
+      "interference": []
+    },
+    {
+      "exit_height_mm": 139.6,
+      "total_length_mm": 116.29,
+      "remaining_of_185mm_mm": 68.71,
+      "interference": []
+    },
+    {
+      "exit_height_mm": 172.6,
+      "total_length_mm": 149.29,
+      "remaining_of_185mm_mm": 35.71,
+      "interference": []
+    }
+  ],
+  "full_CSI_connector_route_verified": false
+}

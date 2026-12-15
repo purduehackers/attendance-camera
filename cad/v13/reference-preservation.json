@@ -1,0 +1,20 @@
+[
+  {
+    "name": "REFERENCE - INIU P51L-E2 115 x 73 x 29 mm",
+    "bodies": 1,
+    "original_volume_cm3": 242.83265467385257,
+    "final_volume_cm3": 242.83265467385257
+  },
+  {
+    "name": "REFERENCE - Raspberry Pi4 rotated ports",
+    "bodies": 8,
+    "original_volume_cm3": 20.944185663103266,
+    "final_volume_cm3": 20.944185663103266
+  },
+  {
+    "name": "REFERENCE - Waveshare RPi Camera G PCB and lens",
+    "bodies": 2,
+    "original_volume_cm3": 4.320868366803239,
+    "final_volume_cm3": 4.320868366803239
+  }
+]

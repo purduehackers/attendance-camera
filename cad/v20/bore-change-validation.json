@@ -1,0 +1,46 @@
+[
+  {
+    "part": "F1",
+    "volume_change_mm3": 0.0
+  },
+  {
+    "part": "F2",
+    "volume_change_mm3": 0.0
+  },
+  {
+    "part": "02",
+    "volume_change_mm3": 0.0
+  },
+  {
+    "part": "R1",
+    "volume_change_mm3": 0.0
+  },
+  {
+    "part": "R2",
+    "volume_change_mm3": 0.0
+  },
+  {
+    "part": "04",
+    "volume_change_mm3": 43.11835917053486
+  },
+  {
+    "part": "05",
+    "volume_change_mm3": -24.198641013043698
+  },
+  {
+    "part": "06",
+    "volume_change_mm3": 0.0
+  },
+  {
+    "part": "07",
+    "volume_change_mm3": 0.0
+  },
+  {
+    "part": "01",
+    "volume_change_mm3": 0.0
+  },
+  {
+    "part": "03",
+    "volume_change_mm3": 166.47927789902184
+  }
+]

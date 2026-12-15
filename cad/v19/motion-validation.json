@@ -1,0 +1,67 @@
+[
+  {
+    "test": "Rear lid and yellow inlays slide completely upward",
+    "positions": 61,
+    "interference": []
+  },
+  {
+    "test": "Two rear-facing carrier screws withdraw through the open rear",
+    "positions": 21,
+    "interference": []
+  },
+  {
+    "test": "Complete strapped Pi and battery carrier withdraws through rear",
+    "positions": 71,
+    "interference": []
+  },
+  {
+    "test": "On bench the unstrapped battery lifts clear of its carrier",
+    "positions": 51,
+    "interference": []
+  },
+  {
+    "test": "Bench PCB lifts off its four standoffs after screws removed",
+    "positions": 16,
+    "interference": []
+  },
+  {
+    "test": "Camera PCB fits on carrier before block is installed",
+    "positions": 21,
+    "interference": []
+  },
+  {
+    "test": "Camera block fits over PCB and lens",
+    "positions": 21,
+    "interference": []
+  },
+  {
+    "test": "Camera module drops out through bottom after shelf screws removed",
+    "positions": 81,
+    "interference": []
+  },
+  {
+    "test": "Pressure shoes retract",
+    "positions": 8,
+    "interference": []
+  },
+  {
+    "test": "M5 knobs retract",
+    "positions": 5,
+    "interference": []
+  },
+  {
+    "test": "Released assembly withdraws from measured frame",
+    "positions": 31,
+    "interference": []
+  },
+  {
+    "test": "Connected USB lead withdraws with loaded carrier",
+    "continuous_sweep_mm": [
+      0,
+      140,
+      0
+    ],
+    "method": "Conservative swept segment boxes",
+    "interference": []
+  }
+]

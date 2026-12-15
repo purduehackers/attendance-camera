@@ -1,0 +1,214 @@
+{
+  "source_revision": "v22",
+  "changed_parts": [
+    "01"
+  ],
+  "insert_bores_and_mount_centers_preserved": true,
+  "roof_top_z_mm": 190.5,
+  "roof_underface_z_mm": 185.8,
+  "roof_thickness_mm": 4.7,
+  "pi_connector_clearance_mm": 0.5,
+  "driver_ports_mm": 10,
+  "closed_triangle": true,
+  "solid_roof_checks": [
+    {
+      "test": "former triangle apex",
+      "solid_volume_mm3": 15.999999999999865
+    },
+    {
+      "test": "former wide opening",
+      "solid_volume_mm3": 127.99999999999967
+    },
+    {
+      "test": "between round ports",
+      "solid_volume_mm3": 319.9999999999989
+    }
+  ],
+  "component_changes": [
+    {
+      "component": "REFERENCE - Raspberry Pi4 rotated ports",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Waveshare RPi Camera G PCB and lens",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "F1 Front yellow logo 1 - PRINT YELLOW 1",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "F2 Front yellow logo 2 - PRINT YELLOW 1",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "02 Glass-side sliding lid - PRINT 1",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "R1 Glass-side yellow logo 1 - PRINT YELLOW 1",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "R2 Glass-side yellow logo 2 - PRINT YELLOW 1",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "04 Camera carrier with through inserts - PRINT 1",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "05 Doorframe clamp - PRINT 2",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "05 Doorframe clamp - PRINT 2",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "06 Pressure shoe - PRINT 2",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "06 Pressure shoe - PRINT 2",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "07 Camera block with internal curved cavity - PRINT 1",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - INIU P51L-E2 115 x 73 x 29 mm",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "01 Integral front housing - PRINT 1",
+      "volume_change_mm3": 10259.772726406425
+    },
+    {
+      "component": "REFERENCE - four M2.5 x 10 Pi screws",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - four M2 x 8 camera screws",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - purchased M5 x 30 knobs",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - six rubber pads",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - measured frame",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - glass",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "03 Removable Pi and battery carrier - PRINT 1",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - battery strap 74",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - battery strap 108",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Clamp 18.0 M3 insert",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Clamp 32.0 M3 insert",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Clamp adjuster 25.0 M5 insert",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Clamp 136.0 M3 insert",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Clamp 150.0 M3 insert",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Clamp adjuster 143.0 M5 insert",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Carrier shelf 69.0 M3 insert",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Carrier shelf 99.0 M3 insert",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Camera block (58.0, 0) M3 insert",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Camera block (84.0, 26) M3 insert",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Camera block (110.0, 0) M3 insert",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Camera PCB (73.5, -7.15) M2 insert",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Camera PCB (73.5, 6.35) M2 insert",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Camera PCB (94.5, -7.15) M2 insert",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Camera PCB (94.5, 6.35) M2 insert",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Pi (55.5, 100.8) M2.5 insert",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Pi (55.5, 158.8) M2.5 insert",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Pi (104.5, 100.8) M2.5 insert",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Pi (104.5, 158.8) M2.5 insert",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Rear carrier 18 M3 insert",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "component": "REFERENCE - Rear carrier 150 M3 insert",
+      "volume_change_mm3": 0.0
+    }
+  ],
+  "revision": "v26"
+}

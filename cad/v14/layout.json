@@ -1,0 +1,274 @@
+{
+  "revision": "v14",
+  "frame_mm": {
+    "A": 51,
+    "B": 27,
+    "C": 27,
+    "D": 34,
+    "E": 59
+  },
+  "frame_vertical_total_mm": 78,
+  "frame_horizontal_total_mm": 61,
+  "underside_boundary_mm": 59,
+  "frame_rear_transition_is_illustrative": true,
+  "case_floor_z_mm": 88.5,
+  "case_outer_xyz_mm": [
+    214,
+    97.4,
+    250.5
+  ],
+  "internal_deck_z_mm": 88.5,
+  "clamp_shape_yz_mm": [
+    [
+      -14,
+      -24
+    ],
+    [
+      55,
+      -24
+    ],
+    [
+      55,
+      -12
+    ],
+    [
+      -4,
+      -12
+    ],
+    [
+      -4,
+      53.5
+    ],
+    [
+      26.5,
+      53.5
+    ],
+    [
+      26.5,
+      80.5
+    ],
+    [
+      57.6,
+      80.5
+    ],
+    [
+      57.6,
+      88.5
+    ],
+    [
+      -14,
+      88.5
+    ]
+  ],
+  "clamp_centers_x_mm": [
+    25,
+    189
+  ],
+  "clamp_screw_axis_y_mm": 43.5,
+  "bench_mount_centers_xy_mm": [
+    [
+      18,
+      44
+    ],
+    [
+      32,
+      44
+    ],
+    [
+      182,
+      44
+    ],
+    [
+      196,
+      44
+    ],
+    [
+      92,
+      -5
+    ],
+    [
+      122,
+      -5
+    ]
+  ],
+  "pi_mount_pattern_xz_mm": [
+    [
+      22.5,
+      98.5
+    ],
+    [
+      22.5,
+      156.5
+    ],
+    [
+      71.5,
+      98.5
+    ],
+    [
+      71.5,
+      156.5
+    ]
+  ],
+  "pi_pin_diameter_mm": 2.35,
+  "pi_keeper_gap_mm": 0.5,
+  "slide_clearance_per_side_mm": 0.3,
+  "battery_bounds_mm": {
+    "x": [
+      88,
+      203
+    ],
+    "y": [
+      26.4,
+      55.4
+    ],
+    "z": [
+      95,
+      168
+    ]
+  },
+  "battery_cable_end": "Left, facing Pi internally",
+  "supplied_lead_length_mm": 185,
+  "strap_centers_x_mm": [
+    135,
+    169
+  ],
+  "strap_route_yz_mm": [
+    [
+      25.1,
+      87.5
+    ],
+    [
+      25.1,
+      92
+    ],
+    [
+      24.4,
+      95
+    ],
+    [
+      24.4,
+      169.5
+    ],
+    [
+      56.8,
+      169.5
+    ],
+    [
+      56.8,
+      87.5
+    ]
+  ],
+  "strap_width_mm": 10,
+  "strap_envelope_thickness_mm": 1.5,
+  "camera_screws": "Four M2 x 10 with metal nuts; no plastic threads",
+  "camera_mount_pattern_xy_mm": [
+    [
+      96.5,
+      -7.15
+    ],
+    [
+      96.5,
+      6.35
+    ],
+    [
+      117.5,
+      -7.15
+    ],
+    [
+      117.5,
+      6.35
+    ]
+  ],
+  "lens_tip_z_mm": -57.7,
+  "dome_throat_z_mm": -58.5,
+  "bottom_service_flange_z_mm": -60,
+  "flared_lens_mouth_diameter_mm": 30,
+  "dome_radius_mm": 34,
+  "dome_wall_mm": 2.8,
+  "dome_aperture_mm": 19,
+  "dome_mounts_xy_mm": [
+    [
+      107.0,
+      26.0
+    ],
+    [
+      84.48333950160459,
+      -12.999999999999995
+    ],
+    [
+      129.5166604983954,
+      -13.00000000000001
+    ]
+  ],
+  "camera_lens_extent_is_assumed": true,
+  "metal_fasteners": {
+    "M5x30_knob": 2,
+    "M5_nut": 2,
+    "M3x10": 11,
+    "M3_nut": 11,
+    "M3_washer": 11,
+    "M2x10": 4,
+    "M2_nut": 4
+  },
+  "design_reference": "Flock-style rounded charcoal body, clean front fascia, integrated optical pod; original PH branding",
+  "retention": "Captured slides and bottom stop; four compliant PETG friction fingers, no hooks, no top screw",
+  "friction_land_interference_mm": 0.1,
+  "battery_shift_rearward_mm": 34.8,
+  "pi_shift_forward_mm": 30,
+  "structural_housing_bounds_mm": {
+    "x": [
+      0,
+      214
+    ],
+    "y": [
+      -37,
+      60.4
+    ],
+    "z": [
+      -60,
+      190.5
+    ]
+  },
+  "front_logo_center_xz_mm": [
+    107,
+    65.25
+  ],
+  "camera_lowered_mm": 25,
+  "front_logo_width_mm": 64,
+  "rear_logo_width_mm": 80,
+  "rear_logo_reads_from_outside_glass": true,
+  "printed_snaps": 0,
+  "printed_threads": 0,
+  "coupon_files": [],
+  "physical_fit_tested": false,
+  "logo_corner_relief_mm": 0.4,
+  "knob_access_width_mm": 52,
+  "knob_radial_clearance_mm": 13.5,
+  "knob_access_top_z_mm": -34.5,
+  "knob_access_rear_is_open": true,
+  "front_panel_thickness_mm": 4,
+  "camera_slide_clearance_mm": 0.3,
+  "camera_flange_perimeter_clearance_mm": 0.3,
+  "friction_finger_section_mm": [
+    1.2,
+    1.2
+  ],
+  "friction_slot_width_mm": 1,
+  "friction_slot_root_radius_mm": 0.49,
+  "clearance_holes_mm": {
+    "M2": 2.6,
+    "M3": 3.6,
+    "M5": 5.8
+  },
+  "nut_pocket_across_flats_mm": {
+    "M2": 4.5,
+    "M3": 6,
+    "M5": 8.5
+  },
+  "pi_pin_tip_chamfer_mm": 0.2,
+  "bed_face_perimeter_chamfer_mm": 0.3,
+  "printer_target": "Bambu Lab H2D Pro",
+  "filament": "Generic PETG",
+  "nozzle_mm": 0.4,
+  "local_panel_camera_relief_thickness_mm": 2.6
+}

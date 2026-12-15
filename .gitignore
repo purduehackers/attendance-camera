@@ -24,3 +24,15 @@ dist/
 
 node_modules/
 .astro/
+
+# Local slicer scratch, raw toolpaths and job results. Keep audited 3MFs.
+/output/
+/result.json
+*.gcode
+!/cad/v14/slicer/*/slice.log
+!/cad/v15/slicer/*/slice.log
+*.pt
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*

@@ -1,0 +1,497 @@
+[
+  {
+    "test": "Rear carrier screw: 100 mm straight driver shaft",
+    "start_mm": [
+      18,
+      48.8,
+      101
+    ],
+    "end_mm": [
+      18,
+      148.8,
+      101
+    ],
+    "diameter_mm": 8,
+    "interference": []
+  },
+  {
+    "test": "Rear carrier screw: full-size handle outside case",
+    "start_mm": [
+      18,
+      90,
+      101
+    ],
+    "end_mm": [
+      18,
+      170,
+      101
+    ],
+    "diameter_mm": 24,
+    "interference": []
+  },
+  {
+    "test": "Rear carrier screw: 100 mm straight driver shaft",
+    "start_mm": [
+      150,
+      48.8,
+      101
+    ],
+    "end_mm": [
+      150,
+      148.8,
+      101
+    ],
+    "diameter_mm": 8,
+    "interference": []
+  },
+  {
+    "test": "Rear carrier screw: full-size handle outside case",
+    "start_mm": [
+      150,
+      90,
+      101
+    ],
+    "end_mm": [
+      150,
+      170,
+      101
+    ],
+    "diameter_mm": 24,
+    "interference": []
+  },
+  {
+    "test": "Pi mounting screw: straight bench driver",
+    "start_mm": [
+      55.5,
+      5.9,
+      100.8
+    ],
+    "end_mm": [
+      55.5,
+      -94.1,
+      100.8
+    ],
+    "diameter_mm": 6,
+    "interference": []
+  },
+  {
+    "test": "Pi mounting screw: handle on bench",
+    "start_mm": [
+      55.5,
+      -24.1,
+      100.8
+    ],
+    "end_mm": [
+      55.5,
+      -104.1,
+      100.8
+    ],
+    "diameter_mm": 20,
+    "interference": []
+  },
+  {
+    "test": "Pi mounting screw: straight bench driver",
+    "start_mm": [
+      55.5,
+      5.9,
+      158.8
+    ],
+    "end_mm": [
+      55.5,
+      -94.1,
+      158.8
+    ],
+    "diameter_mm": 6,
+    "interference": []
+  },
+  {
+    "test": "Pi mounting screw: handle on bench",
+    "start_mm": [
+      55.5,
+      -24.1,
+      158.8
+    ],
+    "end_mm": [
+      55.5,
+      -104.1,
+      158.8
+    ],
+    "diameter_mm": 20,
+    "interference": []
+  },
+  {
+    "test": "Pi mounting screw: straight bench driver",
+    "start_mm": [
+      104.5,
+      5.9,
+      100.8
+    ],
+    "end_mm": [
+      104.5,
+      -94.1,
+      100.8
+    ],
+    "diameter_mm": 6,
+    "interference": []
+  },
+  {
+    "test": "Pi mounting screw: handle on bench",
+    "start_mm": [
+      104.5,
+      -24.1,
+      100.8
+    ],
+    "end_mm": [
+      104.5,
+      -104.1,
+      100.8
+    ],
+    "diameter_mm": 20,
+    "interference": []
+  },
+  {
+    "test": "Pi mounting screw: straight bench driver",
+    "start_mm": [
+      104.5,
+      5.9,
+      158.8
+    ],
+    "end_mm": [
+      104.5,
+      -94.1,
+      158.8
+    ],
+    "diameter_mm": 6,
+    "interference": []
+  },
+  {
+    "test": "Pi mounting screw: handle on bench",
+    "start_mm": [
+      104.5,
+      -24.1,
+      158.8
+    ],
+    "end_mm": [
+      104.5,
+      -104.1,
+      158.8
+    ],
+    "diameter_mm": 20,
+    "interference": []
+  },
+  {
+    "test": "Camera shelf screw through roof opening with carrier removed",
+    "start_mm": [
+      69,
+      0,
+      94.4
+    ],
+    "end_mm": [
+      69,
+      0,
+      194.4
+    ],
+    "diameter_mm": 8,
+    "interference": []
+  },
+  {
+    "test": "Camera shelf screw through roof opening with carrier removed",
+    "start_mm": [
+      99,
+      0,
+      94.4
+    ],
+    "end_mm": [
+      99,
+      0,
+      194.4
+    ],
+    "diameter_mm": 8,
+    "interference": []
+  },
+  {
+    "test": "Clamp screw short hex-key leg with carrier removed",
+    "start_mm": [
+      18,
+      44,
+      94.4
+    ],
+    "end_mm": [
+      18,
+      44,
+      112.4
+    ],
+    "diameter_mm": 3,
+    "interference": []
+  },
+  {
+    "test": "Clamp screw hex-key arm through open rear",
+    "start_mm": [
+      18,
+      44,
+      112.4
+    ],
+    "end_mm": [
+      18,
+      124,
+      112.4
+    ],
+    "diameter_mm": 3,
+    "interference": []
+  },
+  {
+    "test": "Clamp screw short hex-key leg with carrier removed",
+    "start_mm": [
+      32,
+      44,
+      94.4
+    ],
+    "end_mm": [
+      32,
+      44,
+      112.4
+    ],
+    "diameter_mm": 3,
+    "interference": []
+  },
+  {
+    "test": "Clamp screw hex-key arm through open rear",
+    "start_mm": [
+      32,
+      44,
+      112.4
+    ],
+    "end_mm": [
+      32,
+      124,
+      112.4
+    ],
+    "diameter_mm": 3,
+    "interference": []
+  },
+  {
+    "test": "Clamp screw short hex-key leg with carrier removed",
+    "start_mm": [
+      136,
+      44,
+      94.4
+    ],
+    "end_mm": [
+      136,
+      44,
+      112.4
+    ],
+    "diameter_mm": 3,
+    "interference": []
+  },
+  {
+    "test": "Clamp screw hex-key arm through open rear",
+    "start_mm": [
+      136,
+      44,
+      112.4
+    ],
+    "end_mm": [
+      136,
+      124,
+      112.4
+    ],
+    "diameter_mm": 3,
+    "interference": []
+  },
+  {
+    "test": "Clamp screw short hex-key leg with carrier removed",
+    "start_mm": [
+      150,
+      44,
+      94.4
+    ],
+    "end_mm": [
+      150,
+      44,
+      112.4
+    ],
+    "diameter_mm": 3,
+    "interference": []
+  },
+  {
+    "test": "Clamp screw hex-key arm through open rear",
+    "start_mm": [
+      150,
+      44,
+      112.4
+    ],
+    "end_mm": [
+      150,
+      124,
+      112.4
+    ],
+    "diameter_mm": 3,
+    "interference": []
+  },
+  {
+    "test": "Camera PCB screw on bench before block is fitted",
+    "start_mm": [
+      73.5,
+      -7.15,
+      -41.7
+    ],
+    "end_mm": [
+      73.5,
+      -7.15,
+      -121.7
+    ],
+    "diameter_mm": 4,
+    "interference": []
+  },
+  {
+    "test": "Camera PCB screw on bench before block is fitted",
+    "start_mm": [
+      73.5,
+      6.35,
+      -41.7
+    ],
+    "end_mm": [
+      73.5,
+      6.35,
+      -121.7
+    ],
+    "diameter_mm": 4,
+    "interference": []
+  },
+  {
+    "test": "Camera PCB screw on bench before block is fitted",
+    "start_mm": [
+      94.5,
+      -7.15,
+      -41.7
+    ],
+    "end_mm": [
+      94.5,
+      -7.15,
+      -121.7
+    ],
+    "diameter_mm": 4,
+    "interference": []
+  },
+  {
+    "test": "Camera PCB screw on bench before block is fitted",
+    "start_mm": [
+      94.5,
+      6.35,
+      -41.7
+    ],
+    "end_mm": [
+      94.5,
+      6.35,
+      -121.7
+    ],
+    "diameter_mm": 4,
+    "interference": []
+  },
+  {
+    "test": "Camera block screw through its driver well on bench",
+    "start_mm": [
+      58.0,
+      0,
+      -41.7
+    ],
+    "end_mm": [
+      58.0,
+      0,
+      -121.7
+    ],
+    "diameter_mm": 6,
+    "interference": []
+  },
+  {
+    "test": "Camera block screw through its driver well on bench",
+    "start_mm": [
+      84.0,
+      26,
+      -41.7
+    ],
+    "end_mm": [
+      84.0,
+      26,
+      -121.7
+    ],
+    "diameter_mm": 6,
+    "interference": []
+  },
+  {
+    "test": "Camera block screw through its driver well on bench",
+    "start_mm": [
+      110.0,
+      0,
+      -41.7
+    ],
+    "end_mm": [
+      110.0,
+      0,
+      -121.7
+    ],
+    "diameter_mm": 6,
+    "interference": []
+  },
+  {
+    "test": "Carrier joint short hex-key leg",
+    "start_mm": [
+      66,
+      -1,
+      -20.5
+    ],
+    "end_mm": [
+      66,
+      -1,
+      -2.5
+    ],
+    "diameter_mm": 3,
+    "interference": []
+  },
+  {
+    "test": "Carrier joint hex-key arm rearward",
+    "start_mm": [
+      66,
+      -1,
+      -2.5
+    ],
+    "end_mm": [
+      66,
+      79,
+      -2.5
+    ],
+    "diameter_mm": 3,
+    "interference": []
+  },
+  {
+    "test": "Carrier joint short hex-key leg",
+    "start_mm": [
+      102,
+      -1,
+      -20.5
+    ],
+    "end_mm": [
+      102,
+      -1,
+      -2.5
+    ],
+    "diameter_mm": 3,
+    "interference": []
+  },
+  {
+    "test": "Carrier joint hex-key arm rearward",
+    "start_mm": [
+      102,
+      -1,
+      -2.5
+    ],
+    "end_mm": [
+      102,
+      79,
+      -2.5
+    ],
+    "diameter_mm": 3,
+    "interference": []
+  }
+]

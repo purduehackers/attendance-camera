@@ -1,0 +1,107 @@
+{
+    "error_string": "Success.",
+    "layer_height": 0.20000000298023224,
+    "peak_rss_mb": 129.515625,
+    "plate_index": 0,
+    "return_code": 0,
+    "sliced_plates": [
+        {
+            "feature_type_times": {
+                "Bottom surface": 22.087650299072266,
+                "Bridge": 27.11324119567871,
+                "Brim": 73.08130645751953,
+                "Custom": 365.6002502441406,
+                "Flush": 28.0,
+                "Gap infill": 5.784147262573242,
+                "Inner wall": 267.0507507324219,
+                "Internal solid infill": 118.66899108886719,
+                "Outer wall": 112.85643768310547,
+                "Sparse infill": 105.63060760498047,
+                "Top surface": 34.89545822143555,
+                "Travel": 139.47637939453125,
+                "Undefined": 121.10311889648438
+            },
+            "filament_change_times": 0,
+            "filaments": [
+                {
+                    "filament_id": "GFG00",
+                    "id": 1,
+                    "main_used_g": 4.5581817626953125,
+                    "total_used_g": 4.5581817626953125
+                }
+            ],
+            "id": 1,
+            "layer_filament_change": 0,
+            "main_predication": 878.621826171875,
+            "obj_cached_cnt": 0,
+            "objects": [
+                {
+                    "bbox": {
+                        "depth": 20.0,
+                        "height": 6.0,
+                        "width": 20.000001907348633,
+                        "x": 80.00000762939453,
+                        "y": 96.0,
+                        "z": 0.0
+                    },
+                    "id": 5,
+                    "name": "06-pressure-shoe-print-two.stl_1",
+                    "triangle_count": 944
+                },
+                {
+                    "bbox": {
+                        "depth": 19.999996185302734,
+                        "height": 6.0,
+                        "width": 20.000001907348633,
+                        "x": 80.00000762939453,
+                        "y": 64.0000228881836,
+                        "z": 0.0
+                    },
+                    "id": 17,
+                    "name": "06-pressure-shoe-print-two.stl_2",
+                    "triangle_count": 944
+                }
+            ],
+            "times": {
+                "conflict_check_time": 24,
+                "detect_overhangs_time": 1,
+                "export_gcode_time": 314,
+                "flush_plan_time": 0,
+                "generate_support_material_time": 9,
+                "infill_generate_time": 51,
+                "infill_time": 75,
+                "ironing_time": 0,
+                "make_perimeters_time": 68,
+                "multifilament_segment_2d_time": 0,
+                "other_slice_time": 4,
+                "prepare_infill_time": 24,
+                "region_split_time": 0,
+                "skirt_brim_time": 6,
+                "slice_layers_time": 7,
+                "sliced_time": 561,
+                "sliced_time_with_cache": 320,
+                "support_detect_time": 7,
+                "support_interface_time": 0,
+                "support_normal_generate_time": 2,
+                "support_toolpath_time": 0,
+                "support_tree_generate_time": 0,
+                "toolpath_time": 19,
+                "wall_time": 61,
+                "wipe_tower_time": 8
+            },
+            "total_predication": 1281.848876953125,
+            "triangle_count": 1888,
+            "warning_message": ""
+        }
+    ],
+    "sparse_infill_density": 50.0,
+    "times": {
+        "export_3mf_time": 44,
+        "export_slicedata_time": 0,
+        "export_time": 662,
+        "import_time": 23,
+        "load_slicedata_time": 0,
+        "prepare_time": 67
+    },
+    "wall_loops": 6
+}

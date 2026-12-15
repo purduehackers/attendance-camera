@@ -1,0 +1,377 @@
+{
+  "project_sha256": "e6c83e7b1c0aebba9b3c1b5ac2b4f9480af82b883d7278b4d0408e7d94c97068",
+  "parts": [
+    {
+      "name": "03-clamp-1",
+      "stl_sha256": "61786def31a63485723bf5a969af7ad837d20b8773607f9bb1e31bcfee55662a",
+      "max_vertex_delta_mm": 2.651186336619917e-06
+    },
+    {
+      "name": "03-clamp-2",
+      "stl_sha256": "5e0d4b29f753427f53ef10db25d3cae2ecc710b799f76087b21aef5fccae224c",
+      "max_vertex_delta_mm": 2.6511863366141655e-06
+    },
+    {
+      "name": "06-camera-pod",
+      "stl_sha256": "cd59b9d398d3098124e723a566bd64dce87ce81e5ccfb069caf5df7fcb80d20e",
+      "max_vertex_delta_mm": 1.9159031987317455e-06
+    },
+    {
+      "name": "05-camera-cap",
+      "stl_sha256": "7b7bcf6489f6f18d1148e8f4fa90e650c4cb52b04744f3e932342661c851c0f2",
+      "max_vertex_delta_mm": 2.0065243032429603e-06
+    },
+    {
+      "name": "00-fit-coupon",
+      "stl_sha256": "8a6f99dfdb4f65f6ceebe8bd2b469ebb7ee7e9090635230008690c4f4c45723d",
+      "max_vertex_delta_mm": 1.000307405763106e-06
+    },
+    {
+      "name": "04-pressure-shoe-1",
+      "stl_sha256": "d03c6107409c8557db5d65258ca15a82479e41315cc6fd0655739b2e8bede518",
+      "max_vertex_delta_mm": 4.890924298319821e-07
+    },
+    {
+      "name": "04-pressure-shoe-2",
+      "stl_sha256": "0073245cc0c361edc4620d2b77531cdffa6e55015f008c42dcff1239e2a8080b",
+      "max_vertex_delta_mm": 4.890924298588404e-07
+    }
+  ],
+  "plates": [
+    {
+      "plate": 1,
+      "parts": [
+        "06-camera-pod",
+        "05-camera-cap",
+        "00-fit-coupon",
+        "04-pressure-shoe-1",
+        "04-pressure-shoe-2"
+      ],
+      "seconds": 6524.341,
+      "filament_g": 66.0141,
+      "support_g": 0.2522,
+      "extrusion_bounds_mm": [
+        [
+          33.479,
+          8.079,
+          0.2
+        ],
+        [
+          179.321,
+          171.213,
+          26.8
+        ]
+      ],
+      "gcode_sha256": "5ea2a5e85c7c624564141cc15e06226c1c4214c03b9f677da559b27167402342"
+    },
+    {
+      "plate": 2,
+      "parts": [
+        "03-clamp-1",
+        "03-clamp-2"
+      ],
+      "seconds": 13093.335,
+      "filament_g": 129.1163,
+      "support_g": 0.5,
+      "extrusion_bounds_mm": [
+        [
+          15.936,
+          27.77,
+          0.2
+        ],
+        [
+          178.804,
+          152.224,
+          25.96
+        ]
+      ],
+      "gcode_sha256": "8c5ee6e14209675951f2d145442db1e575c3bb43e4a901840225b4230f673252"
+    }
+  ],
+  "user_setting_matches": {
+    "additional_cooling_fan_speed": [
+      "0"
+    ],
+    "additional_fan_full_speed_layer": [
+      "0"
+    ],
+    "bridge_acceleration": [
+      "50%"
+    ],
+    "bridge_speed": [
+      "40"
+    ],
+    "complete_print_exhaust_fan_speed": [
+      "70"
+    ],
+    "default_acceleration": [
+      "6000"
+    ],
+    "deretract_speed_extruder_change": [
+      "0"
+    ],
+    "deretraction_speed": [
+      "30"
+    ],
+    "during_print_exhaust_fan_speed": [
+      "70"
+    ],
+    "enable_overhang_speed": [
+      "1"
+    ],
+    "enable_pressure_advance": [
+      "1"
+    ],
+    "fan_max_speed": [
+      "60"
+    ],
+    "fan_min_speed": [
+      "30"
+    ],
+    "fan_speedup_overhangs": "1",
+    "fan_speedup_time": "0",
+    "filament_adaptive_volumetric_speed": [
+      "0"
+    ],
+    "filament_cooling_final_speed": [
+      "3.4"
+    ],
+    "filament_cooling_initial_speed": [
+      "2.2"
+    ],
+    "filament_deretraction_speed": [
+      "nil"
+    ],
+    "filament_flow_ratio": [
+      "0.86"
+    ],
+    "filament_flush_volumetric_speed": [
+      "0"
+    ],
+    "filament_ironing_speed": [
+      "nil"
+    ],
+    "filament_loading_speed": [
+      "28"
+    ],
+    "filament_loading_speed_start": [
+      "3"
+    ],
+    "filament_max_volumetric_speed": [
+      "32"
+    ],
+    "filament_ramming_volumetric_speed": [
+      "-1"
+    ],
+    "filament_ramming_volumetric_speed_nc": [
+      "-1"
+    ],
+    "filament_retraction_length": [
+      "0.6"
+    ],
+    "filament_retraction_speed": [
+      "nil"
+    ],
+    "filament_settings_id": [
+      "A1 mini PETG Basic - ObXidian Speed"
+    ],
+    "filament_stamping_loading_speed": [
+      "0"
+    ],
+    "filament_unloading_speed": [
+      "90"
+    ],
+    "filament_unloading_speed_start": [
+      "100"
+    ],
+    "filament_wipe_distance": [
+      "1.2"
+    ],
+    "first_x_layer_fan_speed": [
+      "0"
+    ],
+    "full_fan_speed_layer": [
+      "0"
+    ],
+    "gap_infill_speed": [
+      "200"
+    ],
+    "initial_layer_acceleration": [
+      "500"
+    ],
+    "initial_layer_fan_speed": [
+      "-1"
+    ],
+    "initial_layer_infill_speed": [
+      "55"
+    ],
+    "initial_layer_speed": [
+      "35"
+    ],
+    "initial_layer_travel_acceleration": [
+      "6000"
+    ],
+    "initial_layer_travel_speed": [
+      "100%"
+    ],
+    "inner_wall_acceleration": [
+      "0"
+    ],
+    "inner_wall_speed": [
+      "200"
+    ],
+    "internal_bridge_fan_speed": [
+      "-1"
+    ],
+    "internal_bridge_speed": [
+      "75"
+    ],
+    "internal_solid_infill_acceleration": [
+      "100%"
+    ],
+    "internal_solid_infill_speed": [
+      "260"
+    ],
+    "ironing_fan_speed": [
+      "-1"
+    ],
+    "ironing_speed": "30",
+    "layer_height": "0.28",
+    "machine_max_acceleration_e": [
+      "5000",
+      "5000"
+    ],
+    "machine_max_acceleration_extruding": [
+      "20000",
+      "20000"
+    ],
+    "machine_max_acceleration_retracting": [
+      "5000",
+      "5000"
+    ],
+    "machine_max_acceleration_travel": [
+      "9000",
+      "9000"
+    ],
+    "machine_max_acceleration_x": [
+      "20000",
+      "20000"
+    ],
+    "machine_max_acceleration_y": [
+      "20000",
+      "20000"
+    ],
+    "machine_max_acceleration_z": [
+      "1500",
+      "1500"
+    ],
+    "machine_max_speed_e": [
+      "30",
+      "30"
+    ],
+    "machine_max_speed_x": [
+      "500",
+      "200"
+    ],
+    "machine_max_speed_y": [
+      "500",
+      "200"
+    ],
+    "machine_max_speed_z": [
+      "30",
+      "30"
+    ],
+    "max_resonance_avoidance_speed": "120",
+    "min_resonance_avoidance_speed": "70",
+    "nozzle_temperature": [
+      "240"
+    ],
+    "nozzle_temperature_initial_layer": [
+      "240"
+    ],
+    "outer_wall_acceleration": [
+      "3500"
+    ],
+    "outer_wall_speed": [
+      "115"
+    ],
+    "overhang_1_4_speed": [
+      "0"
+    ],
+    "overhang_2_4_speed": [
+      "50"
+    ],
+    "overhang_3_4_speed": [
+      "30"
+    ],
+    "overhang_4_4_speed": [
+      "10"
+    ],
+    "overhang_fan_speed": [
+      "60"
+    ],
+    "pressure_advance": [
+      "0.0644"
+    ],
+    "retraction_speed": [
+      "30"
+    ],
+    "role_based_wipe_speed": "1",
+    "scarf_joint_speed": "100%",
+    "skirt_speed": "50",
+    "slow_down_layer_time": [
+      "10"
+    ],
+    "slow_down_min_speed": [
+      "10"
+    ],
+    "small_perimeter_speed": [
+      "50%"
+    ],
+    "small_support_perimeter_speed": [
+      "50%"
+    ],
+    "sparse_infill_acceleration": [
+      "100%"
+    ],
+    "sparse_infill_speed": [
+      "300"
+    ],
+    "support_interface_speed": [
+      "80"
+    ],
+    "support_material_interface_fan_speed": [
+      "-1"
+    ],
+    "support_speed": [
+      "150"
+    ],
+    "textured_plate_temp": [
+      "70"
+    ],
+    "top_surface_acceleration": [
+      "2000"
+    ],
+    "top_surface_speed": [
+      "75"
+    ],
+    "travel_acceleration": [
+      "8500"
+    ],
+    "travel_speed": [
+      "500"
+    ],
+    "travel_speed_z": [
+      "0"
+    ],
+    "volumetric_speed_coefficients": [
+      "0 0 0 0 0 0"
+    ],
+    "wipe_speed": "80%",
+    "wipe_tower_max_purge_speed": "90",
+    "xy_contour_compensation": "0",
+    "xy_hole_compensation": "0"
+  },
+  "passed": true,
+  "physical_print_tested": false
+}

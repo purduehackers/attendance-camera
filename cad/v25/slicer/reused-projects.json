@@ -1,0 +1,32 @@
+[
+  {
+    "part_id": "01",
+    "source_revision": "v24",
+    "reason": "Unchanged STL payload, matched to v24; same process."
+  },
+  {
+    "part_id": "02",
+    "source_revision": "v24",
+    "reason": "Unchanged STL payload, matched to v24; same process."
+  },
+  {
+    "part_id": "03",
+    "source_revision": "v24",
+    "reason": "Unchanged STL payload, matched to v24; same process."
+  },
+  {
+    "part_id": "04",
+    "source_revision": "v24",
+    "reason": "Unchanged STL payload, matched to v24; same process."
+  },
+  {
+    "part_id": "05",
+    "source_revision": "v24",
+    "reason": "Unchanged STL payload, matched to v24; same process."
+  },
+  {
+    "part_id": "06",
+    "source_revision": "v24",
+    "reason": "Unchanged STL payload, matched to v24; same process."
+  }
+]

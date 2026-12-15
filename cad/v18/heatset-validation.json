@@ -1,0 +1,240 @@
+{
+  "insert_count": 21,
+  "checks": [
+    {
+      "component": "REFERENCE - Pi (55.5, 98.5) M2.5 insert",
+      "size": "M2.5",
+      "pilot_mm": 4,
+      "through_depth_mm": 9.2,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 8,
+      "installation_tip_interference_mm3": 0,
+      "knurl_overlap_mm3": 23.10013078184625,
+      "actual_M3_insert_fit_verified": null
+    },
+    {
+      "component": "REFERENCE - Pi (55.5, 156.5) M2.5 insert",
+      "size": "M2.5",
+      "pilot_mm": 4,
+      "through_depth_mm": 9.2,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 8,
+      "installation_tip_interference_mm3": 0,
+      "knurl_overlap_mm3": 23.10013078184625,
+      "actual_M3_insert_fit_verified": null
+    },
+    {
+      "component": "REFERENCE - Pi (104.5, 98.5) M2.5 insert",
+      "size": "M2.5",
+      "pilot_mm": 4,
+      "through_depth_mm": 9.2,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 8,
+      "installation_tip_interference_mm3": 0,
+      "knurl_overlap_mm3": 23.100130781847596,
+      "actual_M3_insert_fit_verified": null
+    },
+    {
+      "component": "REFERENCE - Pi (104.5, 156.5) M2.5 insert",
+      "size": "M2.5",
+      "pilot_mm": 4,
+      "through_depth_mm": 9.2,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 8,
+      "installation_tip_interference_mm3": 0,
+      "knurl_overlap_mm3": 23.100130781847596,
+      "actual_M3_insert_fit_verified": null
+    },
+    {
+      "component": "REFERENCE - Clamp 18.0 M3 insert seat envelope",
+      "size": "M3",
+      "pilot_mm": 4.7,
+      "through_depth_mm": 8,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 8,
+      "installation_tip_interference_mm3": 0.0,
+      "knurl_overlap_mm3": 0.0,
+      "actual_M3_insert_fit_verified": false
+    },
+    {
+      "component": "REFERENCE - Clamp 32.0 M3 insert seat envelope",
+      "size": "M3",
+      "pilot_mm": 4.7,
+      "through_depth_mm": 8,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 8,
+      "installation_tip_interference_mm3": 0.0,
+      "knurl_overlap_mm3": 0.0,
+      "actual_M3_insert_fit_verified": false
+    },
+    {
+      "component": "REFERENCE - Clamp adjuster 25.0 M5 insert",
+      "size": "M5",
+      "pilot_mm": 6.4,
+      "through_depth_mm": 12,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 10,
+      "installation_tip_interference_mm3": 0.0,
+      "knurl_overlap_mm3": 70.09861867893392,
+      "actual_M3_insert_fit_verified": null
+    },
+    {
+      "component": "REFERENCE - Clamp 136.0 M3 insert seat envelope",
+      "size": "M3",
+      "pilot_mm": 4.7,
+      "through_depth_mm": 8,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 8,
+      "installation_tip_interference_mm3": 0.0,
+      "knurl_overlap_mm3": 0.0,
+      "actual_M3_insert_fit_verified": false
+    },
+    {
+      "component": "REFERENCE - Clamp 150.0 M3 insert seat envelope",
+      "size": "M3",
+      "pilot_mm": 4.7,
+      "through_depth_mm": 8,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 8,
+      "installation_tip_interference_mm3": 0.0,
+      "knurl_overlap_mm3": 0.0,
+      "actual_M3_insert_fit_verified": false
+    },
+    {
+      "component": "REFERENCE - Clamp adjuster 143.0 M5 insert",
+      "size": "M5",
+      "pilot_mm": 6.4,
+      "through_depth_mm": 12,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 10,
+      "installation_tip_interference_mm3": 0.0,
+      "knurl_overlap_mm3": 70.09861867893468,
+      "actual_M3_insert_fit_verified": null
+    },
+    {
+      "component": "REFERENCE - Carrier shelf 69.0 M3 insert seat envelope",
+      "size": "M3",
+      "pilot_mm": 4.7,
+      "through_depth_mm": 8,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 8,
+      "installation_tip_interference_mm3": 0.0,
+      "knurl_overlap_mm3": 0.0,
+      "actual_M3_insert_fit_verified": false
+    },
+    {
+      "component": "REFERENCE - Carrier shelf 99.0 M3 insert seat envelope",
+      "size": "M3",
+      "pilot_mm": 4.7,
+      "through_depth_mm": 8,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 8,
+      "installation_tip_interference_mm3": 0.0,
+      "knurl_overlap_mm3": 0.0,
+      "actual_M3_insert_fit_verified": false
+    },
+    {
+      "component": "REFERENCE - Camera block (58.0, 0) M3 insert seat envelope",
+      "size": "M3",
+      "pilot_mm": 4.7,
+      "through_depth_mm": 7.5,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 8,
+      "installation_tip_interference_mm3": 0.0,
+      "knurl_overlap_mm3": 0.0,
+      "actual_M3_insert_fit_verified": false
+    },
+    {
+      "component": "REFERENCE - Camera block (84.0, 26) M3 insert seat envelope",
+      "size": "M3",
+      "pilot_mm": 4.7,
+      "through_depth_mm": 7.5,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 8,
+      "installation_tip_interference_mm3": 0.0,
+      "knurl_overlap_mm3": 0.0,
+      "actual_M3_insert_fit_verified": false
+    },
+    {
+      "component": "REFERENCE - Camera block (110.0, 0) M3 insert seat envelope",
+      "size": "M3",
+      "pilot_mm": 4.7,
+      "through_depth_mm": 7.5,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 8,
+      "installation_tip_interference_mm3": 0.0,
+      "knurl_overlap_mm3": 0.0,
+      "actual_M3_insert_fit_verified": false
+    },
+    {
+      "component": "REFERENCE - Camera PCB (73.5, -7.15) M2 insert",
+      "size": "M2",
+      "pilot_mm": 3.2,
+      "through_depth_mm": 7.5,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 6,
+      "installation_tip_interference_mm3": 0.0,
+      "knurl_overlap_mm3": 8.545132017762976,
+      "actual_M3_insert_fit_verified": null
+    },
+    {
+      "component": "REFERENCE - Camera PCB (73.5, 6.35) M2 insert",
+      "size": "M2",
+      "pilot_mm": 3.2,
+      "through_depth_mm": 7.5,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 6,
+      "installation_tip_interference_mm3": 0.0,
+      "knurl_overlap_mm3": 8.545132017763676,
+      "actual_M3_insert_fit_verified": null
+    },
+    {
+      "component": "REFERENCE - Camera PCB (94.5, -7.15) M2 insert",
+      "size": "M2",
+      "pilot_mm": 3.2,
+      "through_depth_mm": 7.5,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 6,
+      "installation_tip_interference_mm3": 0.0,
+      "knurl_overlap_mm3": 8.545132017762976,
+      "actual_M3_insert_fit_verified": null
+    },
+    {
+      "component": "REFERENCE - Camera PCB (94.5, 6.35) M2 insert",
+      "size": "M2",
+      "pilot_mm": 3.2,
+      "through_depth_mm": 7.5,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 6,
+      "installation_tip_interference_mm3": 0.0,
+      "knurl_overlap_mm3": 8.545132017763676,
+      "actual_M3_insert_fit_verified": null
+    },
+    {
+      "component": "REFERENCE - Pi tray wall 0 M3 insert seat envelope",
+      "size": "M3",
+      "pilot_mm": 4.7,
+      "through_depth_mm": 13.7,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 8,
+      "installation_tip_interference_mm3": 0,
+      "knurl_overlap_mm3": 0.0,
+      "actual_M3_insert_fit_verified": false
+    },
+    {
+      "component": "REFERENCE - Pi tray wall 168.0 M3 insert seat envelope",
+      "size": "M3",
+      "pilot_mm": 4.7,
+      "through_depth_mm": 13.7,
+      "through_bore_interference_mm3": 0.0,
+      "installation_tip_diameter_mm": 8,
+      "installation_tip_interference_mm3": 0,
+      "knurl_overlap_mm3": 0.0,
+      "actual_M3_insert_fit_verified": false
+    }
+  ],
+  "M3_bore_mm": 4.7,
+  "M3_insert_outside_diameter_unspecified": true,
+  "through_holes": true,
+  "physical_pullout_tested": false
+}

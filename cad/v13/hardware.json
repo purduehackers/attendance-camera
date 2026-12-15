@@ -1,0 +1,66 @@
+{
+  "revision": "v13",
+  "purchased_fasteners": [
+    {
+      "item": "M5 x 0.8 x 30 threaded-stud star knob",
+      "quantity": 2,
+      "matching_nuts": 2,
+      "head_envelope_mm": [
+        25,
+        18
+      ],
+      "url": "https://www.amazon.com/dp/B0DNK86K61"
+    },
+    {
+      "item": "M3 x 10 button-head screw",
+      "quantity": 11,
+      "matching_nuts": 11,
+      "flat_washers": 11,
+      "url": "https://www.amazon.com/dp/B083K2BQ89"
+    },
+    {
+      "item": "M2 x 10 button-head screw",
+      "quantity": 4,
+      "matching_nuts": 4,
+      "url": "https://www.amazon.com/dp/B0CTJY6G5K"
+    }
+  ],
+  "M3_allocation": {
+    "clamp_to_deck": 4,
+    "camera_carrier_to_deck": 2,
+    "pi_keeper": 2,
+    "lens_housing_to_carrier": 3
+  },
+  "rubber_pads": {
+    "20x10x3mm": 4,
+    "20x16x3mm": 2,
+    "modeled_compressed_thickness_mm": 2.5
+  },
+  "battery_straps": {
+    "quantity": 2,
+    "width_mm": 10,
+    "reused": true
+  },
+  "loose_shoe_retaining_ties": 2,
+  "independent_tether": 1,
+  "inserts": [],
+  "printed_threads": 0,
+  "printed_knobs": 0,
+  "fasteners_purchased": false,
+  "actual_hardware_fit_verified": false,
+  "nut_assumptions_mm": {
+    "M5": [
+      8,
+      4
+    ],
+    "M3": [
+      5.5,
+      2.4
+    ],
+    "M2": [
+      4,
+      1.6
+    ]
+  },
+  "note": "Nut assumptions are across-flats and thickness. Listing dimensions are not a physical fit test; M5 head height is conservative because listing conversions conflict."
+}

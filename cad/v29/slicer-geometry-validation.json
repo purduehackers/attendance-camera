@@ -1,0 +1,142 @@
+[
+  {
+    "plate": "00",
+    "printer": "Bambu Lab A1 mini",
+    "parts": [
+      {
+        "name": "00-fit-coupon",
+        "triangles": 2032,
+        "max_vertex_delta_mm": 1.0003074057630243e-06,
+        "stl_sha256": "8a6f99dfdb4f65f6ceebe8bd2b469ebb7ee7e9090635230008690c4f4c45723d"
+      }
+    ],
+    "project_sha256": "0efb4ae2765afc159a7a9743b52eb1189d6bfc822e8fb9c3a7e056e00f2f6d7a",
+    "colors": {
+      "00-fit-coupon": "1"
+    }
+  },
+  {
+    "plate": "01",
+    "printer": "Bambu Lab H2D Pro",
+    "parts": [
+      {
+        "name": "01-main-chassis",
+        "triangles": 20564,
+        "max_vertex_delta_mm": 5.0769898346278005e-06,
+        "stl_sha256": "e86a85f4f174c27141ce8ed291e750192d9f45fa60919f1f68493e67cbd856c5"
+      }
+    ],
+    "project_sha256": "416f5dc3b0801aa87f3950d84699a2cdf8230e0fed123f404a7bfbb22acd3746",
+    "colors": {
+      "01-main-chassis": "1"
+    }
+  },
+  {
+    "plate": "02",
+    "printer": "Bambu Lab H2D Pro",
+    "parts": [
+      {
+        "name": "02-magnetic-cover",
+        "triangles": 11544,
+        "max_vertex_delta_mm": 5.090444942064162e-06,
+        "stl_sha256": "0bc66c4a6ee19b9f909850ad1152cae9f5c022ac47189ee89507c84d91c09141"
+      },
+      {
+        "name": "F1-yellow-logo",
+        "triangles": 16,
+        "max_vertex_delta_mm": 1.6925030283869848e-08,
+        "stl_sha256": "c313156d0712fc030dd279654d87e198e6e99cafc76013cf5c90afd02040b877"
+      },
+      {
+        "name": "F2-yellow-logo",
+        "triangles": 28,
+        "max_vertex_delta_mm": 2.5376005712927253e-08,
+        "stl_sha256": "b17be05553234f3b831abccf60c769b3a3f23a658c5ad585ffe69434d341d013"
+      }
+    ],
+    "project_sha256": "323f33f1f8de15d5c694a35a78e89c76f85289908307981b917fa6ba9ed5506a",
+    "colors": {
+      "02-magnetic-cover": "1",
+      "F1-yellow-logo": "2",
+      "F2-yellow-logo": "2"
+    }
+  },
+  {
+    "plate": "03",
+    "printer": "Bambu Lab A1 mini",
+    "parts": [
+      {
+        "name": "03-clamp-1",
+        "triangles": 3958,
+        "max_vertex_delta_mm": 2.651186341689159e-06,
+        "stl_sha256": "61786def31a63485723bf5a969af7ad837d20b8773607f9bb1e31bcfee55662a"
+      },
+      {
+        "name": "03-clamp-2",
+        "triangles": 3958,
+        "max_vertex_delta_mm": 2.6511863416834074e-06,
+        "stl_sha256": "5e0d4b29f753427f53ef10db25d3cae2ecc710b799f76087b21aef5fccae224c"
+      }
+    ],
+    "project_sha256": "57a54bc0ffcb1bb300b6561bd7a0fac93c5c088eb5fe14670e35037c0d14db3d",
+    "colors": {
+      "03-clamp-1": "1",
+      "03-clamp-2": "1"
+    }
+  },
+  {
+    "plate": "04",
+    "printer": "Bambu Lab A1 mini",
+    "parts": [
+      {
+        "name": "04-pressure-shoe-1",
+        "triangles": 2088,
+        "max_vertex_delta_mm": 4.890924298319821e-07,
+        "stl_sha256": "d03c6107409c8557db5d65258ca15a82479e41315cc6fd0655739b2e8bede518"
+      },
+      {
+        "name": "04-pressure-shoe-2",
+        "triangles": 2088,
+        "max_vertex_delta_mm": 4.890924298588404e-07,
+        "stl_sha256": "0073245cc0c361edc4620d2b77531cdffa6e55015f008c42dcff1239e2a8080b"
+      }
+    ],
+    "project_sha256": "46b7e31250f0e7f6863f07b34864ad77dd5c7af2412431754999c2db09b48f02",
+    "colors": {
+      "04-pressure-shoe-1": "1",
+      "04-pressure-shoe-2": "1"
+    }
+  },
+  {
+    "plate": "05",
+    "printer": "Bambu Lab A1 mini",
+    "parts": [
+      {
+        "name": "05-camera-cap",
+        "triangles": 2812,
+        "max_vertex_delta_mm": 2.0065243032429603e-06,
+        "stl_sha256": "7b7bcf6489f6f18d1148e8f4fa90e650c4cb52b04744f3e932342661c851c0f2"
+      }
+    ],
+    "project_sha256": "06d7d5411119d1b0bcd4d0078eeee85802da9b4a83051708b8fe2b919a633239",
+    "colors": {
+      "05-camera-cap": "1"
+    }
+  },
+  {
+    "plate": "06",
+    "printer": "Bambu Lab A1 mini",
+    "parts": [
+      {
+        "name": "06-camera-pod",
+        "triangles": 10732,
+        "max_vertex_delta_mm": 1.915903198739261e-06,
+        "stl_sha256": "cd59b9d398d3098124e723a566bd64dce87ce81e5ccfb069caf5df7fcb80d20e"
+      }
+    ],
+    "project_sha256": "0fbd66d3cbc32766095f2c992aa9ef9877a6a930894d7c68a362da0f7610d7ca",
+    "colors": {
+      "06-camera-pod": "1"
+    }
+  }
+]

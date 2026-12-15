@@ -1,0 +1,55 @@
+{
+  "revision": "v17",
+  "heat_set_insert_count": 21,
+  "inserts": [
+    {
+      "thread": "M3",
+      "quantity": 11,
+      "length_mm": 5.7,
+      "pilot_mm": 4.7,
+      "through": true,
+      "actual_product": null,
+      "outside_diameter_mm": null
+    },
+    {
+      "thread": "M2.5",
+      "quantity": 4,
+      "model": "RX-M2.5x5.7",
+      "length_mm": 5.7,
+      "pilot_mm": 4.0,
+      "through": true,
+      "outside_diameter_mm": 4.6
+    },
+    {
+      "thread": "M2",
+      "quantity": 4,
+      "model": "RX-M2x4",
+      "length_mm": 4,
+      "pilot_mm": 3.2,
+      "through": true,
+      "outside_diameter_mm": 3.6
+    },
+    {
+      "thread": "M5",
+      "quantity": 2,
+      "model": "RX-M5x9.5",
+      "length_mm": 9.5,
+      "pilot_mm": 6.4,
+      "through": true,
+      "outside_diameter_mm": 7.1
+    }
+  ],
+  "screws": {
+    "M3x10_socket": 9,
+    "M2.5x10_socket": 4,
+    "M2x8_socket": 4,
+    "M5x30_knob": 2,
+    "M3x16_socket": 2
+  },
+  "M3_flat_washers": 11,
+  "printed_threads": 0,
+  "loose_nuts": 0,
+  "M3_fit_physically_verified": false,
+  "physical_pullout_tested": false,
+  "Pi_tray_outer_width_mm": 140
+}

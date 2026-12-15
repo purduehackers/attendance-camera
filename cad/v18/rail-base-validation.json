@@ -1,0 +1,122 @@
+[
+  {
+    "test": "continuous triangular rail",
+    "x_mm": 8.5,
+    "z_mm": 100.5,
+    "material_volume_mm3": 0.007999999999999665
+  },
+  {
+    "test": "continuous triangular rail",
+    "x_mm": 8.5,
+    "z_mm": 115,
+    "material_volume_mm3": 0.007999999999999665
+  },
+  {
+    "test": "continuous triangular rail",
+    "x_mm": 8.5,
+    "z_mm": 123,
+    "material_volume_mm3": 0.007999999999999665
+  },
+  {
+    "test": "continuous triangular rail",
+    "x_mm": 8.5,
+    "z_mm": 127,
+    "material_volume_mm3": 0.007999999999999665
+  },
+  {
+    "test": "continuous triangular rail",
+    "x_mm": 8.5,
+    "z_mm": 131,
+    "material_volume_mm3": 0.007999999999999665
+  },
+  {
+    "test": "continuous triangular rail",
+    "x_mm": 8.5,
+    "z_mm": 160,
+    "material_volume_mm3": 0.007999999999998954
+  },
+  {
+    "test": "continuous triangular rail",
+    "x_mm": 8.5,
+    "z_mm": 180,
+    "material_volume_mm3": 0.007999999999998245
+  },
+  {
+    "test": "continuous triangular rail",
+    "x_mm": 8.5,
+    "z_mm": 186.5,
+    "material_volume_mm3": 0.007999999999998245
+  },
+  {
+    "test": "continuous triangular rail",
+    "x_mm": 159.3,
+    "z_mm": 100.5,
+    "material_volume_mm3": 0.007999999999999488
+  },
+  {
+    "test": "continuous triangular rail",
+    "x_mm": 159.3,
+    "z_mm": 115,
+    "material_volume_mm3": 0.007999999999999488
+  },
+  {
+    "test": "continuous triangular rail",
+    "x_mm": 159.3,
+    "z_mm": 123,
+    "material_volume_mm3": 0.007999999999999488
+  },
+  {
+    "test": "continuous triangular rail",
+    "x_mm": 159.3,
+    "z_mm": 127,
+    "material_volume_mm3": 0.007999999999999488
+  },
+  {
+    "test": "continuous triangular rail",
+    "x_mm": 159.3,
+    "z_mm": 131,
+    "material_volume_mm3": 0.007999999999999488
+  },
+  {
+    "test": "continuous triangular rail",
+    "x_mm": 159.3,
+    "z_mm": 160,
+    "material_volume_mm3": 0.007999999999998779
+  },
+  {
+    "test": "continuous triangular rail",
+    "x_mm": 159.3,
+    "z_mm": 180,
+    "material_volume_mm3": 0.007999999999998066
+  },
+  {
+    "test": "continuous triangular rail",
+    "x_mm": 159.3,
+    "z_mm": 186.5,
+    "material_volume_mm3": 0.007999999999998066
+  },
+  {
+    "test": "old rectangular rail stem removed",
+    "x_mm": 8,
+    "material_volume_mm3": 0.0
+  },
+  {
+    "test": "old rectangular rail stem removed",
+    "x_mm": 159.8,
+    "material_volume_mm3": 0.0
+  },
+  {
+    "test": "rear camera base is filled through height",
+    "material_volume_mm3": 14250.000000000004
+  },
+  {
+    "test": "seated lid restrained across its depth",
+    "dy_mm": -0.6,
+    "blocked_volume_mm3": 280.0837223359444
+  },
+  {
+    "test": "seated lid restrained across its depth",
+    "dy_mm": 0.6,
+    "blocked_volume_mm3": 103.62590371713776
+  }
+]

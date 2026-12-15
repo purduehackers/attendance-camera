@@ -1,0 +1,162 @@
+{
+  "parts": [
+    {
+      "part": "00",
+      "hours": 0.55,
+      "filament_g": 8.15,
+      "support_cm3": 0.0,
+      "support_g": 0,
+      "support_enabled": "1",
+      "bounds": [
+        [
+          107.279,
+          50.679,
+          0.2
+        ],
+        [
+          143.921,
+          129.321,
+          6.0
+        ]
+      ],
+      "printer": "Bambu Lab A1 mini",
+      "fits_xy": true
+    },
+    {
+      "part": "01",
+      "hours": 8.94,
+      "filament_g": 196.32,
+      "support_cm3": 0.1699,
+      "support_g": 0.2158,
+      "support_enabled": "1",
+      "bounds": [
+        [
+          26.38,
+          80.38,
+          0.2
+        ],
+        [
+          257.621,
+          239.621,
+          42.0
+        ]
+      ],
+      "printer": "Bambu Lab H2D Pro",
+      "fits_xy": true
+    },
+    {
+      "part": "02",
+      "hours": 6.93,
+      "filament_g": 151.18,
+      "support_cm3": 0.4875,
+      "support_g": 0.6191,
+      "support_enabled": "1",
+      "bounds": [
+        [
+          26.38,
+          40.0,
+          0.2
+        ],
+        [
+          308.535,
+          239.621,
+          42.2
+        ]
+      ],
+      "printer": "Bambu Lab H2D Pro",
+      "fits_xy": true
+    },
+    {
+      "part": "03",
+      "hours": 7.74,
+      "filament_g": 140.0,
+      "support_cm3": 0.4368,
+      "support_g": 0.546,
+      "support_enabled": "1",
+      "bounds": [
+        [
+          15.936,
+          27.77,
+          0.2
+        ],
+        [
+          178.804,
+          152.224,
+          26.0
+        ]
+      ],
+      "printer": "Bambu Lab A1 mini",
+      "fits_xy": true
+    },
+    {
+      "part": "04",
+      "hours": 0.36,
+      "filament_g": 3.96,
+      "support_cm3": 0.0005,
+      "support_g": 0.0006,
+      "support_enabled": "1",
+      "bounds": [
+        [
+          109.78,
+          58.179,
+          0.2
+        ],
+        [
+          141.421,
+          121.82,
+          6.0
+        ]
+      ],
+      "printer": "Bambu Lab A1 mini",
+      "fits_xy": true
+    },
+    {
+      "part": "05",
+      "hours": 0.77,
+      "filament_g": 13.62,
+      "support_cm3": 0.0258,
+      "support_g": 0.0323,
+      "support_enabled": "1",
+      "bounds": [
+        [
+          90.779,
+          50.232,
+          0.2
+        ],
+        [
+          160.421,
+          127.67,
+          4.0
+        ]
+      ],
+      "printer": "Bambu Lab A1 mini",
+      "fits_xy": true
+    },
+    {
+      "part": "06",
+      "hours": 2.32,
+      "filament_g": 42.78,
+      "support_cm3": 0.2067,
+      "support_g": 0.2583,
+      "support_enabled": "1",
+      "bounds": [
+        [
+          87.979,
+          48.279,
+          0.2
+        ],
+        [
+          163.221,
+          132.213,
+          26.8
+        ]
+      ],
+      "printer": "Bambu Lab A1 mini",
+      "fits_xy": true
+    }
+  ],
+  "total_support_cm3": 1.3272,
+  "all_meshes_manifold": true,
+  "all_plate_paths_fit": true,
+  "physical_print_tested": false
+}

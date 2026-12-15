@@ -1,0 +1,317 @@
+{
+  "part_checks": {
+    "F2-yellow-logo": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1405.561
+    },
+    "03-clamp-1": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 84129.618
+    },
+    "04-pressure-shoe-1": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1978.557
+    },
+    "02-magnetic-cover": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 169823.253
+    },
+    "04-pressure-shoe-2": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1978.557
+    },
+    "03-clamp-2": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 84129.618
+    },
+    "F1-yellow-logo": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 351.32
+    },
+    "01-main-chassis": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 207755.174
+    }
+  },
+  "collisions": [],
+  "service": [
+    {
+      "cover_travel_mm": 1,
+      "collisions": []
+    },
+    {
+      "cover_travel_mm": 3,
+      "collisions": []
+    },
+    {
+      "cover_travel_mm": 8,
+      "collisions": []
+    },
+    {
+      "cover_travel_mm": 20,
+      "collisions": []
+    },
+    {
+      "cover_travel_mm": 50,
+      "collisions": []
+    },
+    {
+      "cover_travel_mm": 120,
+      "collisions": []
+    }
+  ],
+  "bores": [
+    {
+      "name": "Pi M2.5",
+      "nominal_diameter_mm": 3.2,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Pi M2.5",
+      "nominal_diameter_mm": 3.2,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Pi M2.5",
+      "nominal_diameter_mm": 3.2,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Pi M2.5",
+      "nominal_diameter_mm": 3.2,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Camera M2",
+      "nominal_diameter_mm": 2.9,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Camera M2",
+      "nominal_diameter_mm": 2.9,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Camera M2",
+      "nominal_diameter_mm": 2.9,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Camera M2",
+      "nominal_diameter_mm": 2.9,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Clamp M3",
+      "nominal_diameter_mm": 4.7,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Clamp M3",
+      "nominal_diameter_mm": 4.7,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Clamp M5",
+      "nominal_diameter_mm": 6.6,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Clamp M3",
+      "nominal_diameter_mm": 4.7,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Clamp M3",
+      "nominal_diameter_mm": 4.7,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Clamp M5",
+      "nominal_diameter_mm": 6.6,
+      "blocked_volume_mm3": 0.0
+    }
+  ],
+  "optics": {
+    "nominal_diagonal_fov_deg": 160,
+    "reference_lens_nose_z": -55,
+    "pupil_measured": false,
+    "cone_intersections": []
+  },
+  "notes": [
+    "No physical magnet force, fit, creep, heat, or optical test is represented by this report.",
+    "Battery envelope and lens extension are reference models, not a new physical measurement."
+  ],
+  "insert_seats": [
+    {
+      "name": "Clamp M3",
+      "wall_checked_mm": 1.5,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Clamp M3",
+      "wall_checked_mm": 1.5,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Clamp M3",
+      "wall_checked_mm": 1.5,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Clamp M3",
+      "wall_checked_mm": 1.5,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Pi M2.5",
+      "wall_checked_mm": 1.2,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Pi M2.5",
+      "wall_checked_mm": 1.2,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Pi M2.5",
+      "wall_checked_mm": 1.2,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Pi M2.5",
+      "wall_checked_mm": 1.2,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Camera M2",
+      "wall_checked_mm": 1.2,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Camera M2",
+      "wall_checked_mm": 1.2,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Camera M2",
+      "wall_checked_mm": 1.2,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Camera M2",
+      "wall_checked_mm": 1.2,
+      "missing_plastic_mm3": 0.0
+    }
+  ],
+  "magnet_pockets": [
+    {
+      "part": "01-main-chassis",
+      "center_xz": [
+        10,
+        -43
+      ],
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "part": "02-magnetic-cover",
+      "center_xz": [
+        10,
+        -43
+      ],
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "part": "01-main-chassis",
+      "center_xz": [
+        210,
+        -43
+      ],
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "part": "02-magnetic-cover",
+      "center_xz": [
+        210,
+        -43
+      ],
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "part": "01-main-chassis",
+      "center_xz": [
+        10,
+        78
+      ],
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "part": "02-magnetic-cover",
+      "center_xz": [
+        10,
+        78
+      ],
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "part": "01-main-chassis",
+      "center_xz": [
+        210,
+        64
+      ],
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "part": "02-magnetic-cover",
+      "center_xz": [
+        210,
+        64
+      ],
+      "blocked_volume_mm3": 0.0
+    }
+  ],
+  "tool_access": [
+    {
+      "name": "Pi front driver",
+      "center": [
+        213.5,
+        77.5
+      ],
+      "collisions": []
+    },
+    {
+      "name": "Pi front driver",
+      "center": [
+        213.5,
+        19.5
+      ],
+      "collisions": []
+    },
+    {
+      "name": "Pi front driver",
+      "center": [
+        164.5,
+        77.5
+      ],
+      "collisions": []
+    },
+    {
+      "name": "Pi front driver",
+      "center": [
+        164.5,
+        19.5
+      ],
+      "collisions": []
+    }
+  ],
+  "fastener_collisions": [],
+  "passed": true
+}

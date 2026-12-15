@@ -1,0 +1,3 @@
+[2026-11-28 01:43:42.112079] [0x0000000202150f40] [warning] [BambuStudio.cpp:1845 run] cli mode, Current BambuStudio Version 02.09.01.70
+[2026-11-28 01:43:42.392475] [0x000000016db5f000] [warning] [Voronoi.cpp:33 construct_voronoi] Detected missing Voronoi vertex, input polygons will be rotated back and forth.
+sandbox_extension_issue_file_to_process failed for /tmp/attendance-v26-audit/mount/BambuStudio.app: 1 (Operation not permitted)

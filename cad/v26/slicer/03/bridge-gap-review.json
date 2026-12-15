@@ -1,0 +1,87 @@
+{
+  "part": "03",
+  "checked_bridge_layers": 6,
+  "longest_gaps": [
+    {
+      "gap_mm": 1.067,
+      "layer_z_mm": 6.2
+    },
+    {
+      "gap_mm": 1.067,
+      "layer_z_mm": 6.2
+    },
+    {
+      "gap_mm": 1.067,
+      "layer_z_mm": 6.2
+    },
+    {
+      "gap_mm": 1.067,
+      "layer_z_mm": 6.2
+    },
+    {
+      "gap_mm": 1.067,
+      "layer_z_mm": 6.2
+    },
+    {
+      "gap_mm": 1.067,
+      "layer_z_mm": 6.2
+    },
+    {
+      "gap_mm": 1.067,
+      "layer_z_mm": 6.2
+    },
+    {
+      "gap_mm": 1.067,
+      "layer_z_mm": 6.2
+    },
+    {
+      "gap_mm": 1.067,
+      "layer_z_mm": 6.2
+    },
+    {
+      "gap_mm": 1.067,
+      "layer_z_mm": 6.2
+    },
+    {
+      "gap_mm": 1.067,
+      "layer_z_mm": 6.2
+    },
+    {
+      "gap_mm": 1.067,
+      "layer_z_mm": 6.2
+    },
+    {
+      "gap_mm": 1.067,
+      "layer_z_mm": 6.2
+    },
+    {
+      "gap_mm": 1.067,
+      "layer_z_mm": 6.2
+    },
+    {
+      "gap_mm": 1.01,
+      "layer_z_mm": 63.8
+    },
+    {
+      "gap_mm": 1.01,
+      "layer_z_mm": 63.8
+    },
+    {
+      "gap_mm": 1.01,
+      "layer_z_mm": 63.8
+    },
+    {
+      "gap_mm": 1.01,
+      "layer_z_mm": 63.8
+    },
+    {
+      "gap_mm": 1.01,
+      "layer_z_mm": 63.8
+    },
+    {
+      "gap_mm": 1.01,
+      "layer_z_mm": 63.8
+    }
+  ],
+  "method": "Actual placed mesh cross-sections 0.3 mm below each bridge. Internal infill credited as solid. Supports not credited. Straight extrusion segments only; not a physical print test."
+}

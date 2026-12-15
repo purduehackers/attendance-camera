@@ -1,0 +1,248 @@
+{
+  "project": "cad/v24/slicer/05",
+  "placed_objects": 2,
+  "method": "Straight bridge-extrusion segments minus the union of all placed mesh cross-sections 0.3 mm below the layer top, with 0.05 mm numerical buffer. Internal infill is treated as supported; not a physical bridge test.",
+  "checked_bridge_layers": 19,
+  "longest_gaps": [
+    {
+      "gap_mm": 2.4,
+      "layer_z_mm": 16.2,
+      "start_xy_mm": [
+        221.734,
+        113.154
+      ],
+      "end_xy_mm": [
+        228.766,
+        113.154
+      ]
+    },
+    {
+      "gap_mm": 2.4,
+      "layer_z_mm": 16.2,
+      "start_xy_mm": [
+        228.766,
+        112.774
+      ],
+      "end_xy_mm": [
+        221.734,
+        112.774
+      ]
+    },
+    {
+      "gap_mm": 2.4,
+      "layer_z_mm": 16.2,
+      "start_xy_mm": [
+        221.734,
+        112.394
+      ],
+      "end_xy_mm": [
+        228.766,
+        112.394
+      ]
+    },
+    {
+      "gap_mm": 2.4,
+      "layer_z_mm": 16.2,
+      "start_xy_mm": [
+        228.766,
+        112.015
+      ],
+      "end_xy_mm": [
+        221.734,
+        112.015
+      ]
+    },
+    {
+      "gap_mm": 2.4,
+      "layer_z_mm": 16.2,
+      "start_xy_mm": [
+        221.734,
+        111.635
+      ],
+      "end_xy_mm": [
+        228.766,
+        111.635
+      ]
+    },
+    {
+      "gap_mm": 2.4,
+      "layer_z_mm": 16.2,
+      "start_xy_mm": [
+        228.766,
+        111.255
+      ],
+      "end_xy_mm": [
+        221.734,
+        111.255
+      ]
+    },
+    {
+      "gap_mm": 2.4,
+      "layer_z_mm": 16.2,
+      "start_xy_mm": [
+        221.734,
+        110.875
+      ],
+      "end_xy_mm": [
+        228.766,
+        110.875
+      ]
+    },
+    {
+      "gap_mm": 2.4,
+      "layer_z_mm": 16.2,
+      "start_xy_mm": [
+        228.766,
+        110.495
+      ],
+      "end_xy_mm": [
+        221.734,
+        110.495
+      ]
+    },
+    {
+      "gap_mm": 2.4,
+      "layer_z_mm": 16.2,
+      "start_xy_mm": [
+        221.734,
+        110.115
+      ],
+      "end_xy_mm": [
+        228.766,
+        110.115
+      ]
+    },
+    {
+      "gap_mm": 2.4,
+      "layer_z_mm": 16.2,
+      "start_xy_mm": [
+        228.766,
+        109.735
+      ],
+      "end_xy_mm": [
+        221.734,
+        109.735
+      ]
+    },
+    {
+      "gap_mm": 2.4,
+      "layer_z_mm": 16.2,
+      "start_xy_mm": [
+        221.734,
+        109.355
+      ],
+      "end_xy_mm": [
+        228.766,
+        109.355
+      ]
+    },
+    {
+      "gap_mm": 2.4,
+      "layer_z_mm": 16.2,
+      "start_xy_mm": [
+        228.766,
+        108.975
+      ],
+      "end_xy_mm": [
+        221.734,
+        108.975
+      ]
+    },
+    {
+      "gap_mm": 2.4,
+      "layer_z_mm": 16.2,
+      "start_xy_mm": [
+        221.734,
+        108.595
+      ],
+      "end_xy_mm": [
+        228.766,
+        108.595
+      ]
+    },
+    {
+      "gap_mm": 2.4,
+      "layer_z_mm": 16.2,
+      "start_xy_mm": [
+        228.766,
+        108.215
+      ],
+      "end_xy_mm": [
+        221.734,
+        108.215
+      ]
+    },
+    {
+      "gap_mm": 2.4,
+      "layer_z_mm": 16.2,
+      "start_xy_mm": [
+        221.734,
+        107.835
+      ],
+      "end_xy_mm": [
+        228.766,
+        107.835
+      ]
+    },
+    {
+      "gap_mm": 2.4,
+      "layer_z_mm": 16.2,
+      "start_xy_mm": [
+        228.766,
+        107.455
+      ],
+      "end_xy_mm": [
+        221.734,
+        107.455
+      ]
+    },
+    {
+      "gap_mm": 2.4,
+      "layer_z_mm": 16.2,
+      "start_xy_mm": [
+        221.734,
+        107.075
+      ],
+      "end_xy_mm": [
+        228.766,
+        107.075
+      ]
+    },
+    {
+      "gap_mm": 2.4,
+      "layer_z_mm": 16.2,
+      "start_xy_mm": [
+        228.766,
+        106.695
+      ],
+      "end_xy_mm": [
+        221.734,
+        106.695
+      ]
+    },
+    {
+      "gap_mm": 2.4,
+      "layer_z_mm": 16.2,
+      "start_xy_mm": [
+        221.734,
+        106.315
+      ],
+      "end_xy_mm": [
+        228.935,
+        106.315
+      ]
+    },
+    {
+      "gap_mm": 2.4,
+      "layer_z_mm": 16.2,
+      "start_xy_mm": [
+        140.134,
+        113.154
+      ],
+      "end_xy_mm": [
+        147.166,
+        113.154
+      ]
+    }
+  ]
+}

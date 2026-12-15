@@ -1,0 +1,56 @@
+{
+  "revision": "v19",
+  "user_ribbon_length_mm": 290,
+  "connected_service_travel_mm": 70,
+  "disconnect_before_further_withdrawal": true,
+  "scenarios": [
+    {
+      "carrier_travel_mm": 0,
+      "centerline_length_mm": 202.64,
+      "connector_end_allowance_mm": 20,
+      "routing_allowance_mm": 15,
+      "total_budget_mm": 237.64,
+      "remaining_of_290_mm": 52.36,
+      "pi_connector_position_mm": [
+        96.5,
+        2.9,
+        143.8
+      ],
+      "connector_beyond_case_rear_mm": -55.5
+    },
+    {
+      "carrier_travel_mm": 35,
+      "centerline_length_mm": 215.77,
+      "connector_end_allowance_mm": 20,
+      "routing_allowance_mm": 15,
+      "total_budget_mm": 250.77,
+      "remaining_of_290_mm": 39.23,
+      "pi_connector_position_mm": [
+        96.5,
+        37.9,
+        143.8
+      ],
+      "connector_beyond_case_rear_mm": -20.5
+    },
+    {
+      "carrier_travel_mm": 70,
+      "centerline_length_mm": 242.15,
+      "connector_end_allowance_mm": 20,
+      "routing_allowance_mm": 15,
+      "total_budget_mm": 277.15,
+      "remaining_of_290_mm": 12.85,
+      "pi_connector_position_mm": [
+        96.5,
+        72.9,
+        143.8
+      ],
+      "connector_beyond_case_rear_mm": 14.5
+    }
+  ],
+  "pi_connector_source": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-mechanical-drawing.pdf",
+  "pi_connector_position_note": "Approximate CSI connector center inferred from official 46.5 x 11.5 mm drawing position and 5.5 mm height, transformed into the assembly; not vendor connector CAD.",
+  "camera_endpoint_note": "Uses the existing modeled camera groove entrance; actual connector and stiffener lengths are covered by an allowance, not measured.",
+  "physical_route_validated": false,
+  "flat_ribbon_twist_and_latch_not_simulated": true,
+  "slack_storage": "Keep a broad loose bend in the open space in front of the Pi, clear of the runners, mounting screws and lid rails."
+}

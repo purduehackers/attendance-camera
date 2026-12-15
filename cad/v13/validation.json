@@ -1,0 +1,204 @@
+{
+  "revision": "v13",
+  "health_warnings": [],
+  "interference": [],
+  "intentional_friction_contacts": [
+    {
+      "one": "01 Continuous housing with internal mounts - PRINT 1",
+      "two": "02 Flush sliding front panel - PRINT 1",
+      "volume_cm3": 0.0008799999999999055
+    },
+    {
+      "one": "02 Flush sliding front panel - PRINT 1",
+      "two": "04 Rigid camera carrier with captive nuts - PRINT 1",
+      "volume_cm3": 0.0006600000000000185
+    }
+  ],
+  "friction_interference_mm": 0.05,
+  "friction_force_physically_verified": false,
+  "motion_checks": [
+    {
+      "test": "Full upward cover removal; friction lands compressed",
+      "positions": 126,
+      "interference": []
+    },
+    {
+      "test": "Pi slides off locating pins toward open front",
+      "positions": 46,
+      "interference": []
+    },
+    {
+      "test": "Keeper removed toward open front",
+      "positions": 41,
+      "interference": []
+    },
+    {
+      "test": "Unstrapped battery lifted over stops",
+      "positions": 6,
+      "interference": []
+    },
+    {
+      "test": "Battery removed through open front after 5 mm lift",
+      "positions": 61,
+      "interference": []
+    },
+    {
+      "test": "Bench assembly: camera PCB onto carrier",
+      "positions": 51,
+      "interference": []
+    },
+    {
+      "test": "Bench assembly: dome over lens onto rigid carrier",
+      "positions": 51,
+      "interference": []
+    },
+    {
+      "test": "Complete camera module removed down through flush bottom flange",
+      "positions": 81,
+      "interference": []
+    },
+    {
+      "test": "Pressure shoes retract 3.5 mm",
+      "positions": 8,
+      "interference": []
+    },
+    {
+      "test": "Purchased M5 studs retract 4 mm",
+      "positions": 5,
+      "interference": []
+    },
+    {
+      "test": "Released assembly withdraws horizontally from frame",
+      "positions": 61,
+      "interference": []
+    }
+  ],
+  "installed_print_count": 9,
+  "unique_print_count": 7,
+  "parts": [
+    {
+      "id": "01",
+      "name": "01 Continuous housing with internal mounts - PRINT 1",
+      "file": "01-electronics-case.stl",
+      "quantity": 1,
+      "volume_cm3": 308.4098824417278
+    },
+    {
+      "id": "02",
+      "name": "02 Flush sliding front panel - PRINT 1",
+      "file": "02-sliding-front-cover.stl",
+      "quantity": 1,
+      "volume_cm3": 124.84096973892649
+    },
+    {
+      "id": "03",
+      "name": "03 Screw-free Pi board keeper - PRINT 1",
+      "file": "03-pi-keeper.stl",
+      "quantity": 1,
+      "volume_cm3": 1.1353307105858248
+    },
+    {
+      "id": "04",
+      "name": "04 Rigid camera carrier with captive nuts - PRINT 1",
+      "file": "04-camera-carrier.stl",
+      "quantity": 1,
+      "volume_cm3": 45.51733735821559
+    },
+    {
+      "id": "05",
+      "name": "05 Corrected adjustable doorframe clamp - PRINT 2",
+      "file": "05-doorframe-clamp-print-two.stl",
+      "quantity": 2,
+      "volume_cm3": 84.48543734858373
+    },
+    {
+      "id": "06",
+      "name": "06 Padded moving pressure shoe - PRINT 2",
+      "file": "06-pressure-shoe-print-two.stl",
+      "quantity": 2,
+      "volume_cm3": 1.978556635252773
+    },
+    {
+      "id": "07",
+      "name": "07 Hemispherical lens housing and flush bottom flange - PRINT 1",
+      "file": "07-hemispherical-camera-cover.stl",
+      "quantity": 1,
+      "volume_cm3": 28.443638593517896
+    }
+  ],
+  "camera_direction": [
+    0.0,
+    0.0,
+    -1.0
+  ],
+  "pi_pin_checks": [
+    {
+      "diameter_mm": 2.35,
+      "length_mm": 2.0
+    },
+    {
+      "diameter_mm": 2.35,
+      "length_mm": 2.0
+    },
+    {
+      "diameter_mm": 2.35,
+      "length_mm": 2.0
+    },
+    {
+      "diameter_mm": 2.35,
+      "length_mm": 2.0
+    }
+  ],
+  "dome_spherical_radii_mm": [
+    31.2,
+    34.0
+  ],
+  "dome_aperture_diameter_mm": 19,
+  "lens_diameter_assumed_mm": 16,
+  "lens_radial_clearance_mm": 1.5,
+  "lens_recess_behind_rim_mm": 0.7999999999999972,
+  "housing_optical_opening_mm": 30,
+  "housing_bottom_z_mm": -60,
+  "cone_radius_at_housing_bottom_mm": 13.043948185120726,
+  "nominal_160deg_cone_radius_at_rim_mm": 4.53702545569415,
+  "lens_optics_physically_verified": false,
+  "battery_moved_toward_glass_mm": 34.8,
+  "battery_center_y_mm": 40.9,
+  "pi_moved_forward_mm": 30,
+  "frame_mm": {
+    "A": 51.0,
+    "B": 27.0,
+    "C": 27.0,
+    "D": 34.0,
+    "E": 59.0
+  },
+  "logo_width_mm": {
+    "front": 64,
+    "glass_side": 80
+  },
+  "knob_access_width_mm": 52,
+  "knob_radial_clearance_mm": 13.5,
+  "finger_access_envelope_mm": [
+    12,
+    12,
+    30.5
+  ],
+  "finger_access_probe_count": 4,
+  "finger_access_interference": [],
+  "M3x10_sets": 11,
+  "M5x30_knobs_and_nuts": 2,
+  "M2x10_sets": 4,
+  "printed_snaps": 0,
+  "printed_threads": 0,
+  "coupon_files": [],
+  "model_builder_sha256": "c3f22430985f82f472877bb18a0923783f151c38c2756e1d2b04575b57d6fb2c",
+  "physical_fit_tested": false,
+  "not_tested": [
+    "Loaded clamp retention and PETG creep",
+    "Actual glass/trim mounting and door swing",
+    "Slicer supports and print time",
+    "Actual lens dimensions, field of view, and full CSI route",
+    "Real friction retention and cable bend compliance"
+  ],
+  "reference_geometry_preserved": true
+}

@@ -1,0 +1,994 @@
+{
+  "part_checks": {
+    "F2-yellow-logo": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1405.561
+    },
+    "03-clamp-1": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 83961.938
+    },
+    "04-pressure-shoe-1": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1951.445
+    },
+    "05-camera-cap": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 15296.744
+    },
+    "02-magnetic-cover": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 155056.683
+    },
+    "04-pressure-shoe-2": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 1951.445
+    },
+    "03-clamp-2": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 83961.938
+    },
+    "F1-yellow-logo": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 351.32
+    },
+    "01-main-chassis": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 217185.954
+    }
+  },
+  "collisions": [],
+  "service": [
+    {
+      "cover_travel_mm": 1,
+      "collisions": []
+    },
+    {
+      "cover_travel_mm": 3,
+      "collisions": []
+    },
+    {
+      "cover_travel_mm": 8,
+      "collisions": []
+    },
+    {
+      "cover_travel_mm": 20,
+      "collisions": []
+    },
+    {
+      "cover_travel_mm": 50,
+      "collisions": []
+    },
+    {
+      "cover_travel_mm": 120,
+      "collisions": []
+    }
+  ],
+  "bores": [
+    {
+      "name": "Pi M2.5",
+      "nominal_diameter_mm": 3.2,
+      "measured_coaxial_diameters_mm": [
+        3.2,
+        8.0
+      ],
+      "nominal_cylinder_present": true,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Pi M2.5",
+      "nominal_diameter_mm": 3.2,
+      "measured_coaxial_diameters_mm": [
+        3.2,
+        8.0
+      ],
+      "nominal_cylinder_present": true,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Pi M2.5",
+      "nominal_diameter_mm": 3.2,
+      "measured_coaxial_diameters_mm": [
+        3.2,
+        8.0
+      ],
+      "nominal_cylinder_present": true,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Pi M2.5",
+      "nominal_diameter_mm": 3.2,
+      "measured_coaxial_diameters_mm": [
+        3.2,
+        8.0
+      ],
+      "nominal_cylinder_present": true,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Camera M2",
+      "nominal_diameter_mm": 2.9,
+      "measured_coaxial_diameters_mm": [
+        2.9,
+        6.4
+      ],
+      "nominal_cylinder_present": true,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Camera M2",
+      "nominal_diameter_mm": 2.9,
+      "measured_coaxial_diameters_mm": [
+        2.9,
+        6.4
+      ],
+      "nominal_cylinder_present": true,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Camera M2",
+      "nominal_diameter_mm": 2.9,
+      "measured_coaxial_diameters_mm": [
+        2.9,
+        6.4
+      ],
+      "nominal_cylinder_present": true,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Camera M2",
+      "nominal_diameter_mm": 2.9,
+      "measured_coaxial_diameters_mm": [
+        2.9,
+        6.4
+      ],
+      "nominal_cylinder_present": true,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Clamp M3",
+      "nominal_diameter_mm": 4.7,
+      "measured_coaxial_diameters_mm": [
+        4.7,
+        9.0
+      ],
+      "nominal_cylinder_present": true,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Clamp M3",
+      "nominal_diameter_mm": 4.7,
+      "measured_coaxial_diameters_mm": [
+        4.7,
+        9.0
+      ],
+      "nominal_cylinder_present": true,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Clamp M5",
+      "nominal_diameter_mm": 6.6,
+      "measured_coaxial_diameters_mm": [
+        6.6
+      ],
+      "nominal_cylinder_present": true,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Clamp M3",
+      "nominal_diameter_mm": 4.7,
+      "measured_coaxial_diameters_mm": [
+        4.7,
+        9.0
+      ],
+      "nominal_cylinder_present": true,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Clamp M3",
+      "nominal_diameter_mm": 4.7,
+      "measured_coaxial_diameters_mm": [
+        4.7,
+        9.0
+      ],
+      "nominal_cylinder_present": true,
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "name": "Clamp M5",
+      "nominal_diameter_mm": 6.6,
+      "measured_coaxial_diameters_mm": [
+        6.6
+      ],
+      "nominal_cylinder_present": true,
+      "blocked_volume_mm3": 0.0
+    }
+  ],
+  "optics": {
+    "nominal_diagonal_fov_deg": 160,
+    "reference_lens_nose_z": -55,
+    "pupil_measured": false,
+    "cone_intersections": []
+  },
+  "notes": [
+    "No physical magnet force, fit, creep, heat, or optical test is represented by this report.",
+    "Battery envelope and lens extension are reference models, not a new physical measurement."
+  ],
+  "camera_cap_service": [
+    {
+      "rear_lift_degrees": 0,
+      "translation_mm": [
+        0,
+        0,
+        0
+      ],
+      "collisions": []
+    },
+    {
+      "rear_lift_degrees": 2,
+      "translation_mm": [
+        0,
+        0,
+        0
+      ],
+      "collisions": []
+    },
+    {
+      "rear_lift_degrees": 4,
+      "translation_mm": [
+        0,
+        0,
+        0
+      ],
+      "collisions": []
+    },
+    {
+      "rear_lift_degrees": 5,
+      "translation_mm": [
+        0,
+        0,
+        0
+      ],
+      "collisions": []
+    },
+    {
+      "rear_lift_degrees": 5,
+      "translation_mm": [
+        0,
+        1,
+        0
+      ],
+      "collisions": []
+    },
+    {
+      "rear_lift_degrees": 5,
+      "translation_mm": [
+        0,
+        3,
+        0
+      ],
+      "collisions": []
+    },
+    {
+      "rear_lift_degrees": 5,
+      "translation_mm": [
+        0,
+        3,
+        15
+      ],
+      "collisions": []
+    }
+  ],
+  "cover_seating": {
+    "main_gap_mm": 0.0,
+    "camera_cap_gap_mm": 0.0
+  },
+  "camera_cap_seat_contacts": [
+    [
+      87.99999999999999,
+      -11.954075986314361,
+      -32.20499651845207
+    ],
+    [
+      132.0,
+      -11.954075986314361,
+      -32.20499651845207
+    ],
+    [
+      131.5393313232133,
+      43.50000000000001,
+      -32.20499924361528
+    ],
+    [
+      88.46066867679319,
+      43.5,
+      -32.20499924361526
+    ]
+  ],
+  "frame_profile_preservation": [
+    {
+      "clamp": 1,
+      "protected_central_contact_region_mm": 22,
+      "strips": [
+        {
+          "x_mm": 40,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 41,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 42,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 43,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 44,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 45,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 46,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 47,
+          "original_mm3": 1472.9891763551334,
+          "revised_mm3": 1472.9891763553014,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 48,
+          "original_mm3": 1399.0432825408514,
+          "revised_mm3": 1399.043282541018,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 49,
+          "original_mm3": 1379.4633979802493,
+          "revised_mm3": 1379.463397980416,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 50,
+          "original_mm3": 1371.6060222540866,
+          "revised_mm3": 1371.6060222542533,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 51,
+          "original_mm3": 1371.6060222540832,
+          "revised_mm3": 1371.6060222542505,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 52,
+          "original_mm3": 1379.4633979802475,
+          "revised_mm3": 1379.4633979804134,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 53,
+          "original_mm3": 1399.0432825408518,
+          "revised_mm3": 1399.043282541019,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 54,
+          "original_mm3": 1472.989176355135,
+          "revised_mm3": 1472.9891763553032,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 55,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 56,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 57,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 58,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 59,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 60,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 61,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        }
+      ],
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "clamp": 2,
+      "protected_central_contact_region_mm": 22,
+      "strips": [
+        {
+          "x_mm": 158,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 159,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 160,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 161,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 162,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 163,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 164,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 165,
+          "original_mm3": 1472.9891763551336,
+          "revised_mm3": 1472.9891763552998,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 166,
+          "original_mm3": 1399.0432825408516,
+          "revised_mm3": 1399.043282541019,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 167,
+          "original_mm3": 1379.4633979802493,
+          "revised_mm3": 1379.4633979804162,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 168,
+          "original_mm3": 1371.606022254086,
+          "revised_mm3": 1371.6060222542528,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 169,
+          "original_mm3": 1371.6060222540843,
+          "revised_mm3": 1371.6060222542515,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 170,
+          "original_mm3": 1379.4633979802468,
+          "revised_mm3": 1379.4633979804134,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 171,
+          "original_mm3": 1399.0432825408516,
+          "revised_mm3": 1399.043282541019,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 172,
+          "original_mm3": 1472.9891763551336,
+          "revised_mm3": 1472.9891763553032,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 173,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 174,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 175,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 176,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 177,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 178,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        },
+        {
+          "x_mm": 179,
+          "original_mm3": 1479.6655382483561,
+          "revised_mm3": 1479.665538248525,
+          "difference_mm3": 0.0
+        }
+      ],
+      "symmetric_difference_mm3": 0.0
+    }
+  ],
+  "insert_seats": [
+    {
+      "name": "Clamp M3",
+      "wall_checked_mm": 1.5,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Clamp M3",
+      "wall_checked_mm": 1.5,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Clamp M3",
+      "wall_checked_mm": 1.5,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Clamp M3",
+      "wall_checked_mm": 1.5,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Pi M2.5",
+      "wall_checked_mm": 1.2,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Pi M2.5",
+      "wall_checked_mm": 1.2,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Pi M2.5",
+      "wall_checked_mm": 1.2,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Pi M2.5",
+      "wall_checked_mm": 1.2,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Camera M2",
+      "wall_checked_mm": 1.2,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Camera M2",
+      "wall_checked_mm": 1.2,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Camera M2",
+      "wall_checked_mm": 1.2,
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "name": "Camera M2",
+      "wall_checked_mm": 1.2,
+      "missing_plastic_mm3": 0.0
+    }
+  ],
+  "magnet_pockets": [
+    {
+      "part": "01-main-chassis",
+      "center_xz": [
+        10,
+        -43
+      ],
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "part": "02-magnetic-cover",
+      "center_xz": [
+        10,
+        -43
+      ],
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "part": "01-main-chassis",
+      "center_xz": [
+        210,
+        -43
+      ],
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "part": "02-magnetic-cover",
+      "center_xz": [
+        210,
+        -43
+      ],
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "part": "01-main-chassis",
+      "center_xz": [
+        10,
+        78
+      ],
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "part": "02-magnetic-cover",
+      "center_xz": [
+        10,
+        78
+      ],
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "part": "01-main-chassis",
+      "center_xz": [
+        210,
+        82.5
+      ],
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "part": "02-magnetic-cover",
+      "center_xz": [
+        210,
+        82.5
+      ],
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "part": "01-main-chassis",
+      "center_xy": [
+        88,
+        43.5
+      ],
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "part": "05-camera-cap",
+      "center_xy": [
+        88,
+        43.5
+      ],
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "part": "01-main-chassis",
+      "center_xy": [
+        132,
+        43.5
+      ],
+      "blocked_volume_mm3": 0.0
+    },
+    {
+      "part": "05-camera-cap",
+      "center_xy": [
+        132,
+        43.5
+      ],
+      "blocked_volume_mm3": 0.0
+    }
+  ],
+  "rear_closure": [
+    {
+      "center_xz": [
+        30,
+        71
+      ],
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "center_xz": [
+        90,
+        71
+      ],
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "center_xz": [
+        110,
+        10
+      ],
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "center_xz": [
+        110,
+        50
+      ],
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "center_xz": [
+        110,
+        80
+      ],
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "center_xz": [
+        137,
+        75
+      ],
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "center_xz": [
+        143,
+        75
+      ],
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "center_xz": [
+        149,
+        75
+      ],
+      "missing_plastic_mm3": 0.0
+    },
+    {
+      "center_xz": [
+        110,
+        -35
+      ],
+      "missing_plastic_mm3": 0.0
+    }
+  ],
+  "strap_slots": [
+    {
+      "center_xz": [
+        30,
+        -18
+      ],
+      "width_mm": 14,
+      "height_mm": 3,
+      "blocked_mm3": 0.0
+    },
+    {
+      "center_xz": [
+        30,
+        65
+      ],
+      "width_mm": 14,
+      "height_mm": 3,
+      "blocked_mm3": 0.0
+    },
+    {
+      "center_xz": [
+        90,
+        -18
+      ],
+      "width_mm": 14,
+      "height_mm": 3,
+      "blocked_mm3": 0.0
+    },
+    {
+      "center_xz": [
+        90,
+        65
+      ],
+      "width_mm": 14,
+      "height_mm": 3,
+      "blocked_mm3": 0.0
+    }
+  ],
+  "magnet_post_roots": [
+    {
+      "center_xz": [
+        10,
+        -43
+      ],
+      "outer_diameter_mm": 15,
+      "missing_mm3": 0.0
+    },
+    {
+      "center_xz": [
+        210,
+        -43
+      ],
+      "outer_diameter_mm": 15,
+      "missing_mm3": 0.0
+    },
+    {
+      "center_xz": [
+        10,
+        78
+      ],
+      "outer_diameter_mm": 15,
+      "missing_mm3": 0.0
+    },
+    {
+      "center_xz": [
+        210,
+        82.5
+      ],
+      "outer_diameter_mm": 15,
+      "missing_mm3": 0.0
+    }
+  ],
+  "tool_access": [
+    {
+      "name": "Pi front driver",
+      "center": [
+        213.5,
+        69.5
+      ],
+      "collisions": []
+    },
+    {
+      "name": "Pi front driver",
+      "center": [
+        213.5,
+        11.5
+      ],
+      "collisions": []
+    },
+    {
+      "name": "Pi front driver",
+      "center": [
+        164.5,
+        69.5
+      ],
+      "collisions": []
+    },
+    {
+      "name": "Pi front driver",
+      "center": [
+        164.5,
+        11.5
+      ],
+      "collisions": []
+    },
+    {
+      "name": "Clamp front driver",
+      "center": [
+        51,
+        -18
+      ],
+      "collisions": []
+    },
+    {
+      "name": "Clamp front driver",
+      "center": [
+        51,
+        83.5
+      ],
+      "collisions": []
+    },
+    {
+      "name": "Clamp front driver",
+      "center": [
+        169,
+        -18
+      ],
+      "collisions": []
+    },
+    {
+      "name": "Clamp front driver",
+      "center": [
+        169,
+        83.5
+      ],
+      "collisions": []
+    },
+    {
+      "name": "Camera bench driver",
+      "center": [
+        99.5,
+        36.35
+      ],
+      "collisions": []
+    },
+    {
+      "name": "Camera bench driver",
+      "center": [
+        99.5,
+        49.85
+      ],
+      "collisions": []
+    },
+    {
+      "name": "Camera bench driver",
+      "center": [
+        120.5,
+        36.35
+      ],
+      "collisions": []
+    },
+    {
+      "name": "Camera bench driver",
+      "center": [
+        120.5,
+        49.85
+      ],
+      "collisions": []
+    }
+  ],
+  "fastener_collisions": [],
+  "passed": true
+}

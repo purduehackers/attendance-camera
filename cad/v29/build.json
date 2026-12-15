@@ -1,0 +1,10 @@
+{
+  "cadquery_version": "2.8.0",
+  "source_v26_sha256": "ecde24e6556ef9c8a38f7a94795a837923011c3c7a67a1fdcb2fc36e632e9039",
+  "printable_body_count": 10,
+  "black_piece_count": 8,
+  "magnet_count": 12,
+  "additional_M3_screws": 2,
+  "additional_M3_inserts": 2,
+  "physical_fit_tested": false
+}

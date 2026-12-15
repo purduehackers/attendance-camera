@@ -1,0 +1,307 @@
+{
+  "revision": "v15",
+  "insert_count": 17,
+  "insert_counts": {
+    "M2": 4,
+    "M3": 11,
+    "M5": 2
+  },
+  "loose_nuts": 0,
+  "insert_checks": [
+    {
+      "label": "Keeper M3 98.5",
+      "knurl_overlap_mm3": 22.84043,
+      "pilot_depth_mm": 6.7,
+      "pilot_diameter_mm": 4
+    },
+    {
+      "label": "Keeper M3 156.5",
+      "knurl_overlap_mm3": 22.84043,
+      "pilot_depth_mm": 6.7,
+      "pilot_diameter_mm": 4
+    },
+    {
+      "label": "Carrier shelf M3 92",
+      "knurl_overlap_mm3": 22.84043,
+      "pilot_depth_mm": 6.7,
+      "pilot_diameter_mm": 4
+    },
+    {
+      "label": "Carrier shelf M3 122",
+      "knurl_overlap_mm3": 22.84043,
+      "pilot_depth_mm": 6.7,
+      "pilot_diameter_mm": 4
+    },
+    {
+      "label": "Dome joint M3 (107.0, 26.0)",
+      "knurl_overlap_mm3": 22.84043,
+      "pilot_depth_mm": 6.7,
+      "pilot_diameter_mm": 4
+    },
+    {
+      "label": "Dome joint M3 (84.48333950160459, -12.999999999999995)",
+      "knurl_overlap_mm3": 22.84043,
+      "pilot_depth_mm": 6.7,
+      "pilot_diameter_mm": 4
+    },
+    {
+      "label": "Dome joint M3 (129.5166604983954, -13.00000000000001)",
+      "knurl_overlap_mm3": 22.84043,
+      "pilot_depth_mm": 6.7,
+      "pilot_diameter_mm": 4
+    },
+    {
+      "label": "Camera PCB M2 (96.5, -7.15)",
+      "knurl_overlap_mm3": 8.33569,
+      "pilot_depth_mm": 5.5,
+      "pilot_diameter_mm": 3.2
+    },
+    {
+      "label": "Camera PCB M2 (96.5, 6.35)",
+      "knurl_overlap_mm3": 8.33569,
+      "pilot_depth_mm": 5.5,
+      "pilot_diameter_mm": 3.2
+    },
+    {
+      "label": "Camera PCB M2 (117.5, -7.15)",
+      "knurl_overlap_mm3": 8.33569,
+      "pilot_depth_mm": 5.5,
+      "pilot_diameter_mm": 3.2
+    },
+    {
+      "label": "Camera PCB M2 (117.5, 6.35)",
+      "knurl_overlap_mm3": 8.33569,
+      "pilot_depth_mm": 5.5,
+      "pilot_diameter_mm": 3.2
+    },
+    {
+      "label": "Clamp shelf M3 18",
+      "knurl_overlap_mm3": 22.84043,
+      "pilot_depth_mm": 6.7,
+      "pilot_diameter_mm": 4
+    },
+    {
+      "label": "Clamp shelf M3 32",
+      "knurl_overlap_mm3": 22.84043,
+      "pilot_depth_mm": 6.7,
+      "pilot_diameter_mm": 4
+    },
+    {
+      "label": "Clamp adjuster M5 25",
+      "knurl_overlap_mm3": 70.09862,
+      "pilot_depth_mm": 10.5,
+      "pilot_diameter_mm": 6.4
+    },
+    {
+      "label": "Clamp shelf M3 182",
+      "knurl_overlap_mm3": 22.84043,
+      "pilot_depth_mm": 6.7,
+      "pilot_diameter_mm": 4
+    },
+    {
+      "label": "Clamp shelf M3 196",
+      "knurl_overlap_mm3": 22.84043,
+      "pilot_depth_mm": 6.7,
+      "pilot_diameter_mm": 4
+    },
+    {
+      "label": "Clamp adjuster M5 189",
+      "knurl_overlap_mm3": 70.09862,
+      "pilot_depth_mm": 10.5,
+      "pilot_diameter_mm": 6.4
+    }
+  ],
+  "installation_tip_checks": [
+    {
+      "label": "Keeper M3 98.5",
+      "tip_envelope_mm": [
+        8,
+        8,
+        40
+      ],
+      "interference_mm3": 0.0
+    },
+    {
+      "label": "Keeper M3 156.5",
+      "tip_envelope_mm": [
+        8,
+        8,
+        40
+      ],
+      "interference_mm3": 0.0
+    },
+    {
+      "label": "Carrier shelf M3 92",
+      "tip_envelope_mm": [
+        8,
+        8,
+        40
+      ],
+      "interference_mm3": 0
+    },
+    {
+      "label": "Carrier shelf M3 122",
+      "tip_envelope_mm": [
+        8,
+        8,
+        40
+      ],
+      "interference_mm3": 0
+    },
+    {
+      "label": "Dome joint M3 (107.0, 26.0)",
+      "tip_envelope_mm": [
+        8,
+        8,
+        40
+      ],
+      "interference_mm3": 0.0
+    },
+    {
+      "label": "Dome joint M3 (84.48333950160459, -12.999999999999995)",
+      "tip_envelope_mm": [
+        8,
+        8,
+        40
+      ],
+      "interference_mm3": 0.0
+    },
+    {
+      "label": "Dome joint M3 (129.5166604983954, -13.00000000000001)",
+      "tip_envelope_mm": [
+        8,
+        8,
+        40
+      ],
+      "interference_mm3": 0.0
+    },
+    {
+      "label": "Camera PCB M2 (96.5, -7.15)",
+      "tip_envelope_mm": [
+        6,
+        6,
+        40
+      ],
+      "interference_mm3": 0
+    },
+    {
+      "label": "Camera PCB M2 (96.5, 6.35)",
+      "tip_envelope_mm": [
+        6,
+        6,
+        40
+      ],
+      "interference_mm3": 0
+    },
+    {
+      "label": "Camera PCB M2 (117.5, -7.15)",
+      "tip_envelope_mm": [
+        6,
+        6,
+        40
+      ],
+      "interference_mm3": 0
+    },
+    {
+      "label": "Camera PCB M2 (117.5, 6.35)",
+      "tip_envelope_mm": [
+        6,
+        6,
+        40
+      ],
+      "interference_mm3": 0
+    },
+    {
+      "label": "Clamp shelf M3 18",
+      "tip_envelope_mm": [
+        8,
+        8,
+        40
+      ],
+      "interference_mm3": 0
+    },
+    {
+      "label": "Clamp shelf M3 32",
+      "tip_envelope_mm": [
+        8,
+        8,
+        40
+      ],
+      "interference_mm3": 0
+    },
+    {
+      "label": "Clamp adjuster M5 25",
+      "tip_envelope_mm": [
+        10,
+        10,
+        40
+      ],
+      "interference_mm3": 0.0
+    },
+    {
+      "label": "Clamp shelf M3 182",
+      "tip_envelope_mm": [
+        8,
+        8,
+        40
+      ],
+      "interference_mm3": 0
+    },
+    {
+      "label": "Clamp shelf M3 196",
+      "tip_envelope_mm": [
+        8,
+        8,
+        40
+      ],
+      "interference_mm3": 0
+    },
+    {
+      "label": "Clamp adjuster M5 189",
+      "tip_envelope_mm": [
+        10,
+        10,
+        40
+      ],
+      "interference_mm3": 0.0
+    }
+  ],
+  "screw_stacks": [
+    {
+      "joint": "Six deck/shelf joints",
+      "quantity": 6,
+      "screw": "M3 x 8",
+      "grip_mm": 2.9,
+      "thread_engagement_mm": 5.1,
+      "pilot_tip_space_mm": 1.6
+    },
+    {
+      "joint": "Pi keeper",
+      "quantity": 2,
+      "screw": "M3 x 8",
+      "grip_mm": 2.3,
+      "thread_engagement_mm": 5.7,
+      "pilot_tip_space_mm": 1
+    },
+    {
+      "joint": "Dome to carrier",
+      "quantity": 3,
+      "screw": "M3 x 8",
+      "grip_mm": 3.7,
+      "thread_engagement_mm": 4.3,
+      "pilot_tip_space_mm": 2.4
+    },
+    {
+      "joint": "Camera PCB",
+      "quantity": 4,
+      "screw": "M2 x 6",
+      "grip_mm": 1.2,
+      "thread_engagement_mm": 4,
+      "pilot_tip_space_mm": 0.7
+    }
+  ],
+  "knurl_overlap_is_intentional": true,
+  "melt_flow_simulated": false,
+  "physical_pullout_or_creep_tested": false,
+  "note": "Nominal cylindrical knurl envelopes overlap printed pilots; heat installation displaces plastic. CAD overlap is not a pullout-strength test."
+}

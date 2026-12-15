@@ -1,0 +1,110 @@
+[
+  {
+    "plate": "00",
+    "printer": "Bambu Lab A1 mini",
+    "parts": [
+      {
+        "name": "00-fit-coupon",
+        "triangles": 2032,
+        "max_vertex_delta_mm": 1.0003074057630243e-06,
+        "stl_sha256": "8a6f99dfdb4f65f6ceebe8bd2b469ebb7ee7e9090635230008690c4f4c45723d"
+      }
+    ],
+    "project_sha256": "582ea1628b38fc43a6dd0f20e3492c8b55f7cdc7deb7cfe278c0e990866757b7",
+    "colors": {
+      "00-fit-coupon": "1"
+    }
+  },
+  {
+    "plate": "01",
+    "printer": "Bambu Lab H2D Pro",
+    "parts": [
+      {
+        "name": "01-main-chassis",
+        "triangles": 15092,
+        "max_vertex_delta_mm": 5.568446741694708e-06,
+        "stl_sha256": "ab912dac8b26235d3c5518a5696a189a15a48f492c880dc23ae3d5f61b615cee"
+      }
+    ],
+    "project_sha256": "5f5d3026ce4862ec4848db8e91cb5c4351c9a6a4b134c74cd4d626691bcc254d",
+    "colors": {
+      "01-main-chassis": "1"
+    }
+  },
+  {
+    "plate": "02",
+    "printer": "Bambu Lab H2D Pro",
+    "parts": [
+      {
+        "name": "02-magnetic-cover",
+        "triangles": 3216,
+        "max_vertex_delta_mm": 5.228287157337037e-06,
+        "stl_sha256": "13a914dbec091646f81e1d61d0c8f60a56a7a66eb020db3f98b88fef0212b056"
+      },
+      {
+        "name": "F1-yellow-logo",
+        "triangles": 16,
+        "max_vertex_delta_mm": 1.6925030283869848e-08,
+        "stl_sha256": "c313156d0712fc030dd279654d87e198e6e99cafc76013cf5c90afd02040b877"
+      },
+      {
+        "name": "F2-yellow-logo",
+        "triangles": 28,
+        "max_vertex_delta_mm": 2.5376005712927253e-08,
+        "stl_sha256": "b17be05553234f3b831abccf60c769b3a3f23a658c5ad585ffe69434d341d013"
+      }
+    ],
+    "project_sha256": "0d14db37252b5690dd4d4c51e55c1d10c73731348b082336b226bf7ac1f8b198",
+    "colors": {
+      "02-magnetic-cover": "1",
+      "F1-yellow-logo": "2",
+      "F2-yellow-logo": "2"
+    }
+  },
+  {
+    "plate": "03",
+    "printer": "Bambu Lab A1 mini",
+    "parts": [
+      {
+        "name": "03-clamp-1",
+        "triangles": 2476,
+        "max_vertex_delta_mm": 2.411800846350586e-06,
+        "stl_sha256": "34c931a7c62bd384384ace682c63f0fc86b4557fdbac224f331ab84c054cf0df"
+      },
+      {
+        "name": "03-clamp-2",
+        "triangles": 2476,
+        "max_vertex_delta_mm": 2.411800846350586e-06,
+        "stl_sha256": "b469647d9b0be18fdc016890a3862d3bfbcf8643be3462becf9159afa990b7ca"
+      }
+    ],
+    "project_sha256": "929cbb8205e5519dfdb92324e43f331c22e82821f94a3bcc92b0ca6f1967192e",
+    "colors": {
+      "03-clamp-1": "1",
+      "03-clamp-2": "1"
+    }
+  },
+  {
+    "plate": "04",
+    "printer": "Bambu Lab A1 mini",
+    "parts": [
+      {
+        "name": "04-pressure-shoe-1",
+        "triangles": 1064,
+        "max_vertex_delta_mm": 4.6982124214792717e-07,
+        "stl_sha256": "93b97fb3ff44dc1fbcaf5b7187019e50c913f8fdfc77f8971f5f41e100393407"
+      },
+      {
+        "name": "04-pressure-shoe-2",
+        "triangles": 1064,
+        "max_vertex_delta_mm": 4.6982124214792717e-07,
+        "stl_sha256": "cc653ef5f39bccacf43798bfa78c2884a16d88391eab76d9487556321b32dbe4"
+      }
+    ],
+    "project_sha256": "f48a553a308c2865454417634f9af5bd744a61c1628aff9c9a91cd19f8043c3d",
+    "colors": {
+      "04-pressure-shoe-1": "1",
+      "04-pressure-shoe-2": "1"
+    }
+  }
+]

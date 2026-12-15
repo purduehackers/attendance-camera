@@ -23,7 +23,7 @@ def rpc(method, params, notification=False):
     if SESSION:
         headers['MCP-Session-Id'] = SESSION
     request = urllib.request.Request(URL, data=json.dumps(payload).encode(), headers=headers)
-    with urllib.request.urlopen(request, timeout=120) as response:
+    with urllib.request.urlopen(request, timeout=float(os.environ.get('FUSION_MCP_TIMEOUT', '120'))) as response:
         SESSION = response.headers.get('Mcp-Session-Id', SESSION)
         body = response.read().decode()
         if notification or not body.strip():

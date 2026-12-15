@@ -1,0 +1,325 @@
+[
+  {
+    "label": "Keeper M3 98.5",
+    "size": "M3",
+    "owner": "01",
+    "reference_component": "REFERENCE - keeper heat-set inserts",
+    "entry_global_mm": [
+      14,
+      21,
+      98.5
+    ],
+    "axis": "y",
+    "direction": 1,
+    "pilot_depth_mm": 6.7,
+    "model": "RX-M3x5.7",
+    "outer_diameter_mm": 4.6,
+    "length_mm": 5.7,
+    "pilot_mm": 4,
+    "thread_clearance_mm": 3.2
+  },
+  {
+    "label": "Keeper M3 156.5",
+    "size": "M3",
+    "owner": "01",
+    "reference_component": "REFERENCE - keeper heat-set inserts",
+    "entry_global_mm": [
+      14,
+      21,
+      156.5
+    ],
+    "axis": "y",
+    "direction": 1,
+    "pilot_depth_mm": 6.7,
+    "model": "RX-M3x5.7",
+    "outer_diameter_mm": 4.6,
+    "length_mm": 5.7,
+    "pilot_mm": 4,
+    "thread_clearance_mm": 3.2
+  },
+  {
+    "label": "Carrier shelf M3 92",
+    "size": "M3",
+    "owner": "04",
+    "reference_component": "REFERENCE - camera heat-set inserts",
+    "entry_global_mm": [
+      92,
+      -5,
+      88.5
+    ],
+    "axis": "z",
+    "direction": -1,
+    "pilot_depth_mm": 6.7,
+    "model": "RX-M3x5.7",
+    "outer_diameter_mm": 4.6,
+    "length_mm": 5.7,
+    "pilot_mm": 4,
+    "thread_clearance_mm": 3.2
+  },
+  {
+    "label": "Carrier shelf M3 122",
+    "size": "M3",
+    "owner": "04",
+    "reference_component": "REFERENCE - camera heat-set inserts",
+    "entry_global_mm": [
+      122,
+      -5,
+      88.5
+    ],
+    "axis": "z",
+    "direction": -1,
+    "pilot_depth_mm": 6.7,
+    "model": "RX-M3x5.7",
+    "outer_diameter_mm": 4.6,
+    "length_mm": 5.7,
+    "pilot_mm": 4,
+    "thread_clearance_mm": 3.2
+  },
+  {
+    "label": "Dome joint M3 (107.0, 26.0)",
+    "size": "M3",
+    "owner": "04",
+    "reference_component": "REFERENCE - camera heat-set inserts",
+    "entry_global_mm": [
+      107.0,
+      26.0,
+      -35
+    ],
+    "axis": "z",
+    "direction": 1,
+    "pilot_depth_mm": 6.7,
+    "model": "RX-M3x5.7",
+    "outer_diameter_mm": 4.6,
+    "length_mm": 5.7,
+    "pilot_mm": 4,
+    "thread_clearance_mm": 3.2
+  },
+  {
+    "label": "Dome joint M3 (84.48333950160459, -12.999999999999995)",
+    "size": "M3",
+    "owner": "04",
+    "reference_component": "REFERENCE - camera heat-set inserts",
+    "entry_global_mm": [
+      84.48333950160459,
+      -12.999999999999995,
+      -35
+    ],
+    "axis": "z",
+    "direction": 1,
+    "pilot_depth_mm": 6.7,
+    "model": "RX-M3x5.7",
+    "outer_diameter_mm": 4.6,
+    "length_mm": 5.7,
+    "pilot_mm": 4,
+    "thread_clearance_mm": 3.2
+  },
+  {
+    "label": "Dome joint M3 (129.5166604983954, -13.00000000000001)",
+    "size": "M3",
+    "owner": "04",
+    "reference_component": "REFERENCE - camera heat-set inserts",
+    "entry_global_mm": [
+      129.5166604983954,
+      -13.00000000000001,
+      -35
+    ],
+    "axis": "z",
+    "direction": 1,
+    "pilot_depth_mm": 6.7,
+    "model": "RX-M3x5.7",
+    "outer_diameter_mm": 4.6,
+    "length_mm": 5.7,
+    "pilot_mm": 4,
+    "thread_clearance_mm": 3.2
+  },
+  {
+    "label": "Camera PCB M2 (96.5, -7.15)",
+    "size": "M2",
+    "owner": "04",
+    "reference_component": "REFERENCE - camera heat-set inserts",
+    "entry_global_mm": [
+      96.5,
+      -7.15,
+      -38.5
+    ],
+    "axis": "z",
+    "direction": 1,
+    "pilot_depth_mm": 5.5,
+    "model": "RX-M2x4",
+    "outer_diameter_mm": 3.6,
+    "length_mm": 4,
+    "pilot_mm": 3.2,
+    "thread_clearance_mm": 2.2
+  },
+  {
+    "label": "Camera PCB M2 (96.5, 6.35)",
+    "size": "M2",
+    "owner": "04",
+    "reference_component": "REFERENCE - camera heat-set inserts",
+    "entry_global_mm": [
+      96.5,
+      6.35,
+      -38.5
+    ],
+    "axis": "z",
+    "direction": 1,
+    "pilot_depth_mm": 5.5,
+    "model": "RX-M2x4",
+    "outer_diameter_mm": 3.6,
+    "length_mm": 4,
+    "pilot_mm": 3.2,
+    "thread_clearance_mm": 2.2
+  },
+  {
+    "label": "Camera PCB M2 (117.5, -7.15)",
+    "size": "M2",
+    "owner": "04",
+    "reference_component": "REFERENCE - camera heat-set inserts",
+    "entry_global_mm": [
+      117.5,
+      -7.15,
+      -38.5
+    ],
+    "axis": "z",
+    "direction": 1,
+    "pilot_depth_mm": 5.5,
+    "model": "RX-M2x4",
+    "outer_diameter_mm": 3.6,
+    "length_mm": 4,
+    "pilot_mm": 3.2,
+    "thread_clearance_mm": 2.2
+  },
+  {
+    "label": "Camera PCB M2 (117.5, 6.35)",
+    "size": "M2",
+    "owner": "04",
+    "reference_component": "REFERENCE - camera heat-set inserts",
+    "entry_global_mm": [
+      117.5,
+      6.35,
+      -38.5
+    ],
+    "axis": "z",
+    "direction": 1,
+    "pilot_depth_mm": 5.5,
+    "model": "RX-M2x4",
+    "outer_diameter_mm": 3.6,
+    "length_mm": 4,
+    "pilot_mm": 3.2,
+    "thread_clearance_mm": 2.2
+  },
+  {
+    "label": "Clamp shelf M3 18",
+    "size": "M3",
+    "owner": "05",
+    "reference_component": "REFERENCE - clamp heat-set inserts",
+    "entry_global_mm": [
+      18,
+      44,
+      88.5
+    ],
+    "axis": "z",
+    "direction": -1,
+    "pilot_depth_mm": 6.7,
+    "model": "RX-M3x5.7",
+    "outer_diameter_mm": 4.6,
+    "length_mm": 5.7,
+    "pilot_mm": 4,
+    "thread_clearance_mm": 3.2
+  },
+  {
+    "label": "Clamp shelf M3 32",
+    "size": "M3",
+    "owner": "05",
+    "reference_component": "REFERENCE - clamp heat-set inserts",
+    "entry_global_mm": [
+      32,
+      44,
+      88.5
+    ],
+    "axis": "z",
+    "direction": -1,
+    "pilot_depth_mm": 6.7,
+    "model": "RX-M3x5.7",
+    "outer_diameter_mm": 4.6,
+    "length_mm": 5.7,
+    "pilot_mm": 4,
+    "thread_clearance_mm": 3.2
+  },
+  {
+    "label": "Clamp adjuster M5 25",
+    "size": "M5",
+    "owner": "05",
+    "reference_component": "REFERENCE - clamp heat-set inserts",
+    "entry_global_mm": [
+      25,
+      43.5,
+      -12
+    ],
+    "axis": "z",
+    "direction": -1,
+    "pilot_depth_mm": 10.5,
+    "model": "RX-M5x9.5",
+    "outer_diameter_mm": 7.1,
+    "length_mm": 9.5,
+    "pilot_mm": 6.4,
+    "thread_clearance_mm": 5.2
+  },
+  {
+    "label": "Clamp shelf M3 182",
+    "size": "M3",
+    "owner": "05",
+    "reference_component": "REFERENCE - clamp heat-set inserts",
+    "entry_global_mm": [
+      182,
+      44,
+      88.5
+    ],
+    "axis": "z",
+    "direction": -1,
+    "pilot_depth_mm": 6.7,
+    "model": "RX-M3x5.7",
+    "outer_diameter_mm": 4.6,
+    "length_mm": 5.7,
+    "pilot_mm": 4,
+    "thread_clearance_mm": 3.2
+  },
+  {
+    "label": "Clamp shelf M3 196",
+    "size": "M3",
+    "owner": "05",
+    "reference_component": "REFERENCE - clamp heat-set inserts",
+    "entry_global_mm": [
+      196,
+      44,
+      88.5
+    ],
+    "axis": "z",
+    "direction": -1,
+    "pilot_depth_mm": 6.7,
+    "model": "RX-M3x5.7",
+    "outer_diameter_mm": 4.6,
+    "length_mm": 5.7,
+    "pilot_mm": 4,
+    "thread_clearance_mm": 3.2
+  },
+  {
+    "label": "Clamp adjuster M5 189",
+    "size": "M5",
+    "owner": "05",
+    "reference_component": "REFERENCE - clamp heat-set inserts",
+    "entry_global_mm": [
+      189,
+      43.5,
+      -12
+    ],
+    "axis": "z",
+    "direction": -1,
+    "pilot_depth_mm": 10.5,
+    "model": "RX-M5x9.5",
+    "outer_diameter_mm": 7.1,
+    "length_mm": 9.5,
+    "pilot_mm": 6.4,
+    "thread_clearance_mm": 5.2
+  }
+]

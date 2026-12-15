@@ -1,0 +1,64 @@
+{
+  "revision": "v20",
+  "heat_set_insert_count": 21,
+  "inserts": [
+    {
+      "thread": "M2",
+      "outside_diameter_mm": 3.2,
+      "length_mm": 4.0,
+      "pilot_mm": 2.9,
+      "quantity": 4,
+      "through": true,
+      "actual_product": "Ktehloy M2 x L4 x D3.2",
+      "pilot_basis": "Nominal CAD starting fit; physical PETG coupon required"
+    },
+    {
+      "thread": "M2.5",
+      "outside_diameter_mm": 3.5,
+      "length_mm": 4.0,
+      "pilot_mm": 3.2,
+      "quantity": 4,
+      "through": true,
+      "actual_product": "Ktehloy M2.5 x L4 x D3.5",
+      "pilot_basis": "Nominal CAD starting fit; physical PETG coupon required"
+    },
+    {
+      "thread": "M3",
+      "outside_diameter_mm": 5.0,
+      "length_mm": 6.0,
+      "pilot_mm": 4.7,
+      "quantity": 11,
+      "through": true,
+      "actual_product": "Ktehloy M3 x L6 x D5",
+      "pilot_basis": "Nominal CAD starting fit; physical PETG coupon required"
+    },
+    {
+      "thread": "M5",
+      "outside_diameter_mm": 7.0,
+      "length_mm": 10.0,
+      "pilot_mm": 6.6,
+      "quantity": 2,
+      "through": true,
+      "actual_product": "Ktehloy M5 x L10 x D7",
+      "pilot_basis": "Nominal CAD starting fit; physical PETG coupon required"
+    }
+  ],
+  "screws": {
+    "M3x10_socket": 9,
+    "M2.5x10_socket": 4,
+    "M2x8_socket": 4,
+    "M5x30_knob": 2,
+    "M3x16_socket": 2
+  },
+  "M3_flat_washers": 11,
+  "printed_threads": 0,
+  "loose_nuts": 0,
+  "M3_fit_physically_verified": false,
+  "physical_pullout_tested": false,
+  "Pi_tray_outer_width_mm": 144,
+  "carrier_mount": "Two rear-facing M3x16 screws with washers",
+  "insert_product": "https://www.amazon.com/dp/B0CLKDPN65",
+  "insert_brand": "Ktehloy",
+  "insert_kit": "400 pieces M2 M2.5 M3 M4 M5 M6",
+  "knobs_already_owned": true
+}

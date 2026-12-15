@@ -1,0 +1,164 @@
+[
+  {
+    "file": "04-pressure-shoe-1.stl",
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "bounds": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        20.0,
+        20.0,
+        6.0
+      ]
+    ]
+  },
+  {
+    "file": "04-pressure-shoe-2.stl",
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "bounds": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        20.0,
+        20.0,
+        6.0
+      ]
+    ]
+  },
+  {
+    "file": "02-magnetic-cover.stl",
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "bounds": [
+      [
+        -2.0570489600368753e-17,
+        0.0,
+        -5.987982953584029e-16
+      ],
+      [
+        220.0,
+        148.0,
+        115.0
+      ]
+    ]
+  },
+  {
+    "file": "03-clamp-2.stl",
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "bounds": [
+      [
+        0.0,
+        0.0,
+        -2.2177714103704596e-16
+      ],
+      [
+        112.5,
+        69.5999984741211,
+        26.0
+      ]
+    ]
+  },
+  {
+    "file": "F1-yellow-logo.stl",
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "bounds": [
+      [
+        78.0,
+        84.7947006225586,
+        0.0
+      ],
+      [
+        99.33320617675781,
+        105.38372039794922,
+        0.800000011920929
+      ]
+    ]
+  },
+  {
+    "file": "03-clamp-1.stl",
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "bounds": [
+      [
+        3.552713678800501e-15,
+        0.0,
+        -2.2177714103704596e-16
+      ],
+      [
+        112.5,
+        69.5999984741211,
+        26.0
+      ]
+    ]
+  },
+  {
+    "file": "00-fit-coupon.stl",
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "bounds": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        66.0,
+        24.0,
+        6.0
+      ]
+    ]
+  },
+  {
+    "file": "F2-yellow-logo.stl",
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "bounds": [
+      [
+        99.33320617675781,
+        43.61627960205078,
+        0.0
+      ],
+      [
+        142.0,
+        105.38372039794922,
+        0.800000011920929
+      ]
+    ]
+  },
+  {
+    "file": "01-main-chassis.stl",
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "bounds": [
+      [
+        4.440892098500626e-16,
+        0.0,
+        1.000016496277567e-07
+      ],
+      [
+        220.0,
+        113.80000305175781,
+        148.0
+      ]
+    ]
+  }
+]

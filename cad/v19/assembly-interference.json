@@ -1,0 +1,55 @@
+{
+  "unexpected": [],
+  "intentional_insert_contacts": [
+    {
+      "one": "04 Camera carrier with through inserts - PRINT 1",
+      "two": "REFERENCE - Camera PCB (73.5, -7.15) M2 insert",
+      "volume_cm3": 0.008545132017762976
+    },
+    {
+      "one": "04 Camera carrier with through inserts - PRINT 1",
+      "two": "REFERENCE - Camera PCB (73.5, 6.35) M2 insert",
+      "volume_cm3": 0.008545132017763676
+    },
+    {
+      "one": "04 Camera carrier with through inserts - PRINT 1",
+      "two": "REFERENCE - Camera PCB (94.5, -7.15) M2 insert",
+      "volume_cm3": 0.008545132017762976
+    },
+    {
+      "one": "04 Camera carrier with through inserts - PRINT 1",
+      "two": "REFERENCE - Camera PCB (94.5, 6.35) M2 insert",
+      "volume_cm3": 0.008545132017763676
+    },
+    {
+      "one": "05 Doorframe clamp - PRINT 2",
+      "two": "REFERENCE - Clamp adjuster 25.0 M5 insert",
+      "volume_cm3": 0.07009861867893391
+    },
+    {
+      "one": "05 Doorframe clamp - PRINT 2",
+      "two": "REFERENCE - Clamp adjuster 143.0 M5 insert",
+      "volume_cm3": 0.07009861867893469
+    },
+    {
+      "one": "03 Removable Pi and battery carrier - PRINT 1",
+      "two": "REFERENCE - Pi (55.5, 100.8) M2.5 insert",
+      "volume_cm3": 0.02310013078184625
+    },
+    {
+      "one": "03 Removable Pi and battery carrier - PRINT 1",
+      "two": "REFERENCE - Pi (55.5, 158.8) M2.5 insert",
+      "volume_cm3": 0.02310013078184625
+    },
+    {
+      "one": "03 Removable Pi and battery carrier - PRINT 1",
+      "two": "REFERENCE - Pi (104.5, 100.8) M2.5 insert",
+      "volume_cm3": 0.023100130781847597
+    },
+    {
+      "one": "03 Removable Pi and battery carrier - PRINT 1",
+      "two": "REFERENCE - Pi (104.5, 158.8) M2.5 insert",
+      "volume_cm3": 0.023100130781847597
+    }
+  ]
+}

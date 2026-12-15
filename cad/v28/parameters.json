@@ -1,0 +1,37 @@
+{
+  "width": 220.0,
+  "front": -60.0,
+  "cover_inner": -56.0,
+  "chassis_front": -55.8,
+  "rear": -14.5,
+  "bottom": -55.0,
+  "top": 90.0,
+  "cover_top": 93.0,
+  "wall": 3.0,
+  "camera_x": 110.0,
+  "camera_y": 43.5,
+  "magnet_diameter": 10.0,
+  "magnet_thickness": 3.0,
+  "magnet_pocket_diameter": 10.4,
+  "magnet_pocket_depth": 3.15,
+  "cover_clearance": 0.4,
+  "M3_pilot": 4.7,
+  "M2_pilot": 2.9,
+  "M25_pilot": 3.2,
+  "clamp_centers": [
+    51.0,
+    169.0
+  ],
+  "clamp_mount_z": [
+    -18.0,
+    83.5
+  ],
+  "exposed_chamfer": 0.8,
+  "seam_chamfer": 0.3,
+  "camera_width": 64.0,
+  "camera_cap_z": -28.2,
+  "magnet_post_diameter": 15.0,
+  "pi_shift_z": -8.0,
+  "strap_slot_width": 14.0,
+  "strap_slot_height": 3.0
+}

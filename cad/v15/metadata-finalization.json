@@ -1,0 +1,9 @@
+{
+  "change": "Component name only; source builder updated to reproduce name",
+  "old_name": "04 Rigid camera carrier with captive nuts - PRINT 1",
+  "new_name": "04 Rigid camera carrier with heat-set inserts - PRINT 1",
+  "unchanged_volume_cm3": 46.25113164676786,
+  "unchanged_face_count": 132,
+  "validated_builder_hash_before_name_change": "bef4d0d14134c51c462828339aa37c683848e9dff34fa3f3f71a5ad6a55a6dea",
+  "builder_hash_after_name_change": "e158ae8f325ec3e0ddcaa5e6c20dcf7b198c203bc9b3bae52dffc5d8528c192f"
+}

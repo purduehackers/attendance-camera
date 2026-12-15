@@ -1,0 +1,151 @@
+{
+  "revision": "v27",
+  "prototype": true,
+  "physical_print_tested": false,
+  "geometry_and_native": "passed",
+  "mesh_and_project_match": "passed",
+  "slices": {
+    "parts": [
+      {
+        "part": "00",
+        "hours": 0.55,
+        "filament_g": 8.15,
+        "support_cm3": 0.0,
+        "support_g": 0,
+        "support_enabled": "1",
+        "bounds": [
+          [
+            107.279,
+            50.679,
+            0.2
+          ],
+          [
+            143.921,
+            129.321,
+            6.0
+          ]
+        ],
+        "printer": "Bambu Lab A1 mini",
+        "fits_xy": true
+      },
+      {
+        "part": "01",
+        "hours": 10.34,
+        "filament_g": 220.7,
+        "support_cm3": 1.1557,
+        "support_g": 1.4677,
+        "support_enabled": "1",
+        "bounds": [
+          [
+            30.597,
+            96.779,
+            0.2
+          ],
+          [
+            253.403,
+            223.221,
+            148.0
+          ]
+        ],
+        "printer": "Bambu Lab H2D Pro",
+        "fits_xy": true
+      },
+      {
+        "part": "02",
+        "hours": 8.48,
+        "filament_g": 168.41,
+        "support_cm3": 0.565,
+        "support_g": 0.7175,
+        "support_enabled": "1",
+        "bounds": [
+          [
+            26.18,
+            40.0,
+            0.2
+          ],
+          [
+            308.535,
+            239.821,
+            115.0
+          ]
+        ],
+        "printer": "Bambu Lab H2D Pro",
+        "fits_xy": true
+      },
+      {
+        "part": "03",
+        "hours": 7.77,
+        "filament_g": 140.53,
+        "support_cm3": 0.4377,
+        "support_g": 0.5472,
+        "support_enabled": "1",
+        "bounds": [
+          [
+            15.449,
+            27.259,
+            0.2
+          ],
+          [
+            179.32,
+            152.732,
+            26.0
+          ]
+        ],
+        "printer": "Bambu Lab A1 mini",
+        "fits_xy": true
+      },
+      {
+        "part": "04",
+        "hours": 0.37,
+        "filament_g": 4.03,
+        "support_cm3": 0.0,
+        "support_g": 0,
+        "support_enabled": "1",
+        "bounds": [
+          [
+            109.28,
+            57.679,
+            0.2
+          ],
+          [
+            141.921,
+            122.32,
+            6.0
+          ]
+        ],
+        "printer": "Bambu Lab A1 mini",
+        "fits_xy": true
+      }
+    ],
+    "total_support_cm3": 2.1584,
+    "all_meshes_manifold": true,
+    "all_plate_paths_fit": true,
+    "physical_print_tested": false
+  },
+  "packages": [
+    {
+      "path": "/Users/ray/Projects/play/attendance-camera/output/v27/attendance-camera-v27-H2D-Pro.zip",
+      "bytes": 4683187,
+      "sha256": "df116b1cd1ceaab0462808fb6b1c0a8406480ab7edc6ae6360d3660dd4f6caae",
+      "files": 6
+    },
+    {
+      "path": "/Users/ray/Projects/play/attendance-camera/output/v27/attendance-camera-v27-A1-Mini.zip",
+      "bytes": 5638662,
+      "sha256": "1b53726e11a24c08c641818a6a0ae88a5255b68dc2cf8b4e95035c4ba8ae1878",
+      "files": 7
+    },
+    {
+      "path": "/Users/ray/Projects/play/attendance-camera/output/v27/attendance-camera-v27-print.zip",
+      "bytes": 364228,
+      "sha256": "85316794c27a2af2ab7b12150238a186ce22b54d90d85862a617d13bd4a2e8b9",
+      "files": 13
+    },
+    {
+      "path": "/Users/ray/Projects/play/attendance-camera/output/v27/attendance-camera-v27-project.zip",
+      "bytes": 4340338,
+      "sha256": "1e07e4bd1dc6984cbe0a2171ea92186198373538a7100f57f240f0f35e1d288f",
+      "files": 194
+    }
+  ]
+}

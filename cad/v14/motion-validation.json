@@ -1,0 +1,60 @@
+{
+  "motion_checks": [
+    {
+      "test": "Full upward cover removal; friction lands compressed",
+      "positions": 126,
+      "interference": []
+    },
+    {
+      "test": "Pi slides off locating pins toward open front",
+      "positions": 46,
+      "interference": []
+    },
+    {
+      "test": "Keeper removed toward open front",
+      "positions": 41,
+      "interference": []
+    },
+    {
+      "test": "Unstrapped battery lifted over stops",
+      "positions": 6,
+      "interference": []
+    },
+    {
+      "test": "Battery removed through open front after 5 mm lift",
+      "positions": 61,
+      "interference": []
+    },
+    {
+      "test": "Bench assembly: camera PCB onto carrier",
+      "positions": 51,
+      "interference": []
+    },
+    {
+      "test": "Bench assembly: dome over lens onto rigid carrier",
+      "positions": 51,
+      "interference": []
+    },
+    {
+      "test": "Complete camera module removed down through flush bottom flange",
+      "positions": 81,
+      "interference": []
+    },
+    {
+      "test": "Pressure shoes retract 3.5 mm",
+      "positions": 8,
+      "interference": []
+    },
+    {
+      "test": "Purchased M5 studs retract 4 mm",
+      "positions": 5,
+      "interference": []
+    },
+    {
+      "test": "Released assembly withdraws horizontally from frame",
+      "positions": 61,
+      "interference": []
+    }
+  ],
+  "model_builder_sha256": "2d470a19c57da8b4ee581f05bf2e7f26e2dea52a20b178006883687b72e2cff6"
+}

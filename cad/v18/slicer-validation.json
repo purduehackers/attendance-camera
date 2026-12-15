@@ -1,0 +1,444 @@
+{
+  "revision": "v18",
+  "parts": [
+    {
+      "part_id": "01",
+      "slicer_return_code": 0,
+      "warning_message": "",
+      "project": "slicer/01/attendance-v18-01-H2D-Pro.3mf",
+      "project_sha256": "da800e6920457ad9243aa45ed6d1b9eed1000779d44ab8f553197f7da0112181",
+      "objects": [
+        {
+          "bbox": {
+            "depth": 250.5,
+            "height": 97.60000610351562,
+            "width": 168.0,
+            "x": 91.0,
+            "y": 34.7500114440918,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "v18 01 black with yellow logo",
+          "triangle_count": 3808
+        }
+      ],
+      "estimated_hours": 16.075,
+      "estimated_filament_g": 399.73,
+      "extrusion_endpoint_xy_bounds_mm": [
+        84.837,
+        28.587,
+        313.566,
+        291.413
+      ],
+      "fits_shared_300x320_area": true,
+      "max_toolpath_z_mm": 97.6,
+      "support_extrusion_cm3": 8.0228,
+      "model_material_parts": [
+        {
+          "name": "01-integral-front-case",
+          "filament": 1
+        },
+        {
+          "name": "F1-front-yellow-logo-square",
+          "filament": 2
+        },
+        {
+          "name": "F2-front-yellow-logo-main",
+          "filament": 2
+        }
+      ],
+      "support_enabled": "1",
+      "support_type": "normal(auto)",
+      "support_interface_gap_mm": "0.2",
+      "brim_width_mm": "10",
+      "nozzle_volume_type": [
+        "Standard",
+        "Standard"
+      ],
+      "filament_map": [
+        "1"
+      ],
+      "sliced_with": "Bambu Studio 02.09.01.70 / Bambu Lab H2D Pro 0.4 nozzle / Generic PETG @BBL H2DP",
+      "physical_print_tested": false,
+      "preview_note": "Toolpath review plots approximate G2/G3 arcs by chords; machine start/end purges are excluded from bounds."
+    },
+    {
+      "part_id": "02",
+      "slicer_return_code": 0,
+      "warning_message": "",
+      "project": "slicer/02/attendance-v18-02-H2D-Pro.3mf",
+      "project_sha256": "491108f9ba83c943c0c69909f409e25a3712187a5dca4a70b9f4269b2535c305",
+      "objects": [
+        {
+          "bbox": {
+            "depth": 97.5,
+            "height": 4.0,
+            "width": 155.39999389648438,
+            "x": 97.30000305175781,
+            "y": 111.25,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "v18 02 black with yellow logo",
+          "triangle_count": 352
+        }
+      ],
+      "estimated_hours": 2.283,
+      "estimated_filament_g": 55.25,
+      "extrusion_endpoint_xy_bounds_mm": [
+        92.137,
+        102.187,
+        313.566,
+        282.876
+      ],
+      "fits_shared_300x320_area": true,
+      "max_toolpath_z_mm": 4.0,
+      "support_extrusion_cm3": 0.0,
+      "model_material_parts": [
+        {
+          "name": "02-glass-side-sliding-lid",
+          "filament": 1
+        },
+        {
+          "name": "R1-rear-yellow-logo-square",
+          "filament": 2
+        },
+        {
+          "name": "R2-rear-yellow-logo-main",
+          "filament": 2
+        }
+      ],
+      "support_enabled": "0",
+      "support_type": "normal(auto)",
+      "support_interface_gap_mm": "0.2",
+      "brim_width_mm": "10",
+      "nozzle_volume_type": [
+        "Standard",
+        "Standard"
+      ],
+      "filament_map": [
+        "1"
+      ],
+      "sliced_with": "Bambu Studio 02.09.01.70 / Bambu Lab H2D Pro 0.4 nozzle / Generic PETG @BBL H2DP",
+      "physical_print_tested": false,
+      "preview_note": "Toolpath review plots approximate G2/G3 arcs by chords; machine start/end purges are excluded from bounds."
+    },
+    {
+      "part_id": "03",
+      "slicer_return_code": 0,
+      "warning_message": "",
+      "project": "slicer/03/attendance-v18-03-H2D-Pro.3mf",
+      "project_sha256": "f923f968da6dd091090aa2da186ceb6f11b34419b2ced4198edefcdb2b3e2ce3",
+      "objects": [
+        {
+          "bbox": {
+            "depth": 145.6639862060547,
+            "height": 10.700000762939453,
+            "width": 145.66400146484375,
+            "x": 101.80831909179688,
+            "y": 87.51730346679688,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "03-pi-mounting-tray.stl",
+          "triangle_count": 2072
+        }
+      ],
+      "estimated_hours": 0.558,
+      "estimated_filament_g": 8.69,
+      "extrusion_endpoint_xy_bounds_mm": [
+        118.187,
+        103.189,
+        231.801,
+        216.803
+      ],
+      "fits_shared_300x320_area": true,
+      "max_toolpath_z_mm": 10.8,
+      "support_extrusion_cm3": 0.0,
+      "model_material_parts": [
+        {
+          "name": "03-pi-mounting-tray.stl",
+          "filament": 1
+        }
+      ],
+      "support_enabled": "0",
+      "support_type": "normal(auto)",
+      "support_interface_gap_mm": "0.2",
+      "brim_width_mm": "5",
+      "nozzle_volume_type": [
+        "Standard",
+        "Standard"
+      ],
+      "filament_map": [
+        "1"
+      ],
+      "sliced_with": "Bambu Studio 02.09.01.70 / Bambu Lab H2D Pro 0.4 nozzle / Generic PETG @BBL H2DP",
+      "physical_print_tested": false,
+      "preview_note": "Toolpath review plots approximate G2/G3 arcs by chords; machine start/end purges are excluded from bounds."
+    },
+    {
+      "part_id": "04",
+      "slicer_return_code": 0,
+      "warning_message": "",
+      "project": "slicer/04/attendance-v18-04-H2D-Pro.3mf",
+      "project_sha256": "6c98ef0f2ad30f1ade91dc9257b56ddf41ac2b697e6fc0c09474ca1a1233af69",
+      "objects": [
+        {
+          "bbox": {
+            "depth": 127.0,
+            "height": 61.99256134033203,
+            "width": 61.994300842285156,
+            "x": 144.0028533935547,
+            "y": 96.50000762939453,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "04-camera-carrier.stl",
+          "triangle_count": 4266
+        }
+      ],
+      "estimated_hours": 2.439,
+      "estimated_filament_g": 50.74,
+      "extrusion_endpoint_xy_bounds_mm": [
+        144.213,
+        94.749,
+        205.867,
+        225.25
+      ],
+      "fits_shared_300x320_area": true,
+      "max_toolpath_z_mm": 62.0,
+      "support_extrusion_cm3": 3.8336,
+      "model_material_parts": [
+        {
+          "name": "04-camera-carrier.stl",
+          "filament": 1
+        }
+      ],
+      "support_enabled": "1",
+      "support_type": "normal(auto)",
+      "support_interface_gap_mm": "0.2",
+      "brim_width_mm": "10",
+      "nozzle_volume_type": [
+        "Standard",
+        "Standard"
+      ],
+      "filament_map": [
+        "1"
+      ],
+      "sliced_with": "Bambu Studio 02.09.01.70 / Bambu Lab H2D Pro 0.4 nozzle / Generic PETG @BBL H2DP",
+      "physical_print_tested": false,
+      "preview_note": "Toolpath review plots approximate G2/G3 arcs by chords; machine start/end purges are excluded from bounds."
+    },
+    {
+      "part_id": "05",
+      "slicer_return_code": 0,
+      "warning_message": "",
+      "project": "slicer/05/attendance-v18-05-H2D-Pro.3mf",
+      "project_sha256": "4b91e05d84793bab90d3199e813205d4eea957862e20bcf527deeae502ef23df",
+      "objects": [
+        {
+          "bbox": {
+            "depth": 112.5,
+            "height": 26.0,
+            "width": 69.60000610351562,
+            "x": 175.99998474121094,
+            "y": 103.75,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "05-doorframe-clamp-print-two.stl_1",
+          "triangle_count": 1294
+        },
+        {
+          "bbox": {
+            "depth": 112.5,
+            "height": 26.0,
+            "width": 69.5999984741211,
+            "x": 104.40003204345703,
+            "y": 103.74999237060547,
+            "z": 0.0
+          },
+          "id": 17,
+          "name": "05-doorframe-clamp-print-two.stl_2",
+          "triangle_count": 1294
+        }
+      ],
+      "estimated_hours": 6.992,
+      "estimated_filament_g": 143.47,
+      "extrusion_endpoint_xy_bounds_mm": [
+        99.908,
+        99.258,
+        250.092,
+        220.742
+      ],
+      "fits_shared_300x320_area": true,
+      "max_toolpath_z_mm": 26.0,
+      "support_extrusion_cm3": 0.0,
+      "model_material_parts": [
+        {
+          "name": "05-doorframe-clamp-print-two.stl",
+          "filament": 1
+        },
+        {
+          "name": "05-doorframe-clamp-print-two.stl",
+          "filament": 1
+        }
+      ],
+      "support_enabled": "0",
+      "support_type": "normal(auto)",
+      "support_interface_gap_mm": "0.2",
+      "brim_width_mm": "5",
+      "nozzle_volume_type": [
+        "Standard",
+        "Standard"
+      ],
+      "filament_map": [
+        "1"
+      ],
+      "sliced_with": "Bambu Studio 02.09.01.70 / Bambu Lab H2D Pro 0.4 nozzle / Generic PETG @BBL H2DP",
+      "physical_print_tested": false,
+      "preview_note": "Toolpath review plots approximate G2/G3 arcs by chords; machine start/end purges are excluded from bounds."
+    },
+    {
+      "part_id": "06",
+      "slicer_return_code": 0,
+      "warning_message": "",
+      "project": "slicer/06/attendance-v18-06-H2D-Pro.3mf",
+      "project_sha256": "e2e77bf0ce1da90ed3e82fdf7c10fe009ed1287f45a91f20886c510e127eb7cd",
+      "objects": [
+        {
+          "bbox": {
+            "depth": 20.0000057220459,
+            "height": 6.0,
+            "width": 19.9999942779541,
+            "x": 165.00001525878906,
+            "y": 160.99998474121094,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "06-pressure-shoe-print-two.stl_1",
+          "triangle_count": 944
+        },
+        {
+          "bbox": {
+            "depth": 20.0,
+            "height": 6.0,
+            "width": 19.9999942779541,
+            "x": 165.00001525878906,
+            "y": 139.00003051757812,
+            "z": 0.0
+          },
+          "id": 17,
+          "name": "06-pressure-shoe-print-two.stl_2",
+          "triangle_count": 944
+        }
+      ],
+      "estimated_hours": 0.328,
+      "estimated_filament_g": 4.6,
+      "extrusion_endpoint_xy_bounds_mm": [
+        160.508,
+        134.508,
+        189.492,
+        185.492
+      ],
+      "fits_shared_300x320_area": true,
+      "max_toolpath_z_mm": 6.0,
+      "support_extrusion_cm3": 0.0,
+      "model_material_parts": [
+        {
+          "name": "06-pressure-shoe-print-two.stl",
+          "filament": 1
+        },
+        {
+          "name": "06-pressure-shoe-print-two.stl",
+          "filament": 1
+        }
+      ],
+      "support_enabled": "0",
+      "support_type": "normal(auto)",
+      "support_interface_gap_mm": "0.2",
+      "brim_width_mm": "5",
+      "nozzle_volume_type": [
+        "Standard",
+        "Standard"
+      ],
+      "filament_map": [
+        "1"
+      ],
+      "sliced_with": "Bambu Studio 02.09.01.70 / Bambu Lab H2D Pro 0.4 nozzle / Generic PETG @BBL H2DP",
+      "physical_print_tested": false,
+      "preview_note": "Toolpath review plots approximate G2/G3 arcs by chords; machine start/end purges are excluded from bounds."
+    },
+    {
+      "part_id": "07",
+      "slicer_return_code": 0,
+      "warning_message": "",
+      "project": "slicer/07/attendance-v18-07-H2D-Pro.3mf",
+      "project_sha256": "e622a581bc45d123433da678d8b10dcf317900a8c3840445a8e440a80fe5d660",
+      "objects": [
+        {
+          "bbox": {
+            "depth": 93.19999694824219,
+            "height": 34.0,
+            "width": 73.5999984741211,
+            "x": 138.1999969482422,
+            "y": 113.40000915527344,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "07-camera-block.stl",
+          "triangle_count": 11936
+        }
+      ],
+      "estimated_hours": 4.87,
+      "estimated_filament_g": 98.07,
+      "extrusion_endpoint_xy_bounds_mm": [
+        129.137,
+        104.337,
+        220.863,
+        215.663
+      ],
+      "fits_shared_300x320_area": true,
+      "max_toolpath_z_mm": 34.0,
+      "support_extrusion_cm3": 1.0037,
+      "model_material_parts": [
+        {
+          "name": "07-camera-block.stl",
+          "filament": 1
+        }
+      ],
+      "support_enabled": "1",
+      "support_type": "normal(auto)",
+      "support_interface_gap_mm": "0.2",
+      "brim_width_mm": "10",
+      "nozzle_volume_type": [
+        "Standard",
+        "Standard"
+      ],
+      "filament_map": [
+        "1"
+      ],
+      "sliced_with": "Bambu Studio 02.09.01.70 / Bambu Lab H2D Pro 0.4 nozzle / Generic PETG @BBL H2DP",
+      "physical_print_tested": false,
+      "preview_note": "Toolpath review plots approximate G2/G3 arcs by chords; machine start/end purges are excluded from bounds."
+    }
+  ],
+  "installed_objects": 9,
+  "total_estimated_hours": 33.55,
+  "total_estimated_filament_g": 760.5,
+  "physical_fit_or_warp_tested": false,
+  "ready_to_send_to_printer": false,
+  "operator_action": "Open projects in Bambu Studio, select/calibrate actual PETG and installed nozzle/plate, review supports, then re-slice.",
+  "support_comparison": {
+    "v15_support_extrusion_cm3": 107.387,
+    "v18_support_extrusion_cm3": 12.86,
+    "reduction_percent": 88.02,
+    "method": "Positive E deposition tagged Support or Support interface, 1.75 mm filament. Profiles and geometry differ; this compares the delivered sets, not a controlled material experiment."
+  },
+  "installed_material_bodies": 13,
+  "change_from_v17": {
+    "support_extrusion_cm3": -0.014,
+    "estimated_filament_g": -2.4,
+    "estimated_hours": -0.05
+  }
+}

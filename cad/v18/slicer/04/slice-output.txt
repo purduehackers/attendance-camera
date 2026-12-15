@@ -1,0 +1,5 @@
+[2026-11-17 02:51:09.928820] [0x00000001f06dcf40] [warning] [BambuStudio.cpp:1845 run] cli mode, Current BambuStudio Version 02.09.01.70
+[2026-11-17 02:51:11.423561] [0x00000001f06dcf40] [error]   [GCodeProcessor.cpp:5973 process_T] Invalid T command (T1001).
+[2026-11-17 02:51:13.182679] [0x00000001f06dcf40] [error]   [GCodeProcessor.cpp:5973 process_T] Invalid T command (T65535).
+[2026-11-17 02:51:13.182697] [0x00000001f06dcf40] [error]   [GCodeProcessor.cpp:5973 process_T] Invalid T command (T65279).
+sandbox_extension_issue_file_to_process failed for /tmp/attendance-h2d-audit/studio/BambuStudio.app: 1 (Operation not permitted)

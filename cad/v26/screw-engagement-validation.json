@@ -1,0 +1,278 @@
+[
+  {
+    "insert": "REFERENCE - Clamp 18.0 M3 insert",
+    "thread": "M3",
+    "insert_length_mm": 6.0,
+    "screw_component": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": "Body1",
+    "engagement_mm": 5.099999999999994,
+    "shaft_interval_mm": [
+      81.4,
+      90.90000000000002
+    ]
+  },
+  {
+    "insert": "REFERENCE - Clamp 32.0 M3 insert",
+    "thread": "M3",
+    "insert_length_mm": 6.0,
+    "screw_component": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": "Body2",
+    "engagement_mm": 5.099999999999994,
+    "shaft_interval_mm": [
+      81.4,
+      90.90000000000002
+    ]
+  },
+  {
+    "insert": "REFERENCE - Clamp adjuster 25.0 M5 insert",
+    "thread": "M5",
+    "insert_length_mm": 10.0,
+    "screw_component": "REFERENCE - purchased M5 x 30 knobs",
+    "body": "Body1",
+    "engagement_mm": 10.0,
+    "shaft_interval_mm": [
+      -36.5,
+      -6.5000000000000036
+    ]
+  },
+  {
+    "insert": "REFERENCE - Clamp 136.0 M3 insert",
+    "thread": "M3",
+    "insert_length_mm": 6.0,
+    "screw_component": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": "Body3",
+    "engagement_mm": 5.099999999999994,
+    "shaft_interval_mm": [
+      81.4,
+      90.90000000000002
+    ]
+  },
+  {
+    "insert": "REFERENCE - Clamp 150.0 M3 insert",
+    "thread": "M3",
+    "insert_length_mm": 6.0,
+    "screw_component": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": "Body4",
+    "engagement_mm": 5.099999999999994,
+    "shaft_interval_mm": [
+      81.4,
+      90.90000000000002
+    ]
+  },
+  {
+    "insert": "REFERENCE - Clamp adjuster 143.0 M5 insert",
+    "thread": "M5",
+    "insert_length_mm": 10.0,
+    "screw_component": "REFERENCE - purchased M5 x 30 knobs",
+    "body": "Body2",
+    "engagement_mm": 10.0,
+    "shaft_interval_mm": [
+      -36.5,
+      -6.5000000000000036
+    ]
+  },
+  {
+    "insert": "REFERENCE - Carrier shelf 69.0 M3 insert",
+    "thread": "M3",
+    "insert_length_mm": 6.0,
+    "screw_component": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": "Body5",
+    "engagement_mm": 5.099999999999994,
+    "shaft_interval_mm": [
+      81.4,
+      90.90000000000002
+    ]
+  },
+  {
+    "insert": "REFERENCE - Carrier shelf 99.0 M3 insert",
+    "thread": "M3",
+    "insert_length_mm": 6.0,
+    "screw_component": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": "Body6",
+    "engagement_mm": 5.099999999999994,
+    "shaft_interval_mm": [
+      81.4,
+      90.90000000000002
+    ]
+  },
+  {
+    "insert": "REFERENCE - Camera block (58.0, 0) M3 insert",
+    "thread": "M3",
+    "insert_length_mm": 6.0,
+    "screw_component": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": "Body7",
+    "engagement_mm": 4.799999999999994,
+    "shaft_interval_mm": [
+      -38.20000000000001,
+      -28.700000000000006
+    ]
+  },
+  {
+    "insert": "REFERENCE - Camera block (84.0, 26) M3 insert",
+    "thread": "M3",
+    "insert_length_mm": 6.0,
+    "screw_component": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": "Body8",
+    "engagement_mm": 4.799999999999994,
+    "shaft_interval_mm": [
+      -38.20000000000001,
+      -28.700000000000006
+    ]
+  },
+  {
+    "insert": "REFERENCE - Camera block (110.0, 0) M3 insert",
+    "thread": "M3",
+    "insert_length_mm": 6.0,
+    "screw_component": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": "Body9",
+    "engagement_mm": 4.799999999999994,
+    "shaft_interval_mm": [
+      -38.20000000000001,
+      -28.700000000000006
+    ]
+  },
+  {
+    "insert": "REFERENCE - Camera PCB (73.5, -7.15) M2 insert",
+    "thread": "M2",
+    "insert_length_mm": 4.0,
+    "screw_component": "REFERENCE - four M2 x 8 camera screws",
+    "body": "Body1",
+    "engagement_mm": 3.29999999999999,
+    "shaft_interval_mm": [
+      -39.7,
+      -31.70000000000001
+    ]
+  },
+  {
+    "insert": "REFERENCE - Camera PCB (73.5, 6.35) M2 insert",
+    "thread": "M2",
+    "insert_length_mm": 4.0,
+    "screw_component": "REFERENCE - four M2 x 8 camera screws",
+    "body": "Body2",
+    "engagement_mm": 3.29999999999999,
+    "shaft_interval_mm": [
+      -39.7,
+      -31.70000000000001
+    ]
+  },
+  {
+    "insert": "REFERENCE - Camera PCB (94.5, -7.15) M2 insert",
+    "thread": "M2",
+    "insert_length_mm": 4.0,
+    "screw_component": "REFERENCE - four M2 x 8 camera screws",
+    "body": "Body3",
+    "engagement_mm": 3.29999999999999,
+    "shaft_interval_mm": [
+      -39.7,
+      -31.70000000000001
+    ]
+  },
+  {
+    "insert": "REFERENCE - Camera PCB (94.5, 6.35) M2 insert",
+    "thread": "M2",
+    "insert_length_mm": 4.0,
+    "screw_component": "REFERENCE - four M2 x 8 camera screws",
+    "body": "Body4",
+    "engagement_mm": 3.29999999999999,
+    "shaft_interval_mm": [
+      -39.7,
+      -31.70000000000001
+    ]
+  },
+  {
+    "insert": "REFERENCE - Pi (55.5, 100.8) M2.5 insert",
+    "thread": "M2.5",
+    "insert_length_mm": 4.0,
+    "screw_component": "REFERENCE - four M2.5 x 10 Pi screws",
+    "body": "Body1",
+    "engagement_mm": 4.0,
+    "shaft_interval_mm": [
+      8.4,
+      18.400000000000002
+    ]
+  },
+  {
+    "insert": "REFERENCE - Pi (55.5, 158.8) M2.5 insert",
+    "thread": "M2.5",
+    "insert_length_mm": 4.0,
+    "screw_component": "REFERENCE - four M2.5 x 10 Pi screws",
+    "body": "Body2",
+    "engagement_mm": 4.0,
+    "shaft_interval_mm": [
+      8.4,
+      18.400000000000002
+    ]
+  },
+  {
+    "insert": "REFERENCE - Pi (104.5, 100.8) M2.5 insert",
+    "thread": "M2.5",
+    "insert_length_mm": 4.0,
+    "screw_component": "REFERENCE - four M2.5 x 10 Pi screws",
+    "body": "Body3",
+    "engagement_mm": 4.0,
+    "shaft_interval_mm": [
+      8.4,
+      18.400000000000002
+    ]
+  },
+  {
+    "insert": "REFERENCE - Pi (104.5, 158.8) M2.5 insert",
+    "thread": "M2.5",
+    "insert_length_mm": 4.0,
+    "screw_component": "REFERENCE - four M2.5 x 10 Pi screws",
+    "body": "Body4",
+    "engagement_mm": 4.0,
+    "shaft_interval_mm": [
+      8.4,
+      18.400000000000002
+    ]
+  },
+  {
+    "insert": "REFERENCE - Rear carrier 18 M3 insert",
+    "thread": "M3",
+    "insert_length_mm": 6.0,
+    "screw_component": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": "Body10",
+    "engagement_mm": 6.0,
+    "shaft_interval_mm": [
+      29.8,
+      45.3
+    ]
+  },
+  {
+    "insert": "REFERENCE - Rear carrier 150 M3 insert",
+    "thread": "M3",
+    "insert_length_mm": 6.0,
+    "screw_component": "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "body": "Body11",
+    "engagement_mm": 6.0,
+    "shaft_interval_mm": [
+      29.8,
+      45.3
+    ]
+  },
+  {
+    "insert": "REFERENCE - Camera carrier joint 66 M3 insert",
+    "thread": "M3",
+    "insert_length_mm": 6,
+    "screw_component": "REFERENCE - two M3 joint screws",
+    "body": "Body1",
+    "engagement_mm": 6.0,
+    "shaft_interval_mm": [
+      -33.5,
+      -23.5
+    ]
+  },
+  {
+    "insert": "REFERENCE - Camera carrier joint 102 M3 insert",
+    "thread": "M3",
+    "insert_length_mm": 6,
+    "screw_component": "REFERENCE - two M3 joint screws",
+    "body": "Body2",
+    "engagement_mm": 6.0,
+    "shaft_interval_mm": [
+      -33.5,
+      -23.5
+    ]
+  }
+]

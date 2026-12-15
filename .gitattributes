@@ -8,3 +8,8 @@
 *.sh text eol=lf
 *.py text eol=lf
 *.md text eol=lf
+*.3mf binary
+*.brep binary
+*.woff2 binary
+# Preserve byte-for-byte hashes for archived slicer reports.
+cad/**/slice-output.txt -text -whitespace

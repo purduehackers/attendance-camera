@@ -1,0 +1,32 @@
+[
+  {
+    "part_id": "02",
+    "source_revision": "v22",
+    "reason": "Native geometry unchanged; exported STL payloads are byte-identical to v22. Reuse the checked project without redundant re-slicing."
+  },
+  {
+    "part_id": "03",
+    "source_revision": "v22",
+    "reason": "Native geometry unchanged; exported STL payloads are byte-identical to v22. Reuse the checked project without redundant re-slicing."
+  },
+  {
+    "part_id": "04",
+    "source_revision": "v22",
+    "reason": "Native geometry unchanged; exported STL payloads are byte-identical to v22. Reuse the checked project without redundant re-slicing."
+  },
+  {
+    "part_id": "05",
+    "source_revision": "v22",
+    "reason": "Native geometry unchanged; exported STL payloads are byte-identical to v22. Reuse the checked project without redundant re-slicing."
+  },
+  {
+    "part_id": "06",
+    "source_revision": "v22",
+    "reason": "Native geometry unchanged; exported STL payloads are byte-identical to v22. Reuse the checked project without redundant re-slicing."
+  },
+  {
+    "part_id": "07",
+    "source_revision": "v22",
+    "reason": "Native geometry unchanged; exported STL payloads are byte-identical to v22. Reuse the checked project without redundant re-slicing."
+  }
+]

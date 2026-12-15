@@ -1,0 +1,532 @@
+{
+  "revision": "v26",
+  "parts": [
+    {
+      "part_id": "01",
+      "slicer_return_code": 0,
+      "warning_message": "",
+      "project": "slicer/01/attendance-v23-01-H2D-Pro.3mf",
+      "project_sha256": "42a84d5ae7a4f01d7a7e397f302ca78a2ded09ad4cfa20c5d2865369d23978b8",
+      "objects": [
+        {
+          "bbox": {
+            "depth": 250.5,
+            "height": 97.60000610351562,
+            "width": 168.0,
+            "x": 91.0,
+            "y": 34.7500114440918,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "v23 01 black with yellow logo",
+          "triangle_count": 3996
+        }
+      ],
+      "estimated_hours": 16.074,
+      "estimated_filament_g": 399.96,
+      "extrusion_endpoint_xy_bounds_mm": [
+        84.837,
+        28.587,
+        313.566,
+        291.413
+      ],
+      "fits_configured_bed": true,
+      "printer_model": "Bambu Lab H2D Pro",
+      "max_toolpath_z_mm": 97.6,
+      "counterbore_hole_bridging": "none",
+      "support_extrusion_cm3": 1.4722,
+      "model_material_parts": [
+        {
+          "name": "01-integral-front-case",
+          "filament": 1
+        },
+        {
+          "name": "F1-front-yellow-logo-square",
+          "filament": 2
+        },
+        {
+          "name": "F2-front-yellow-logo-main",
+          "filament": 2
+        }
+      ],
+      "bridge_no_support": "1",
+      "max_bridge_length_mm": "10",
+      "support_enabled": "1",
+      "support_type": "normal(auto)",
+      "support_critical_regions_only": "0",
+      "support_interface_gap_mm": "0.2",
+      "brim_width_mm": "10",
+      "nozzle_volume_type": [
+        "Standard",
+        "Standard"
+      ],
+      "filament_map": [
+        "1"
+      ],
+      "sliced_with": "Bambu Studio 02.09.01.70 / Bambu Lab H2D Pro / existing Generic PETG H2D Pro",
+      "physical_print_tested": false,
+      "preview_note": "Toolpath review plots approximate G2/G3 arcs by chords; machine start/end purges are excluded from bounds."
+    },
+    {
+      "part_id": "02",
+      "slicer_return_code": 0,
+      "warning_message": "",
+      "project": "slicer/02/attendance-v22-02-H2D-Pro.3mf",
+      "project_sha256": "7bd1865d067b2d44a463431a5cc9eda29ba44d510c79db82ac347897d1698659",
+      "objects": [
+        {
+          "bbox": {
+            "depth": 97.5,
+            "height": 4.0,
+            "width": 155.39999389648438,
+            "x": 97.30000305175781,
+            "y": 111.25,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "v22 02 black with yellow logo",
+          "triangle_count": 352
+        }
+      ],
+      "estimated_hours": 2.283,
+      "estimated_filament_g": 55.25,
+      "extrusion_endpoint_xy_bounds_mm": [
+        92.137,
+        102.187,
+        313.566,
+        282.876
+      ],
+      "fits_configured_bed": true,
+      "printer_model": "Bambu Lab H2D Pro",
+      "max_toolpath_z_mm": 4.0,
+      "counterbore_hole_bridging": "none",
+      "support_extrusion_cm3": 0.0,
+      "model_material_parts": [
+        {
+          "name": "02-glass-side-sliding-lid",
+          "filament": 1
+        },
+        {
+          "name": "R1-rear-yellow-logo-square",
+          "filament": 2
+        },
+        {
+          "name": "R2-rear-yellow-logo-main",
+          "filament": 2
+        }
+      ],
+      "bridge_no_support": "0",
+      "max_bridge_length_mm": "0",
+      "support_enabled": "1",
+      "support_type": "normal(auto)",
+      "support_critical_regions_only": "0",
+      "support_interface_gap_mm": "0.2",
+      "brim_width_mm": "10",
+      "nozzle_volume_type": [
+        "Standard",
+        "Standard"
+      ],
+      "filament_map": [
+        "1"
+      ],
+      "sliced_with": "Bambu Studio 02.09.01.70 / Bambu Lab H2D Pro / existing Generic PETG H2D Pro",
+      "physical_print_tested": false,
+      "preview_note": "Toolpath review plots approximate G2/G3 arcs by chords; machine start/end purges are excluded from bounds."
+    },
+    {
+      "part_id": "03",
+      "slicer_return_code": 0,
+      "warning_message": "",
+      "project": "slicer/03/attendance-v26-03-A1-Mini.3mf",
+      "project_sha256": "0cc375dea703b3ab37d4925c52ac4245cf2a8d2009c137232098aa41112eb784",
+      "objects": [
+        {
+          "bbox": {
+            "depth": 44.0,
+            "height": 66.0,
+            "width": 144.0,
+            "x": 18.000009536743164,
+            "y": 68.0,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "03-electronics-carrier.stl",
+          "triangle_count": 1992
+        }
+      ],
+      "estimated_hours": 2.024,
+      "estimated_filament_g": 31.11,
+      "extrusion_endpoint_xy_bounds_mm": [
+        13.508,
+        63.508,
+        166.492,
+        116.492
+      ],
+      "fits_configured_bed": true,
+      "printer_model": "Bambu Lab A1 mini",
+      "max_toolpath_z_mm": 66.0,
+      "counterbore_hole_bridging": "partiallybridge",
+      "support_extrusion_cm3": 0.0,
+      "model_material_parts": [
+        {
+          "name": "03-electronics-carrier.stl",
+          "filament": 1
+        }
+      ],
+      "bridge_no_support": "1",
+      "max_bridge_length_mm": "8",
+      "support_enabled": "1",
+      "support_type": "normal(auto)",
+      "support_critical_regions_only": "0",
+      "support_interface_gap_mm": "0.2",
+      "brim_width_mm": "5",
+      "nozzle_volume_type": [
+        "Standard"
+      ],
+      "filament_map": [
+        "1"
+      ],
+      "sliced_with": "Bambu Studio 02.09.01.70 / Bambu Lab A1 mini / Bambu PETG Basic 13 mm3/s",
+      "physical_print_tested": false,
+      "preview_note": "Toolpath review plots approximate G2/G3 arcs by chords; machine start/end purges are excluded from bounds."
+    },
+    {
+      "part_id": "04A",
+      "slicer_return_code": 0,
+      "warning_message": "",
+      "project": "slicer/04A/attendance-v26-04A-A1-Mini.3mf",
+      "project_sha256": "4f057add863ad2fbcc3220345b2e93b900f2140352e354fea27b593bdda7ad1e",
+      "objects": [
+        {
+          "bbox": {
+            "depth": 117.5,
+            "height": 16.0,
+            "width": 58.0,
+            "x": 61.0000114440918,
+            "y": 31.250009536743164,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "04A-camera-spine.stl",
+          "triangle_count": 1040
+        }
+      ],
+      "estimated_hours": 1.4,
+      "estimated_filament_g": 29.42,
+      "extrusion_endpoint_xy_bounds_mm": [
+        56.508,
+        26.758,
+        123.492,
+        153.242
+      ],
+      "fits_configured_bed": true,
+      "printer_model": "Bambu Lab A1 mini",
+      "max_toolpath_z_mm": 16.0,
+      "counterbore_hole_bridging": "partiallybridge",
+      "support_extrusion_cm3": 0.1872,
+      "model_material_parts": [
+        {
+          "name": "04A-camera-spine.stl",
+          "filament": 1
+        }
+      ],
+      "bridge_no_support": "1",
+      "max_bridge_length_mm": "8",
+      "support_enabled": "1",
+      "support_type": "normal(auto)",
+      "support_critical_regions_only": "0",
+      "support_interface_gap_mm": "0.2",
+      "brim_width_mm": "5",
+      "nozzle_volume_type": [
+        "Standard"
+      ],
+      "filament_map": [
+        "1"
+      ],
+      "sliced_with": "Bambu Studio 02.09.01.70 / Bambu Lab A1 mini / Bambu PETG Basic 13 mm3/s",
+      "physical_print_tested": false,
+      "preview_note": "Toolpath review plots approximate G2/G3 arcs by chords; machine start/end purges are excluded from bounds."
+    },
+    {
+      "part_id": "04B",
+      "slicer_return_code": 0,
+      "warning_message": "",
+      "project": "slicer/04B/attendance-v26-04B-A1-Mini.3mf",
+      "project_sha256": "615eb825e1f70e1866fd882aea523fa4645b560a348224ad3aaf239bfb57565f",
+      "objects": [
+        {
+          "bbox": {
+            "depth": 87.51775360107422,
+            "height": 11.0,
+            "width": 87.51824951171875,
+            "x": 46.24165344238281,
+            "y": 46.22809982299805,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "04B-camera-plate.stl",
+          "triangle_count": 5516
+        }
+      ],
+      "estimated_hours": 0.968,
+      "estimated_filament_g": 16.07,
+      "extrusion_endpoint_xy_bounds_mm": [
+        54.513,
+        54.528,
+        125.487,
+        125.479
+      ],
+      "fits_configured_bed": true,
+      "printer_model": "Bambu Lab A1 mini",
+      "max_toolpath_z_mm": 11.0,
+      "counterbore_hole_bridging": "partiallybridge",
+      "support_extrusion_cm3": 0.1006,
+      "model_material_parts": [
+        {
+          "name": "04B-camera-plate.stl",
+          "filament": 1
+        }
+      ],
+      "bridge_no_support": "1",
+      "max_bridge_length_mm": "8",
+      "support_enabled": "1",
+      "support_type": "normal(auto)",
+      "support_critical_regions_only": "0",
+      "support_interface_gap_mm": "0.2",
+      "brim_width_mm": "5",
+      "nozzle_volume_type": [
+        "Standard"
+      ],
+      "filament_map": [
+        "1"
+      ],
+      "sliced_with": "Bambu Studio 02.09.01.70 / Bambu Lab A1 mini / Bambu PETG Basic 13 mm3/s",
+      "physical_print_tested": false,
+      "preview_note": "Toolpath review plots approximate G2/G3 arcs by chords; machine start/end purges are excluded from bounds."
+    },
+    {
+      "part_id": "05",
+      "slicer_return_code": 0,
+      "warning_message": "",
+      "project": "slicer/05/attendance-v26-05-A1-Mini.3mf",
+      "project_sha256": "7e56a0fdb979b3c886673b87939ea0b94eecac6b4d422789e3f85c737e65f9c8",
+      "objects": [
+        {
+          "bbox": {
+            "depth": 112.5,
+            "height": 26.0,
+            "width": 69.5999984741211,
+            "x": 96.0,
+            "y": 33.75,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "05-doorframe-clamp-print-two.stl_1",
+          "triangle_count": 1298
+        },
+        {
+          "bbox": {
+            "depth": 112.5,
+            "height": 26.0,
+            "width": 69.5999984741211,
+            "x": 14.400019645690918,
+            "y": 33.75,
+            "z": 0.0
+          },
+          "id": 17,
+          "name": "05-doorframe-clamp-print-two.stl_2",
+          "triangle_count": 1298
+        }
+      ],
+      "estimated_hours": 6.962,
+      "estimated_filament_g": 140.41,
+      "extrusion_endpoint_xy_bounds_mm": [
+        9.908,
+        29.258,
+        170.092,
+        150.742
+      ],
+      "fits_configured_bed": true,
+      "printer_model": "Bambu Lab A1 mini",
+      "max_toolpath_z_mm": 26.0,
+      "counterbore_hole_bridging": "partiallybridge",
+      "support_extrusion_cm3": 0.3946,
+      "model_material_parts": [
+        {
+          "name": "05-doorframe-clamp-print-two.stl",
+          "filament": 1
+        },
+        {
+          "name": "05-doorframe-clamp-print-two.stl",
+          "filament": 1
+        }
+      ],
+      "bridge_no_support": "1",
+      "max_bridge_length_mm": "8",
+      "support_enabled": "1",
+      "support_type": "normal(auto)",
+      "support_critical_regions_only": "0",
+      "support_interface_gap_mm": "0.2",
+      "brim_width_mm": "5",
+      "nozzle_volume_type": [
+        "Standard"
+      ],
+      "filament_map": [
+        "1"
+      ],
+      "sliced_with": "Bambu Studio 02.09.01.70 / Bambu Lab A1 mini / Bambu PETG Basic 13 mm3/s",
+      "physical_print_tested": false,
+      "preview_note": "Toolpath review plots approximate G2/G3 arcs by chords; machine start/end purges are excluded from bounds."
+    },
+    {
+      "part_id": "06",
+      "slicer_return_code": 0,
+      "warning_message": "",
+      "project": "slicer/06/attendance-v26-06-A1-Mini.3mf",
+      "project_sha256": "4491f9d646aff9bb1f33654aaed7c59ea62b3de1259952163f5fda388debd3fb",
+      "objects": [
+        {
+          "bbox": {
+            "depth": 20.0,
+            "height": 6.0,
+            "width": 20.000001907348633,
+            "x": 80.00000762939453,
+            "y": 96.0,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "06-pressure-shoe-print-two.stl_1",
+          "triangle_count": 944
+        },
+        {
+          "bbox": {
+            "depth": 19.999996185302734,
+            "height": 6.0,
+            "width": 20.000001907348633,
+            "x": 80.00000762939453,
+            "y": 64.0000228881836,
+            "z": 0.0
+          },
+          "id": 17,
+          "name": "06-pressure-shoe-print-two.stl_2",
+          "triangle_count": 944
+        }
+      ],
+      "estimated_hours": 0.356,
+      "estimated_filament_g": 4.56,
+      "extrusion_endpoint_xy_bounds_mm": [
+        75.511,
+        59.508,
+        104.492,
+        120.492
+      ],
+      "fits_configured_bed": true,
+      "printer_model": "Bambu Lab A1 mini",
+      "max_toolpath_z_mm": 6.0,
+      "counterbore_hole_bridging": "partiallybridge",
+      "support_extrusion_cm3": 0.0,
+      "model_material_parts": [
+        {
+          "name": "06-pressure-shoe-print-two.stl",
+          "filament": 1
+        },
+        {
+          "name": "06-pressure-shoe-print-two.stl",
+          "filament": 1
+        }
+      ],
+      "bridge_no_support": "1",
+      "max_bridge_length_mm": "8",
+      "support_enabled": "1",
+      "support_type": "normal(auto)",
+      "support_critical_regions_only": "0",
+      "support_interface_gap_mm": "0.2",
+      "brim_width_mm": "5",
+      "nozzle_volume_type": [
+        "Standard"
+      ],
+      "filament_map": [
+        "1"
+      ],
+      "sliced_with": "Bambu Studio 02.09.01.70 / Bambu Lab A1 mini / Bambu PETG Basic 13 mm3/s",
+      "physical_print_tested": false,
+      "preview_note": "Toolpath review plots approximate G2/G3 arcs by chords; machine start/end purges are excluded from bounds."
+    },
+    {
+      "part_id": "07",
+      "slicer_return_code": 0,
+      "warning_message": "",
+      "project": "slicer/07/attendance-v26-07-A1-Mini.3mf",
+      "project_sha256": "2641092af7e866c4ec2879be39765e556cfbeea244004bc976ad84de3726f86e",
+      "objects": [
+        {
+          "bbox": {
+            "depth": 93.19999694824219,
+            "height": 34.0,
+            "width": 73.60000610351562,
+            "x": 53.20000076293945,
+            "y": 43.40000915527344,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "07-camera-block.stl",
+          "triangle_count": 11850
+        }
+      ],
+      "estimated_hours": 4.357,
+      "estimated_filament_g": 93.96,
+      "extrusion_endpoint_xy_bounds_mm": [
+        48.708,
+        38.916,
+        131.292,
+        141.092
+      ],
+      "fits_configured_bed": true,
+      "printer_model": "Bambu Lab A1 mini",
+      "max_toolpath_z_mm": 34.0,
+      "counterbore_hole_bridging": "partiallybridge",
+      "support_extrusion_cm3": 0.0,
+      "model_material_parts": [
+        {
+          "name": "07-camera-block.stl",
+          "filament": 1
+        }
+      ],
+      "bridge_no_support": "1",
+      "max_bridge_length_mm": "8",
+      "support_enabled": "1",
+      "support_type": "normal(auto)",
+      "support_critical_regions_only": "0",
+      "support_interface_gap_mm": "0.2",
+      "brim_width_mm": "5",
+      "nozzle_volume_type": [
+        "Standard",
+        "Standard"
+      ],
+      "filament_map": [
+        "1"
+      ],
+      "sliced_with": "Bambu Studio 02.09.01.70 / Bambu Lab A1 mini / Bambu PETG Basic 13 mm3/s",
+      "physical_print_tested": false,
+      "preview_note": "Toolpath review plots approximate G2/G3 arcs by chords; machine start/end purges are excluded from bounds."
+    }
+  ],
+  "installed_objects": 10,
+  "total_estimated_hours": 34.42,
+  "total_estimated_filament_g": 770.7,
+  "A1_Mini_support_cm3": 0.6824,
+  "freshly_sliced_parts": [
+    "03",
+    "04A",
+    "04B",
+    "05",
+    "06",
+    "07"
+  ],
+  "unchanged_H2D_projects": [
+    "01",
+    "02"
+  ],
+  "physical_print_tested": false,
+  "installed_material_bodies": 14
+}

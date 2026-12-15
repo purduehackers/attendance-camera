@@ -1,0 +1,15 @@
+{
+  "part": "04B",
+  "checked_bridge_layers": 4,
+  "longest_gaps": [
+    {
+      "gap_mm": 0.993,
+      "layer_z_mm": 3.8
+    },
+    {
+      "gap_mm": 0.992,
+      "layer_z_mm": 3.8
+    }
+  ],
+  "method": "Actual placed mesh cross-sections 0.3 mm below each bridge. Internal infill credited as solid. Supports not credited. Straight extrusion segments only; not a physical print test."
+}

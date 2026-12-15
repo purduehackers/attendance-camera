@@ -1,0 +1,22 @@
+[
+  {
+    "part_id": "01",
+    "source_revision": "v23",
+    "reason": "Current STL payload identical to v23; reuse reviewed project."
+  },
+  {
+    "part_id": "02",
+    "source_revision": "v23",
+    "reason": "Current STL payload identical to v23; reuse reviewed project."
+  },
+  {
+    "part_id": "03",
+    "source_revision": "v23",
+    "reason": "Current STL payload identical to v23; reuse reviewed project."
+  },
+  {
+    "part_id": "06",
+    "source_revision": "v23",
+    "reason": "Current STL payload identical to v23; reuse reviewed project."
+  }
+]

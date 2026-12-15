@@ -1,0 +1,65 @@
+{
+  "project_sha256": "416f5dc3b0801aa87f3950d84699a2cdf8230e0fed123f404a7bfbb22acd3746",
+  "stl_sha256": "e86a85f4f174c27141ce8ed291e750192d9f45fa60919f1f68493e67cbd856c5",
+  "gcode_sha256": "e5b0b8708763e508ddf3db87fec95e655683a430d1056dc0192acdcc2de9d4e2",
+  "mesh_bed_contact_mm2": 31514.082653511534,
+  "mesh_bed_contact_fraction": 0.9678772313732044,
+  "case_print_height_mm": 42.0,
+  "posts": [
+    {
+      "center_cad_xz_mm": [
+        10,
+        -43
+      ],
+      "center_on_bed_xy_mm": [
+        42.0,
+        98.0
+      ],
+      "checked_radius_mm": 8.2,
+      "support_segments_near_post": 0,
+      "support_filament_mm": 0
+    },
+    {
+      "center_cad_xz_mm": [
+        210,
+        -43
+      ],
+      "center_on_bed_xy_mm": [
+        242.0,
+        98.0
+      ],
+      "checked_radius_mm": 8.2,
+      "support_segments_near_post": 0,
+      "support_filament_mm": 0
+    },
+    {
+      "center_cad_xz_mm": [
+        10,
+        78
+      ],
+      "center_on_bed_xy_mm": [
+        42.0,
+        219.0
+      ],
+      "checked_radius_mm": 8.2,
+      "support_segments_near_post": 0,
+      "support_filament_mm": 0
+    },
+    {
+      "center_cad_xz_mm": [
+        210,
+        82.5
+      ],
+      "center_on_bed_xy_mm": [
+        242.0,
+        223.5
+      ],
+      "checked_radius_mm": 8.2,
+      "support_segments_near_post": 0,
+      "support_filament_mm": 0
+    }
+  ],
+  "all_posts_without_generated_support": true,
+  "supports_were_enabled": true,
+  "physical_print_tested": false
+}

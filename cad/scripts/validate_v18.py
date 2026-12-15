@@ -1,0 +1,193 @@
+"""Validate the native v18 solids, service paths and cable/tool envelopes; export."""
+from pathlib import Path
+import sys,json,math,hashlib,importlib
+import adsk.core,adsk.fusion
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'v18'
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from build_enclosure import mmpt,V
+from validate_v12 import collisions
+from v13_geometry import filleted_path
+FILES={'01':'01-integral-front-case.stl','02':'02-glass-side-sliding-lid.stl','03':'03-pi-mounting-tray.stl',
+ '04':'04-camera-carrier.stl','05':'05-doorframe-clamp-print-two.stl','06':'06-pressure-shoe-print-two.stl','07':'07-camera-block.stl',
+ 'F1':'F1-front-yellow-logo-square.stl','F2':'F2-front-yellow-logo-main.stl','R1':'R1-rear-yellow-logo-square.stl','R2':'R2-rear-yellow-logo-main.stl'}
+
+def run(_context: str):
+ app=adsk.core.Application.get();d=adsk.fusion.Design.cast(app.activeProduct);root=d.rootComponent
+ assert app.activeDocument.name=='Doorframe Camera - chamfered case v18'
+ layout=json.loads((OUT/'layout.json').read_text());sourcehash=hashlib.sha256((ROOT/'scripts/build_compact_v18.py').read_bytes()).hexdigest()
+ health=[(t.name,t.errorOrWarningMessage) for t in d.timeline if t.healthState!=adsk.fusion.FeatureHealthStates.HealthyFeatureHealthState];assert not health,health
+ prints=[o for o in root.occurrences if 'PRINT' in o.component.name];unique={o.component.name[:2]:o for o in prints}
+ assert len(prints)==13 and len(unique)==11
+ for o in prints:assert o.component.bRepBodies.count==1 and o.component.bRepBodies.item(0).isSolid,(o.name,o.component.bRepBodies.count)
+ sites=json.loads((OUT/'insert-sites.json').read_text());owners={s['component']:s['owner'] for s in sites if s['outer_diameter_mm'] is not None}
+ raw=collisions(d,list(root.occurrences));expected=[];bad=[]
+ for h in raw:
+  ok=any(owners.get(h[a])==h[b][:2] for a,b in [('one','two'),('two','one')])
+  (expected if ok else bad).append(h)
+ (OUT/'assembly-interference.json').write_text(json.dumps({'unexpected':bad,'intentional_insert_contacts':expected},indent=2)+'\n')
+ assert not bad,bad;assert len(expected)==10,len(expected)
+ tm=adsk.fusion.TemporaryBRepManager.get();cache={}
+ items=[(o.component.name,b.name,tm.copy(b)) for o in root.occurrences for b in o.bRepBodies]
+ def bounds(b):
+  hit=cache.get(id(b))
+  if hit is not None and hit[0] is b:return hit[1:]
+  bb=b.boundingBox;lo=bb.minPoint.asArray();hi=bb.maxPoint.asArray();cache[id(b)]=(b,lo,hi);return lo,hi
+ def box(lo,hi):
+  ob=adsk.core.OrientedBoundingBox3D.create(mmpt(*[(a+b)/2 for a,b in zip(lo,hi)]),V(1,0,0),V(0,1,0),*[(b-a)/10 for a,b in zip(lo,hi)])
+  b=tm.createBox(ob);cache[id(b)]=(b,[v/10 for v in lo],[v/10 for v in hi]);return b
+ def inter(a,b):
+  al,ah=bounds(a);bl,bh=bounds(b)
+  if not all(al[i]<bh[i]-1e-8 and bl[i]<ah[i]-1e-8 for i in range(3)):return 0
+  out=tm.copy(a);assert tm.booleanOperation(out,tm.copy(b),adsk.fusion.BooleanTypes.IntersectionBooleanType);return out.volume*1000
+ def moved(b,delta):
+  lo,hi=bounds(b);q=tm.copy(b);m=adsk.core.Matrix3D.create();dv=[v/10 for v in delta];m.translation=V(*dv);assert tm.transform(q,m)
+  cache[id(q)]=(q,[v+dd for v,dd in zip(lo,dv)],[v+dd for v,dd in zip(hi,dv)]);return q
+ def select(prefixes):return [(n,b) for n,_,b in items if n.startswith(prefixes)]
+ def excluding(prefixes):return [(n,bn,b) for n,bn,b in items if not n.startswith(prefixes)]
+ motions=[]
+ def motion(name,moving,fixed,poses):
+  hits=[]
+  for delta in poses:
+   for mn,b in moving:
+    q=moved(b,delta)
+    for fn,fbn,f in fixed:
+     vol=inter(q,f)
+     if vol>1e-4:hits.append(dict(pose_mm=delta,moving=mn,fixed=fn,fixed_body=fbn,volume_mm3=vol))
+    cache.pop(id(q),None)
+   if hits:break
+  motions.append(dict(test=name,positions=len(poses),interference=hits))
+  (OUT/'motion-validation.json').write_text(json.dumps(motions,indent=2)+'\n');assert not hits,motions[-1]
+ motion('Rear lid and yellow inlays slide completely upward',select(('02 ','R1 ','R2 ')),excluding(('02 ','R1 ','R2 ')),[(0,0,z) for z in range(0,121,2)])
+ rear=('02 ','R1 ','R2 ','REFERENCE - measured frame','REFERENCE - glass')
+ bat='REFERENCE - INIU';straps='REFERENCE - battery strap'
+ motion('Unstrapped battery lifts 5 mm',select(bat),excluding(rear+(bat,straps)),[(0,0,z) for z in range(6)])
+ motion('Battery withdraws through rear opening',select(bat),excluding(rear+(bat,straps)),[(0,y,5) for y in range(0,121,2)])
+ pi_group=('03 ','REFERENCE - Raspberry','REFERENCE - four M2.5','REFERENCE - Pi (')
+ motion('Pi tray assembly withdraws rearward after battery and side screws removed',select(pi_group),excluding(rear+(bat,straps,'REFERENCE - eleven M3')+pi_group),[(0,y,0) for y in range(0,101,2)])
+ motion('Bench PCB lifts off its four standoffs after screws removed',select('REFERENCE - Raspberry'),[(n,bn,b) for n,bn,b in items if n.startswith(('03 ','REFERENCE - Pi ('))],[(0,-y,0) for y in range(0,31,2)])
+ camrefs=tuple(s['component'] for s in sites if s['owner']=='04')
+ motion('Camera PCB fits on carrier before block is installed',select('REFERENCE - Waveshare'),[(n,bn,b) for n,bn,b in items if n.startswith(('04 ',)+camrefs)],[(0,0,-z) for z in range(0,41,2)])
+ motion('Camera block fits over PCB and lens',select('07 '),[(n,bn,b) for n,bn,b in items if n.startswith(('04 ','REFERENCE - Waveshare','REFERENCE - four M2 x 8')+camrefs)],[(0,0,-z) for z in range(0,41,2)])
+ group=('04 ','07 ','REFERENCE - Waveshare','REFERENCE - four M2 x 8')+camrefs
+ module=select(group)+[(n,b) for n,_,b in items if n.startswith('REFERENCE - eleven M3') and bounds(b)[1][2]<0]
+ motion('Camera module drops out through bottom after shelf screws removed',module,excluding(group+('REFERENCE - eleven M3','REFERENCE - measured frame','REFERENCE - glass')),[(0,0,-z) for z in range(0,161,2)])
+ fixed=excluding(('06 ','REFERENCE - six rubber','REFERENCE - purchased M5'))
+ motion('Pressure shoes retract',select('06 '),fixed,[(0,0,-z/2) for z in range(8)])
+ motion('M5 knobs retract',select('REFERENCE - purchased M5'),fixed,[(0,0,-z) for z in range(5)])
+ mount=[]
+ for n,bn,b in items:
+  if n.startswith(('REFERENCE - measured frame','REFERENCE - glass')):continue
+  dz=-3.5 if n.startswith('06 ') or (n.startswith('REFERENCE - six rubber') and 'Pressure shoe' in bn) else (-4 if n.startswith('REFERENCE - purchased M5') else 0)
+  mount.append((n,moved(b,(0,0,dz))))
+ motion('Released assembly withdraws from measured frame',mount,[(n,bn,b) for n,bn,b in items if n.startswith(('REFERENCE - measured frame','REFERENCE - glass'))],[(0,-y,0) for y in range(0,121,4)])
+ def probes(ps,targets):
+  hits=[]
+  for label,lo,hi in ps:
+   p=box(lo,hi)
+   for n,bn,b in targets:
+    v=inter(p,b)
+    if v>1e-4:hits.append(dict(probe=label,component=n,body=bn,volume_mm3=v))
+   cache.pop(id(p),None)
+  return hits
+ fingers=[]
+ for cx in (25,143):
+  for sgn in (-1,1):
+   xx=cx+sgn*19;fingers.append((str((cx,sgn)),[xx-6,37.5,-66],[xx+6,49.5,-35.5]))
+ fh=probes(fingers,items);assert not fh,fh
+ # Regression checks for the rail slots, partial slopes and thin rear camera lip.
+ shapechecks=[]
+ housing=[b for n,_,b in items if n.startswith('01 ')]
+ for x in (8.5,159.3):
+  for z in (100.5,115,123,127,131,160,180,186.5):
+   p=box([x,57.5,z],[x+.2,57.7,z+.2]);volume=sum(inter(p,b) for b in housing)
+   assert abs(volume-.008)<1e-5,(x,z,'continuous rail',volume)
+   shapechecks.append(dict(test='continuous triangular rail',x_mm=x,z_mm=z,material_volume_mm3=volume))
+ for x in (8,159.8):
+  p=box([x,47,140],[x+.2,47.2,140.2]);volume=sum(inter(p,b) for b in housing)
+  assert volume<1e-5,('old rectangular rail stem remains',x,volume)
+  shapechecks.append(dict(test='old rectangular rail stem removed',x_mm=x,material_volume_mm3=volume))
+ p=box([65,40,-55],[103,55,-30]);volume=sum(inter(p,b) for n,_,b in items if n.startswith('07 '))
+ assert abs(volume-14250)<1e-3,('filled rear base',volume)
+ shapechecks.append(dict(test='rear camera base is filled through height',material_volume_mm3=volume))
+ for dy in (-.6,.6):
+  total=sum(inter(moved(b,(0,dy,0)),h) for _,b in select('02 ') for h in housing)
+  assert total>1,('seated lid lacks depth stop',dy,total)
+  shapechecks.append(dict(test='seated lid restrained across its depth',dy_mm=dy,blocked_volume_mm3=total))
+ (OUT/'rail-base-validation.json').write_text(json.dumps(shapechecks,indent=2)+'\n')
+ # Every pilot is through; validate opposite-side insertion corridors on empty parts.
+ checks=[]
+ for s in sites:
+  target=[b for n,_,b in items if n.startswith(s['owner']+' ')];idx={'x':0,'y':1,'z':2}[s['axis']]
+  rad={'M2':3,'M2.5':4,'M3':4,'M5':5}[s['size']];entry=s['entry_mm'];end=entry[:];end[idx]-=s['direction']*40
+  lo=[min(a,b)-rad for a,b in zip(entry,end)];hi=[max(a,b)+rad for a,b in zip(entry,end)];lo[idx]=min(entry[idx],end[idx]);hi[idx]=max(entry[idx],end[idx])
+  p=tm.createCylinderOrCone(mmpt(*entry),rad/10,mmpt(*end),rad/10);v=sum(inter(p,b) for b in target);assert v<1e-4,(s['component'],'insert tool',v)
+  insert=next(b for n,_,b in items if n==s['component']);overlap=sum(inter(insert,b) for b in target)
+  if s['outer_diameter_mm'] is not None:
+   nom=math.pi/4*(s['outer_diameter_mm']**2-s['pilot_mm']**2)*s['length_mm'];assert .94*nom<overlap<1.01*nom,(s,overlap,nom)
+  else:assert overlap<1e-4,(s,overlap)
+  depth=13.7 if s['owner']=='01' else (9.2 if s['owner']=='03' else (12 if s['size']=='M5' else (7.5 if s['owner']=='04' and 'Carrier shelf' not in s['component'] else 8)))
+  a=entry[:];b=entry[:];a[idx]-=.1*s['direction'];b[idx]+=(depth+.1)*s['direction']
+  bore=tm.createCylinderOrCone(mmpt(*a),(s['pilot_mm']-.02)/20,mmpt(*b),(s['pilot_mm']-.02)/20)
+  bore_hit=sum(inter(bore,body) for body in target);assert bore_hit<1e-4,(s['component'],'through bore',bore_hit)
+  checks.append(dict(component=s['component'],size=s['size'],pilot_mm=s['pilot_mm'],through_depth_mm=depth,through_bore_interference_mm3=bore_hit,installation_tip_diameter_mm=rad*2,installation_tip_interference_mm3=v,knurl_overlap_mm3=overlap,actual_M3_insert_fit_verified=False if s['size']=='M3' else None))
+ (OUT/'heatset-validation.json').write_text(json.dumps({'insert_count':21,'checks':checks,'M3_bore_mm':4.7,'M3_insert_outside_diameter_unspecified':True,'through_holes':True,'physical_pullout_tested':False},indent=2)+'\n')
+ # Cable exits battery's right end; descend outside the pack before turning toward Pi.
+ cable=[]
+ for z in (105,135,168):
+  pts=[[141.5,36.9,z],[153,36.9,z]]
+  if z>123:pts.append([153,36.9,106.2])
+  pts.extend([[153,6.8,106.2],[144.1,6.8,106.2]])
+  path=filleted_path(pts,8,.75)
+  pp=[('35 x 16 x 10 mm USB-C overmold',[109.1,1.8,98.2],[144.1,11.8,114.2])]
+  for i,(a,b) in enumerate(zip(path,path[1:])):
+   if i<12 and min(a[0],b[0])<143.6:continue
+   pp.append((f'Cable {i}',[min(a[j],b[j])-2 for j in range(3)],[max(a[j],b[j])+2 for j in range(3)]))
+  hits=probes(pp,items);length=sum(math.dist(a,b) for a,b in zip(path,path[1:]))+42
+  cable.append(dict(exit_height_mm=z,total_length_mm=round(length,2),remaining_of_185mm_mm=round(185-length,2),interference=hits));assert not hits,cable[-1];assert length<185,cable[-1]
+ (OUT/'cable-clearance.json').write_text(json.dumps({'revision':'v18','supplied_lead_mm':185,'route_is_external':False,'scenarios':cable,'full_CSI_connector_route_verified':False},indent=2)+'\n')
+ # Actual native sloped faces and coplanar rear datums.
+ anglechecks={}
+ for key in ('01','02'):
+  slopes=[]
+  for f in unique[key].component.bRepBodies.item(0).faces:
+   pl=adsk.core.Plane.cast(f.geometry)
+   if pl and abs(pl.normal.z)<1e-7 and abs(abs(pl.normal.x)-abs(pl.normal.y))<1e-7 and abs(pl.normal.x)>.5:slopes.append(round(math.degrees(math.atan2(abs(pl.normal.x),abs(pl.normal.y))),5))
+  assert len(slopes)>=2,(key,slopes);anglechecks[key]=slopes
+ for key in ('01','02'):
+  assert abs(unique[key].component.bRepBodies.item(0).boundingBox.maxPoint.y*10-58.4)<1e-5
+ cam=next(o for o in root.occurrences if o.component.name.startswith('REFERENCE - Waveshare'));direction=V(0,0,1);direction.transformBy(cam.transform2);assert list(direction.asArray())==[0,0,-1]
+ spheres=[round(f.geometry.radius*10,6) for f in unique['07'].component.bRepBodies.item(0).faces if adsk.core.Sphere.cast(f.geometry)]
+ assert 31.2 in spheres and 34 not in spheres,spheres
+ for k in ('F1','F2','R1','R2'):
+  bb=unique[k].component.bRepBodies.item(0).boundingBox;assert abs((bb.maxPoint.y-bb.minPoint.y)*10-.8)<1e-5
+ parts=[dict(id=k,name=o.component.name,file=FILES[k],quantity=sum(p.component==o.component for p in prints),volume_cm3=o.component.bRepBodies.item(0).volume) for k,o in sorted(unique.items())]
+ report=dict(revision='v18',health_warnings=health,interference=bad,intentional_insert_contacts=expected,parts=parts,
+  installed_print_count=13,unique_print_count=11,black_installed_prints=9,yellow_logo_bodies=4,motion_checks=motions,
+  finger_access_interference=fh,frame_mm=layout['frame_mm'],width_mm=168,glass_side_common_plane_y_mm=58.4,rail_face_angles_deg=anglechecks,
+  camera_direction=direction.asArray(),camera_internal_spherical_radius_mm=31.2,external_dome=False,pi_fasteners='M2.5 x 10',M3_through_bore_mm=4.7,
+  rail_side_notches=False,full_triangular_rails=True,filled_camera_base_height_mm=34,Pi_tray_M3_screw_length_mm=16,M3_insert_outside_diameter_unspecified=True,model_builder_sha256=sourcehash,physical_fit_tested=False,physical_load_or_warp_tested=False,
+  reference_note='Battery and camera preserved; Pi PCB preserved, USB-C simplified envelope corrected from 12.6 to 9.0 mm width against official drawing outline.')
+ (OUT/'validation.json').write_text(json.dumps(report,indent=2)+'\n')
+ (OUT/'stl').mkdir(exist_ok=True);ex=d.exportManager
+ for k,o in sorted(unique.items()):
+  opt=ex.createSTLExportOptions(o.component,str(OUT/'stl'/FILES[k]));opt.isBinaryFormat=True;opt.meshRefinement=adsk.fusion.MeshRefinementSettings.MeshRefinementHigh;opt.unitType=adsk.fusion.DistanceUnits.MillimeterDistanceUnits;assert ex.execute(opt)
+ assert ex.execute(ex.createSTEPExportOptions(str(OUT/'attendance-camera-v18.step')))
+ def view(name,eye,target=(84,10,70),fit=True,extent=None):
+  vc=app.activeViewport.camera;vc.cameraType=adsk.core.CameraTypes.OrthographicCameraType;vc.eye=mmpt(*eye);vc.target=mmpt(*target);vc.upVector=V(0,0,1);vc.isSmoothTransition=False;vc.isFitView=fit
+  if extent:vc.setExtents(*extent)
+  app.activeViewport.camera=vc;app.activeViewport.saveAsImageFile(str(OUT/name),1400,1100)
+ saved=[(o,o.isLightBulbOn) for o in root.occurrences]
+ for o in root.occurrences:
+  if o.component.name.startswith(('REFERENCE - measured frame','REFERENCE - glass')):o.isLightBulbOn=False
+ view('assembly.png',(350,-350,220));view('glass-side.png',(-250,380,230));view('bottom.png',(280,-260,-220),(84,15,20))
+ for o in root.occurrences:
+  if o.component.name.startswith(rear):o.isLightBulbOn=False
+ view('rear-open.png',(-230,370,250))
+ for o in root.occurrences:
+  if o.component.name.startswith((bat,straps)):o.isLightBulbOn=False
+ view('pi-mounts.png',(300,380,230),(84,20,125))
+ for o in root.occurrences:o.isLightBulbOn=o.component.name.startswith('07 ')
+ view('camera-cavity.png',(170,125,95),(84,8,-40),False,(11,9))
+ for o,on in saved:o.isLightBulbOn=on
+ view('mounted.png',(350,-320,240));assert ex.execute(ex.createFusionArchiveExportOptions(str(OUT/'attendance-camera-v18.f3d')))
+ print(json.dumps({'native_checks':'passed','parts':len(parts),'installed_bodies':len(prints),'motions':len(motions),'cable':cable,'output':str(OUT)}))

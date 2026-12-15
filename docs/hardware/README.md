@@ -1,13 +1,13 @@
 # Hardware
 
-This directory documents the hardware for `attendance-camera`.
+## [v29 — flat-back magnetic enclosure](./v29/README.md)
 
-## [v12](./v12/README.md)
+The current prototype is a 220 × 148 × 46 mm front housing with the camera underneath and behind it, between the hooks. The camera pod is now separate, secured by two concealed M3 screws against a square, flat mating face. The main cover and flush camera cap stay magnetic. All four main magnet posts connect to both the side walls and the backplate; two straps secure the battery through rear slots.
 
-This is the current prototype: two padded hand-adjusted clamps, separate parts oriented for lower support use, an enclosed camera guard, cleared battery strap routes and an accessible tether attachment. CAD files are [available here](../../cad/v12/). See the [hardware and assembly guide](./v12/README.md) and [print operator notes](../../cad/v12/PRINT-ADMIN-NOTES.md).
+[CAD and validation](../../cad/v29/README.md) · [Assembly and hardware](./v29/README.md) · [Print instructions](../../cad/v29/PRINT-NOTES.md) · [Attachment options](./v29/attachment-options.md)
 
-The design targets a Raspberry Pi 4, the Duckiedrone's Waveshare RPi Camera G and an INIU P51L-E2 battery. Ten installed pieces come from seven models; no coupons are included. Physical fit and loaded retention still need testing before overhead use. The [v10 mount review](./mount-review.md) explains the revision.
+The H2D Pro prints the back-down chassis and black/yellow main cover. Hooks, shoes, camera pod, cap and fit coupon use the A1 Mini with the 0.4 mm E3D High Flow ObXidian and Bambu PETG Basic. Eight black pieces are installed, with two co-printed yellow regions and twelve magnets. The pod adds two M3 × 10 screws and two M3 L6 D5 inserts from the existing kit; the M3 pilots remain 4.7 mm.
 
-## Earlier revisions
+The supplied seven projects generate **1.67 g** of supports in total, versus **21.89 g** in v28. The case itself uses **0.22 g**, with zero support extrusion around its four magnet posts. Preserve the supplied orientations and quantities.
 
-Earlier native designs and reports are retained in `cad/` for reference. They are superseded and should not be used for printing. See the [revision history](../../cad/README.md).
+Digital geometry and slice checks pass; physical fit, strap grip, magnet retention, warping and loaded behavior remain untested. Earlier revisions remain in the [CAD history](../../cad/README.md).

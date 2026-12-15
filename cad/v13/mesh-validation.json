@@ -1,0 +1,100 @@
+[
+  {
+    "file": "01-electronics-case.stl",
+    "triangles": 5776,
+    "size_mm": [
+      214.0,
+      250.5,
+      97.4
+    ],
+    "connected_components": 1,
+    "closed_manifold": true,
+    "consistent_winding": true,
+    "downward_surface_area_over_45deg_mm2": 21174.84,
+    "overhang_metric_note": "Geometric area only, includes printable bridges and holes; not slicer support volume."
+  },
+  {
+    "file": "02-sliding-front-cover.stl",
+    "triangles": 388,
+    "size_mm": [
+      199.3,
+      240.1,
+      26.05
+    ],
+    "connected_components": 1,
+    "closed_manifold": true,
+    "consistent_winding": true,
+    "downward_surface_area_over_45deg_mm2": 4089.5,
+    "overhang_metric_note": "Geometric area only, includes printable bridges and holes; not slicer support volume."
+  },
+  {
+    "file": "03-pi-keeper.stl",
+    "triangles": 396,
+    "size_mm": [
+      64.0,
+      66.0,
+      1.7
+    ],
+    "connected_components": 1,
+    "closed_manifold": true,
+    "consistent_winding": true,
+    "downward_surface_area_over_45deg_mm2": 0,
+    "overhang_metric_note": "Geometric area only, includes printable bridges and holes; not slicer support volume."
+  },
+  {
+    "file": "04-camera-carrier.stl",
+    "triangles": 3502,
+    "size_mm": [
+      61.987,
+      127.0,
+      58.0
+    ],
+    "connected_components": 1,
+    "closed_manifold": true,
+    "consistent_winding": true,
+    "downward_surface_area_over_45deg_mm2": 1020.02,
+    "overhang_metric_note": "Geometric area only, includes printable bridges and holes; not slicer support volume."
+  },
+  {
+    "file": "05-doorframe-clamp-print-two.stl",
+    "triangles": 1108,
+    "size_mm": [
+      71.6,
+      112.5,
+      26.0
+    ],
+    "connected_components": 1,
+    "closed_manifold": true,
+    "consistent_winding": true,
+    "downward_surface_area_over_45deg_mm2": 179.14,
+    "overhang_metric_note": "Geometric area only, includes printable bridges and holes; not slicer support volume."
+  },
+  {
+    "file": "06-pressure-shoe-print-two.stl",
+    "triangles": 944,
+    "size_mm": [
+      20.0,
+      20.0,
+      6.0
+    ],
+    "connected_components": 1,
+    "closed_manifold": true,
+    "consistent_winding": true,
+    "downward_surface_area_over_45deg_mm2": 0,
+    "overhang_metric_note": "Geometric area only, includes printable bridges and holes; not slicer support volume."
+  },
+  {
+    "file": "07-hemispherical-camera-cover.stl",
+    "triangles": 25416,
+    "size_mm": [
+      73.6,
+      69.6,
+      34.0
+    ],
+    "connected_components": 1,
+    "closed_manifold": true,
+    "consistent_winding": true,
+    "downward_surface_area_over_45deg_mm2": 2197.64,
+    "overhang_metric_note": "Geometric area only, includes printable bridges and holes; not slicer support volume."
+  }
+]

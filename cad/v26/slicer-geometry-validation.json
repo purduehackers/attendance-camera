@@ -1,0 +1,70 @@
+[
+  {
+    "assembly": "01",
+    "matched_parts": [
+      "01",
+      "F1",
+      "F2"
+    ],
+    "vertex_tolerance_mm": 0.001,
+    "relative_logo_positions_match": true
+  },
+  {
+    "assembly": "02",
+    "matched_parts": [
+      "02",
+      "R1",
+      "R2"
+    ],
+    "vertex_tolerance_mm": 0.001,
+    "relative_logo_positions_match": true
+  },
+  {
+    "assembly": "03",
+    "matched_parts": [
+      "03"
+    ],
+    "vertex_tolerance_mm": 0.001,
+    "relative_logo_positions_match": true
+  },
+  {
+    "assembly": "04A",
+    "matched_parts": [
+      "04A"
+    ],
+    "vertex_tolerance_mm": 0.001,
+    "relative_logo_positions_match": true
+  },
+  {
+    "assembly": "04B",
+    "matched_parts": [
+      "04B"
+    ],
+    "vertex_tolerance_mm": 0.001,
+    "relative_logo_positions_match": true
+  },
+  {
+    "assembly": "05",
+    "matched_parts": [
+      "05"
+    ],
+    "vertex_tolerance_mm": 0.001,
+    "relative_logo_positions_match": true
+  },
+  {
+    "assembly": "06",
+    "matched_parts": [
+      "06"
+    ],
+    "vertex_tolerance_mm": 0.001,
+    "relative_logo_positions_match": true
+  },
+  {
+    "assembly": "07",
+    "matched_parts": [
+      "07"
+    ],
+    "vertex_tolerance_mm": 0.001,
+    "relative_logo_positions_match": true
+  }
+]

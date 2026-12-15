@@ -1,0 +1,682 @@
+{
+  "project": "attendance-v26-07-A1-Mini.3mf",
+  "source_mesh_matches": true,
+  "nonprinting_blockers": [
+    [
+      [
+        6.3000001999999995,
+        30.299999200000002,
+        21.499999981000002
+      ],
+      [
+        15.3000002,
+        39.2999992,
+        22.299999219
+      ]
+    ],
+    [
+      [
+        32.2999992,
+        56.29999729,
+        21.499999981000002
+      ],
+      [
+        41.2999992,
+        65.3000011,
+        22.299999219
+      ]
+    ],
+    [
+      [
+        58.29999729,
+        30.299999200000002,
+        21.499999981000002
+      ],
+      [
+        67.3000011,
+        39.2999992,
+        22.299999219
+      ]
+    ]
+  ],
+  "support_extrusion_cm3": 0,
+  "screw_holes": [
+    {
+      "well": 1,
+      "checked_clear_diameter_mm": 3.5,
+      "nominal_hole_diameter_mm": 3.6,
+      "minimum_toolpath_clear_diameter_mm": 3.5376,
+      "closest_paths": [
+        {
+          "z": 22.0,
+          "feature": "Bridge",
+          "width": 0.42565,
+          "diameter": 3.53756
+        }
+      ],
+      "intrusion": []
+    },
+    {
+      "well": 2,
+      "checked_clear_diameter_mm": 3.5,
+      "nominal_hole_diameter_mm": 3.6,
+      "minimum_toolpath_clear_diameter_mm": 3.5312,
+      "closest_paths": [
+        {
+          "z": 22.0,
+          "feature": "Bridge",
+          "width": 0.42587,
+          "diameter": 3.53824
+        },
+        {
+          "z": 22.0,
+          "feature": "Bridge",
+          "width": 0.43302,
+          "diameter": 3.53117
+        }
+      ],
+      "intrusion": []
+    },
+    {
+      "well": 3,
+      "checked_clear_diameter_mm": 3.5,
+      "nominal_hole_diameter_mm": 3.6,
+      "minimum_toolpath_clear_diameter_mm": 3.5334,
+      "closest_paths": [
+        {
+          "z": 22.0,
+          "feature": "Bridge",
+          "width": 0.42611,
+          "diameter": 3.53855
+        },
+        {
+          "z": 22.0,
+          "feature": "Bridge",
+          "width": 0.42001,
+          "diameter": 3.53341
+        }
+      ],
+      "intrusion": []
+    }
+  ],
+  "unsupported_runs": [
+    {
+      "well": 1,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 6.8284,
+      "endpoint_span_mm": 6.7504,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 6.2966,
+      "endpoint_span_mm": 6.2966,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 5.7066,
+      "endpoint_span_mm": 5.7066,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 4.9304,
+      "endpoint_span_mm": 4.9304,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 3.8572,
+      "endpoint_span_mm": 3.8572,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 2.0667,
+      "endpoint_span_mm": 2.0667,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 4.6068,
+      "endpoint_span_mm": 0.4171,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 6.2379,
+      "endpoint_span_mm": 6.2379,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 5.6386,
+      "endpoint_span_mm": 5.6386,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 4.8512,
+      "endpoint_span_mm": 4.8512,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 3.7578,
+      "endpoint_span_mm": 3.7578,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 1.8953,
+      "endpoint_span_mm": 1.8953,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.5908,
+      "endpoint_span_mm": 2.5462,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.971,
+      "endpoint_span_mm": 2.8865,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 0.2931,
+      "endpoint_span_mm": 0.2931,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 3.0298,
+      "endpoint_span_mm": 2.9155,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.5875,
+      "endpoint_span_mm": 2.5182,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 3.1045,
+      "endpoint_span_mm": 2.9479,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.6728,
+      "endpoint_span_mm": 2.573,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 3.2257,
+      "endpoint_span_mm": 2.9887,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.7974,
+      "endpoint_span_mm": 2.6415,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.2,
+      "feature": "Outer wall",
+      "gap_length_mm": 2.9772,
+      "endpoint_span_mm": 2.7119,
+      "both_ends_anchored": false
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.2,
+      "feature": "Outer wall",
+      "gap_length_mm": 2.9859,
+      "endpoint_span_mm": 2.7176,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 1,
+      "layer_z_mm": 22.2,
+      "feature": "Outer wall",
+      "gap_length_mm": 0.43,
+      "endpoint_span_mm": 0.4292,
+      "both_ends_anchored": false
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 6.8274,
+      "endpoint_span_mm": 6.7462,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 6.2862,
+      "endpoint_span_mm": 6.2862,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 5.6991,
+      "endpoint_span_mm": 5.6991,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 4.9192,
+      "endpoint_span_mm": 4.9192,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 3.8396,
+      "endpoint_span_mm": 3.8396,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 2.0284,
+      "endpoint_span_mm": 2.0284,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 6.8542,
+      "endpoint_span_mm": 6.8171,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 6.3729,
+      "endpoint_span_mm": 6.3729,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 5.7954,
+      "endpoint_span_mm": 5.7954,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 5.0318,
+      "endpoint_span_mm": 5.0318,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 3.9761,
+      "endpoint_span_mm": 3.9761,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 2.2495,
+      "endpoint_span_mm": 2.2495,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.7069,
+      "endpoint_span_mm": 2.6277,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.6641,
+      "endpoint_span_mm": 2.5885,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.7285,
+      "endpoint_span_mm": 2.6221,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.7441,
+      "endpoint_span_mm": 2.6366,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.7938,
+      "endpoint_span_mm": 2.6379,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.8503,
+      "endpoint_span_mm": 2.6867,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.2,
+      "feature": "Outer wall",
+      "gap_length_mm": 2.9784,
+      "endpoint_span_mm": 2.7131,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.2,
+      "feature": "Outer wall",
+      "gap_length_mm": 3.0177,
+      "endpoint_span_mm": 2.7418,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.6068,
+      "endpoint_span_mm": 2.5496,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 2,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.6957,
+      "endpoint_span_mm": 2.6325,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 6.8384,
+      "endpoint_span_mm": 6.7547,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 6.2956,
+      "endpoint_span_mm": 6.2956,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 5.7113,
+      "endpoint_span_mm": 5.7113,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 4.9351,
+      "endpoint_span_mm": 4.9351,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 3.8625,
+      "endpoint_span_mm": 3.8625,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 2.0769,
+      "endpoint_span_mm": 2.0769,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 6.7324,
+      "endpoint_span_mm": 6.6945,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 6.2315,
+      "endpoint_span_mm": 6.2315,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 5.6315,
+      "endpoint_span_mm": 5.6315,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 4.8433,
+      "endpoint_span_mm": 4.8433,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 3.7498,
+      "endpoint_span_mm": 3.7498,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.0,
+      "feature": "Bridge",
+      "gap_length_mm": 1.8773,
+      "endpoint_span_mm": 1.8773,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.3073,
+      "endpoint_span_mm": 2.2596,
+      "both_ends_anchored": false
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.8467,
+      "endpoint_span_mm": 2.7509,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 0.3835,
+      "endpoint_span_mm": 0.3834,
+      "both_ends_anchored": false
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.2342,
+      "endpoint_span_mm": 2.1769,
+      "both_ends_anchored": false
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.8703,
+      "endpoint_span_mm": 2.7446,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 0.4929,
+      "endpoint_span_mm": 0.4923,
+      "both_ends_anchored": false
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.172,
+      "endpoint_span_mm": 2.0998,
+      "both_ends_anchored": false
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.9161,
+      "endpoint_span_mm": 2.7377,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 0.614,
+      "endpoint_span_mm": 0.6124,
+      "both_ends_anchored": false
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.2,
+      "feature": "Outer wall",
+      "gap_length_mm": 2.18,
+      "endpoint_span_mm": 2.0746,
+      "both_ends_anchored": false
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.2,
+      "feature": "Outer wall",
+      "gap_length_mm": 3.0022,
+      "endpoint_span_mm": 2.7306,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.2,
+      "feature": "Outer wall",
+      "gap_length_mm": 0.7498,
+      "endpoint_span_mm": 0.7454,
+      "both_ends_anchored": false
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.8259,
+      "endpoint_span_mm": 2.7569,
+      "both_ends_anchored": true
+    },
+    {
+      "well": 3,
+      "layer_z_mm": 22.2,
+      "feature": "Inner wall",
+      "gap_length_mm": 2.7274,
+      "endpoint_span_mm": 2.6619,
+      "both_ends_anchored": true
+    }
+  ],
+  "max_gap_mm": 6.8542,
+  "method": "Sampled actual extrusion paths against the prior layer deposited bead footprint plus 0.20 mm overlap allowance. No support credit. Screw clearance checked on deposited bead footprints. Physical print untested."
+}

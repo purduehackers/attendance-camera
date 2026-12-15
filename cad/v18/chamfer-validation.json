@@ -1,0 +1,317 @@
+{
+  "revision": "v18",
+  "source_archive_sha256": "90d07294e6babae7e0cb4cf575cf8539855eb198033f7e850e8974728bd8b5dd",
+  "chamfers": [
+    {
+      "name": "v18 front exterior perimeter - 3 mm chamfer",
+      "distance_mm": 3,
+      "angle_deg": 45,
+      "edge_count": 8,
+      "original_edge_bounds_mm": [
+        [
+          [
+            150.0,
+            -39.2,
+            172.5
+          ],
+          [
+            168.0,
+            -39.2,
+            190.5
+          ]
+        ],
+        [
+          [
+            150.0,
+            -39.2,
+            -60.0
+          ],
+          [
+            168.0,
+            -39.2,
+            -42.0
+          ]
+        ],
+        [
+          [
+            168.0,
+            -39.2,
+            -42.0
+          ],
+          [
+            168.0,
+            -39.2,
+            172.5
+          ]
+        ],
+        [
+          [
+            18.0,
+            -39.2,
+            190.5
+          ],
+          [
+            150.0,
+            -39.2,
+            190.5
+          ]
+        ],
+        [
+          [
+            0.0,
+            -39.2,
+            172.5
+          ],
+          [
+            18.0,
+            -39.2,
+            190.50000000000006
+          ]
+        ],
+        [
+          [
+            0.0,
+            -39.2,
+            -42.000000000000014
+          ],
+          [
+            0.0,
+            -39.2,
+            172.5
+          ]
+        ],
+        [
+          [
+            -2.220446049250313e-15,
+            -39.2,
+            -60.0
+          ],
+          [
+            18.0,
+            -39.2,
+            -42.000000000000014
+          ]
+        ],
+        [
+          [
+            18.0,
+            -39.2,
+            -60.0
+          ],
+          [
+            150.0,
+            -39.2,
+            -60.0
+          ]
+        ]
+      ],
+      "removed_volume_mm3": 3599.1636759992502
+    },
+    {
+      "name": "v18 exposed side cutouts - 0.5 mm chamfer",
+      "distance_mm": 0.5,
+      "angle_deg": 45,
+      "edge_count": 12,
+      "original_edge_bounds_mm": [
+        [
+          [
+            0.0,
+            26.4,
+            78.6
+          ],
+          [
+            0.0,
+            58.4,
+            78.6
+          ]
+        ],
+        [
+          [
+            0.0,
+            26.4,
+            51.6
+          ],
+          [
+            0.0,
+            26.4,
+            78.60000000000001
+          ]
+        ],
+        [
+          [
+            0.0,
+            -0.6,
+            51.6
+          ],
+          [
+            0.0,
+            26.4,
+            51.6
+          ]
+        ],
+        [
+          [
+            0.0,
+            -0.6,
+            -0.6
+          ],
+          [
+            0.0,
+            -0.6,
+            51.60000000000001
+          ]
+        ],
+        [
+          [
+            0.0,
+            -0.6,
+            -0.6
+          ],
+          [
+            0.0,
+            58.4,
+            -0.6
+          ]
+        ],
+        [
+          [
+            0.0,
+            36.35857157145716,
+            -34.49999999999999
+          ],
+          [
+            0.0,
+            58.4,
+            -34.49999999999999
+          ]
+        ],
+        [
+          [
+            168.0,
+            36.35857157145709,
+            -34.49999999999999
+          ],
+          [
+            168.0,
+            58.4,
+            -34.49999999999999
+          ]
+        ],
+        [
+          [
+            168.0,
+            -0.6,
+            -0.5999999999999961
+          ],
+          [
+            168.0,
+            58.4,
+            -0.5999999999999961
+          ]
+        ],
+        [
+          [
+            168.0,
+            26.4,
+            51.6
+          ],
+          [
+            168.0,
+            26.4,
+            78.60000000000001
+          ]
+        ],
+        [
+          [
+            168.0,
+            26.4,
+            78.60000000000001
+          ],
+          [
+            168.0,
+            58.4,
+            78.60000000000001
+          ]
+        ],
+        [
+          [
+            168.0,
+            -0.6,
+            51.60000000000001
+          ],
+          [
+            168.0,
+            26.4,
+            51.60000000000001
+          ]
+        ],
+        [
+          [
+            168.0,
+            -0.6,
+            -0.6
+          ],
+          [
+            168.0,
+            -0.6,
+            51.60000000000001
+          ]
+        ]
+      ],
+      "removed_volume_mm3": 55.10841760298035
+    }
+  ],
+  "modified_component": "01 Integral front housing - PRINT 1",
+  "unchanged_components": [
+    "REFERENCE - INIU P51L-E2 115 x 73 x 29 mm",
+    "REFERENCE - Raspberry Pi4 rotated ports",
+    "REFERENCE - Waveshare RPi Camera G PCB and lens",
+    "F1 Front yellow logo 1 - PRINT YELLOW 1",
+    "F2 Front yellow logo 2 - PRINT YELLOW 1",
+    "02 Glass-side sliding lid - PRINT 1",
+    "R1 Glass-side yellow logo 1 - PRINT YELLOW 1",
+    "R2 Glass-side yellow logo 2 - PRINT YELLOW 1",
+    "03 Removable Pi mounting tray - PRINT 1",
+    "04 Camera carrier with through inserts - PRINT 1",
+    "05 Doorframe clamp - PRINT 2",
+    "05 Doorframe clamp - PRINT 2",
+    "06 Pressure shoe - PRINT 2",
+    "06 Pressure shoe - PRINT 2",
+    "07 Camera block with internal curved cavity - PRINT 1",
+    "REFERENCE - Pi (55.5, 98.5) M2.5 insert",
+    "REFERENCE - Pi (55.5, 156.5) M2.5 insert",
+    "REFERENCE - Pi (104.5, 98.5) M2.5 insert",
+    "REFERENCE - Pi (104.5, 156.5) M2.5 insert",
+    "REFERENCE - Clamp 18.0 M3 insert seat envelope",
+    "REFERENCE - Clamp 32.0 M3 insert seat envelope",
+    "REFERENCE - Clamp adjuster 25.0 M5 insert",
+    "REFERENCE - Clamp 136.0 M3 insert seat envelope",
+    "REFERENCE - Clamp 150.0 M3 insert seat envelope",
+    "REFERENCE - Clamp adjuster 143.0 M5 insert",
+    "REFERENCE - Carrier shelf 69.0 M3 insert seat envelope",
+    "REFERENCE - Carrier shelf 99.0 M3 insert seat envelope",
+    "REFERENCE - Camera block (58.0, 0) M3 insert seat envelope",
+    "REFERENCE - Camera block (84.0, 26) M3 insert seat envelope",
+    "REFERENCE - Camera block (110.0, 0) M3 insert seat envelope",
+    "REFERENCE - Camera PCB (73.5, -7.15) M2 insert",
+    "REFERENCE - Camera PCB (73.5, 6.35) M2 insert",
+    "REFERENCE - Camera PCB (94.5, -7.15) M2 insert",
+    "REFERENCE - Camera PCB (94.5, 6.35) M2 insert",
+    "REFERENCE - Pi tray wall 0 M3 insert seat envelope",
+    "REFERENCE - Pi tray wall 168.0 M3 insert seat envelope",
+    "REFERENCE - eleven M3 screws and washers (nine x10, two x16)",
+    "REFERENCE - four M2.5 x 10 Pi screws",
+    "REFERENCE - four M2 x 8 camera screws",
+    "REFERENCE - purchased M5 x 30 knobs",
+    "REFERENCE - six rubber pads",
+    "REFERENCE - battery strap 74",
+    "REFERENCE - battery strap 108",
+    "REFERENCE - measured frame",
+    "REFERENCE - glass"
+  ],
+  "front_chamfer_mm": 3,
+  "side_cutout_chamfer_mm": 0.5,
+  "glass_datum_rails_holes_mounts_preserved": true,
+  "original_volume_cm3": 386.6557924078895,
+  "final_volume_cm3": 383.0015203142873
+}

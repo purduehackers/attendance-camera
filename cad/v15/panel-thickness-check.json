@@ -1,0 +1,14 @@
+{
+  "front_panel_main_thickness_mm": 4.0,
+  "front_panel_camera_relief_thickness_mm": 2.6,
+  "method": "Native BRep intersection volume divided by sample area",
+  "main_probe_xz_mm": [
+    107,
+    140
+  ],
+  "camera_probe_xz_mm": [
+    107,
+    -35
+  ],
+  "physical_measurement": false
+}

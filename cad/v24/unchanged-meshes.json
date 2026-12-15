@@ -1,0 +1,46 @@
+[
+  {
+    "file": "01-integral-front-case.stl",
+    "identical_to_v23_except_header": true
+  },
+  {
+    "file": "02-glass-side-sliding-lid.stl",
+    "identical_to_v23_except_header": true
+  },
+  {
+    "file": "03-electronics-carrier.stl",
+    "identical_to_v23_except_header": true
+  },
+  {
+    "file": "04-camera-carrier.stl",
+    "identical_to_v23_except_header": false
+  },
+  {
+    "file": "05-doorframe-clamp-print-two.stl",
+    "identical_to_v23_except_header": true
+  },
+  {
+    "file": "06-pressure-shoe-print-two.stl",
+    "identical_to_v23_except_header": true
+  },
+  {
+    "file": "07-camera-block.stl",
+    "identical_to_v23_except_header": false
+  },
+  {
+    "file": "F1-front-yellow-logo-square.stl",
+    "identical_to_v23_except_header": true
+  },
+  {
+    "file": "F2-front-yellow-logo-main.stl",
+    "identical_to_v23_except_header": true
+  },
+  {
+    "file": "R1-rear-yellow-logo-square.stl",
+    "identical_to_v23_except_header": true
+  },
+  {
+    "file": "R2-rear-yellow-logo-main.stl",
+    "identical_to_v23_except_header": true
+  }
+]

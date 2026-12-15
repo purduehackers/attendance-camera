@@ -1,0 +1,346 @@
+{
+  "revision": "v26",
+  "health_warnings": [],
+  "interference": [],
+  "intentional_insert_contacts": [
+    {
+      "one": "01 Integral front housing - PRINT 1",
+      "two": "REFERENCE - Rear carrier 18 M3 insert",
+      "volume_cm3": 0.013713051932919718
+    },
+    {
+      "one": "01 Integral front housing - PRINT 1",
+      "two": "REFERENCE - Rear carrier 150 M3 insert",
+      "volume_cm3": 0.013713051932920536
+    },
+    {
+      "one": "05 Doorframe clamp - PRINT 2",
+      "two": "REFERENCE - Clamp 18.0 M3 insert",
+      "volume_cm3": 0.013713051932918677
+    },
+    {
+      "one": "05 Doorframe clamp - PRINT 2",
+      "two": "REFERENCE - Clamp 32.0 M3 insert",
+      "volume_cm3": 0.013713051932918885
+    },
+    {
+      "one": "05 Doorframe clamp - PRINT 2",
+      "two": "REFERENCE - Clamp adjuster 25.0 M5 insert",
+      "volume_cm3": 0.04262094033369995
+    },
+    {
+      "one": "05 Doorframe clamp - PRINT 2",
+      "two": "REFERENCE - Clamp 136.0 M3 insert",
+      "volume_cm3": 0.013713051932918885
+    },
+    {
+      "one": "05 Doorframe clamp - PRINT 2",
+      "two": "REFERENCE - Clamp 150.0 M3 insert",
+      "volume_cm3": 0.013713051932918885
+    },
+    {
+      "one": "05 Doorframe clamp - PRINT 2",
+      "two": "REFERENCE - Clamp adjuster 143.0 M5 insert",
+      "volume_cm3": 0.042620940333699064
+    },
+    {
+      "one": "03 Removable Pi and battery carrier - PRINT 1",
+      "two": "REFERENCE - Pi (55.5, 100.8) M2.5 insert",
+      "volume_cm3": 0.006314601233715619
+    },
+    {
+      "one": "03 Removable Pi and battery carrier - PRINT 1",
+      "two": "REFERENCE - Pi (55.5, 158.8) M2.5 insert",
+      "volume_cm3": 0.006314601233715619
+    },
+    {
+      "one": "03 Removable Pi and battery carrier - PRINT 1",
+      "two": "REFERENCE - Pi (104.5, 100.8) M2.5 insert",
+      "volume_cm3": 0.006314601233716015
+    },
+    {
+      "one": "03 Removable Pi and battery carrier - PRINT 1",
+      "two": "REFERENCE - Pi (104.5, 158.8) M2.5 insert",
+      "volume_cm3": 0.006314601233716015
+    },
+    {
+      "one": "REFERENCE - Carrier shelf 69.0 M3 insert",
+      "two": "04A Camera mounting spine - PRINT 1",
+      "volume_cm3": 0.01371305193291858
+    },
+    {
+      "one": "REFERENCE - Carrier shelf 99.0 M3 insert",
+      "two": "04A Camera mounting spine - PRINT 1",
+      "volume_cm3": 0.013713051932919385
+    },
+    {
+      "one": "REFERENCE - Camera block (58.0, 0) M3 insert",
+      "two": "04B Camera PCB plate - PRINT 1",
+      "volume_cm3": 0.01371305193291858
+    },
+    {
+      "one": "REFERENCE - Camera block (84.0, 26) M3 insert",
+      "two": "04B Camera PCB plate - PRINT 1",
+      "volume_cm3": 0.013713051932919357
+    },
+    {
+      "one": "REFERENCE - Camera block (110.0, 0) M3 insert",
+      "two": "04B Camera PCB plate - PRINT 1",
+      "volume_cm3": 0.013713051932919357
+    },
+    {
+      "one": "REFERENCE - Camera PCB (73.5, -7.15) M2 insert",
+      "two": "04B Camera PCB plate - PRINT 1",
+      "volume_cm3": 0.005749114556069301
+    },
+    {
+      "one": "REFERENCE - Camera PCB (73.5, 6.35) M2 insert",
+      "two": "04B Camera PCB plate - PRINT 1",
+      "volume_cm3": 0.005749114556069301
+    },
+    {
+      "one": "REFERENCE - Camera PCB (94.5, -7.15) M2 insert",
+      "two": "04B Camera PCB plate - PRINT 1",
+      "volume_cm3": 0.005749114556069301
+    },
+    {
+      "one": "REFERENCE - Camera PCB (94.5, 6.35) M2 insert",
+      "two": "04B Camera PCB plate - PRINT 1",
+      "volume_cm3": 0.005749114556069301
+    },
+    {
+      "one": "04B Camera PCB plate - PRINT 1",
+      "two": "REFERENCE - Camera carrier joint 66 M3 insert",
+      "volume_cm3": 0.013713051932918552
+    },
+    {
+      "one": "04B Camera PCB plate - PRINT 1",
+      "two": "REFERENCE - Camera carrier joint 102 M3 insert",
+      "volume_cm3": 0.013713051932919385
+    }
+  ],
+  "parts": [
+    {
+      "id": "01",
+      "name": "01 Integral front housing - PRINT 1",
+      "file": "01-integral-front-case.stl",
+      "quantity": 1,
+      "volume_cm3": 391.27768910301484
+    },
+    {
+      "id": "02",
+      "name": "02 Glass-side sliding lid - PRINT 1",
+      "file": "02-glass-side-sliding-lid.stl",
+      "quantity": 1,
+      "volume_cm3": 56.00010033429169
+    },
+    {
+      "id": "03",
+      "name": "03 Removable Pi and battery carrier - PRINT 1",
+      "file": "03-electronics-carrier.stl",
+      "quantity": 1,
+      "volume_cm3": 27.123265252054555
+    },
+    {
+      "id": "04A",
+      "name": "04A Camera mounting spine - PRINT 1",
+      "file": "04A-camera-spine.stl",
+      "quantity": 1,
+      "volume_cm3": 32.06601514907515
+    },
+    {
+      "id": "04B",
+      "name": "04B Camera PCB plate - PRINT 1",
+      "file": "04B-camera-plate.stl",
+      "quantity": 1,
+      "volume_cm3": 18.4215422561808
+    },
+    {
+      "id": "05",
+      "name": "05 Doorframe clamp - PRINT 2",
+      "file": "05-doorframe-clamp-print-two.stl",
+      "quantity": 2,
+      "volume_cm3": 84.13308832540251
+    },
+    {
+      "id": "06",
+      "name": "06 Pressure shoe - PRINT 2",
+      "file": "06-pressure-shoe-print-two.stl",
+      "quantity": 2,
+      "volume_cm3": 1.978556635252773
+    },
+    {
+      "id": "07",
+      "name": "07 Camera block with internal curved cavity - PRINT 1",
+      "file": "07-camera-block.stl",
+      "quantity": 1,
+      "volume_cm3": 160.25385978144274
+    },
+    {
+      "id": "F1",
+      "name": "F1 Front yellow logo 1 - PRINT YELLOW 1",
+      "file": "F1-front-yellow-logo-square.stl",
+      "quantity": 1,
+      "volume_cm3": 0.3513199539573828
+    },
+    {
+      "id": "F2",
+      "name": "F2 Front yellow logo 2 - PRINT YELLOW 1",
+      "file": "F2-front-yellow-logo-main.stl",
+      "quantity": 1,
+      "volume_cm3": 1.4055607742926997
+    },
+    {
+      "id": "R1",
+      "name": "R1 Glass-side yellow logo 1 - PRINT YELLOW 1",
+      "file": "R1-rear-yellow-logo-square.stl",
+      "quantity": 1,
+      "volume_cm3": 0.5489734280584107
+    },
+    {
+      "id": "R2",
+      "name": "R2 Glass-side yellow logo 2 - PRINT YELLOW 1",
+      "file": "R2-rear-yellow-logo-main.stl",
+      "quantity": 1,
+      "volume_cm3": 2.1961887098323434
+    }
+  ],
+  "installed_print_count": 14,
+  "unique_print_count": 12,
+  "black_installed_prints": 10,
+  "yellow_logo_bodies": 4,
+  "motion_checks": [
+    {
+      "test": "Rear lid and yellow inlays slide completely upward",
+      "positions": 61,
+      "interference": []
+    },
+    {
+      "test": "Two rear-facing carrier screws withdraw through the open rear",
+      "positions": 21,
+      "interference": []
+    },
+    {
+      "test": "Complete strapped Pi and battery carrier withdraws through rear",
+      "positions": 71,
+      "interference": []
+    },
+    {
+      "test": "On bench the unstrapped battery lifts clear of its carrier",
+      "positions": 51,
+      "interference": []
+    },
+    {
+      "test": "Bench PCB lifts off its four standoffs after screws removed",
+      "positions": 16,
+      "interference": []
+    },
+    {
+      "test": "Camera PCB fits on carrier before block is installed",
+      "positions": 21,
+      "interference": []
+    },
+    {
+      "test": "Camera block fits over PCB and lens",
+      "positions": 21,
+      "interference": []
+    },
+    {
+      "test": "Camera module drops out through bottom after shelf screws removed",
+      "positions": 81,
+      "interference": []
+    },
+    {
+      "test": "Pressure shoes retract",
+      "positions": 8,
+      "interference": []
+    },
+    {
+      "test": "M5 knobs retract",
+      "positions": 5,
+      "interference": []
+    },
+    {
+      "test": "Released assembly withdraws from measured frame",
+      "positions": 31,
+      "interference": []
+    },
+    {
+      "test": "Connected USB lead withdraws with loaded carrier",
+      "continuous_sweep_mm": [
+        0,
+        140,
+        0
+      ],
+      "method": "Conservative swept segment boxes",
+      "interference": []
+    },
+    {
+      "test": "Camera plate unplugs from locating tabs on bench",
+      "positions": 21,
+      "interference": []
+    }
+  ],
+  "finger_access_interference": [],
+  "frame_mm": {
+    "A": 51,
+    "B": 27,
+    "C": 27,
+    "D": 34,
+    "E": 59
+  },
+  "width_mm": 168,
+  "glass_side_common_plane_y_mm": 58.4,
+  "rail_face_angles_deg": {
+    "01": [
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0
+    ],
+    "02": [
+      45.0,
+      45.0
+    ]
+  },
+  "camera_direction": [
+    0.0,
+    0.0,
+    -1.0
+  ],
+  "camera_internal_spherical_radius_mm": 31.2,
+  "external_dome": false,
+  "pi_fasteners": "M2.5 x 10",
+  "M3_through_bore_mm": 4.7,
+  "rail_side_notches": false,
+  "full_triangular_rails": true,
+  "filled_camera_base_height_mm": 34,
+  "Pi_tray_M3_screw_length_mm": 16,
+  "rear_facing_carrier_fasteners": true,
+  "bench_assembled_electronics_carrier": true,
+  "M3_insert_outside_diameter_unspecified": false,
+  "model_builder_sha256": "b4278932a9906cc0166225d368e0d562d7fd2f6159ccdee253b2b01911219e57",
+  "physical_fit_tested": false,
+  "physical_load_or_warp_tested": false,
+  "reference_note": "Battery and camera preserved; Pi PCB preserved, USB-C simplified envelope corrected from 12.6 to 9.0 mm width against official drawing outline."
+}

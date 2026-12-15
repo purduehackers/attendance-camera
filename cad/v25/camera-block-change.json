@@ -1,0 +1,80 @@
+{
+  "source_revision": "v24",
+  "changed_parts": [
+    "07"
+  ],
+  "protected_regions": [
+    {
+      "region": "Complete screw well, seat and shaft hole (58, 0)",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "region": "Complete screw well, seat and shaft hole (84, 26)",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "region": "Complete screw well, seat and shaft hole (110, 0)",
+      "symmetric_difference_mm3": 0.0
+    },
+    {
+      "region": "19 mm lens throat and opaque collar above bevel",
+      "symmetric_difference_mm3": 0.0
+    }
+  ],
+  "component_changes": [
+    {
+      "part": "F1",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "part": "F2",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "part": "02",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "part": "R1",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "part": "R2",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "part": "04",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "part": "05",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "part": "06",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "part": "07",
+      "volume_change_mm3": -783.3037682969177
+    },
+    {
+      "part": "01",
+      "volume_change_mm3": 0.0
+    },
+    {
+      "part": "03",
+      "volume_change_mm3": 0.0
+    }
+  ],
+  "removed_material_mm3": 783.3037682969157,
+  "material_added_mm3": 0.0,
+  "change_confined_to_recessed_lens_bevel": true,
+  "external_mouth_diameter_mm": 30,
+  "lens_throat_diameter_mm": 19,
+  "recessed_bevel_angle_degrees": 45,
+  "old_recess_depth_mm": 1.5,
+  "new_recess_depth_mm": 5.5,
+  "all_fastener_surfaces_unchanged": true,
+  "all_other_print_components_unchanged": true
+}

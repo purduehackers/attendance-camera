@@ -1,0 +1,2 @@
+[2026-11-28 01:42:12.718784] [0x0000000202150f40] [warning] [BambuStudio.cpp:1845 run] cli mode, Current BambuStudio Version 02.09.01.70
+sandbox_extension_issue_file_to_process failed for /tmp/attendance-v26-audit/mount/BambuStudio.app: 1 (Operation not permitted)

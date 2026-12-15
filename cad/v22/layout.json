@@ -1,0 +1,197 @@
+{
+  "revision": "v22",
+  "frame_mm": {
+    "A": 51,
+    "B": 27,
+    "C": 27,
+    "D": 34,
+    "E": 59
+  },
+  "width_mm": 168.0,
+  "previous_width_mm": 214,
+  "width_reduction_percent": 21.5,
+  "bounds_mm": {
+    "x": [
+      0,
+      168.0
+    ],
+    "y": [
+      -39.2,
+      58.4
+    ],
+    "z": [
+      -60,
+      190.5
+    ]
+  },
+  "rear_lid_bounds_z_mm": [
+    92.7,
+    190.2
+  ],
+  "glass_side_common_plane_y_mm": 58.4,
+  "housing_front_thickness_mm": 4,
+  "rear_lid_thickness_mm": 4,
+  "slide_angle_deg": 45,
+  "slide_normal_clearance_mm": 0.3,
+  "stack": "Pi and strapped battery withdraw together on one rear-removable carrier",
+  "battery_bounds_mm": {
+    "x": [
+      26.5,
+      141.5
+    ],
+    "y": [
+      22.4,
+      51.4
+    ],
+    "z": [
+      99.6,
+      172.6
+    ]
+  },
+  "pi_mount_centers_xz_mm": [
+    [
+      55.5,
+      100.8
+    ],
+    [
+      55.5,
+      158.8
+    ],
+    [
+      104.5,
+      100.8
+    ],
+    [
+      104.5,
+      158.8
+    ]
+  ],
+  "pi_pcb_back_y_mm": 10,
+  "pi_pcb_thickness_mm": 1.6,
+  "pi_usb_c_reference_correction": "12.6 to 9.0 mm width; approximate outline measured from official Pi 4 mechanical drawing, not vendor STEP",
+  "pi_mount": "Four M2.5 x 10 screws; Ktehloy M2.5 x L4 x D3.5 inserts from PCB-facing side",
+  "camera_mount_centers_xy_mm": [
+    [
+      73.5,
+      -7.15
+    ],
+    [
+      73.5,
+      6.35
+    ],
+    [
+      94.5,
+      -7.15
+    ],
+    [
+      94.5,
+      6.35
+    ]
+  ],
+  "camera_block_mounts_xy_mm": [
+    [
+      58.0,
+      0
+    ],
+    [
+      84.0,
+      26
+    ],
+    [
+      110.0,
+      0
+    ]
+  ],
+  "clamp_centers_x_mm": [
+    25.0,
+    143.0
+  ],
+  "M3_pilot_mm": 4.7,
+  "M3_actual_insert_od_mm": 5.0,
+  "M3_note": "User-specified 4.7 mm through bore; Ktehloy M3 x L6 x D5 insert",
+  "inserts": {
+    "M3": 11,
+    "M2.5": 4,
+    "M2": 4,
+    "M5": 2
+  },
+  "screws": {
+    "M3x10": 9,
+    "M3x16": 2,
+    "M2.5x10": 4,
+    "M2x8": 4,
+    "M5x30_knob": 2
+  },
+  "insert_access": "Carrier M3 installed from open rear; Pi M2.5 from PCB side on bench; remaining opposite-side entries unchanged",
+  "logos": "Four separate yellow bodies, flush and co-printed with black host; no empty logo recess bridges",
+  "rail_side_notches": false,
+  "rail_section": "continuous triangle to rounded roof",
+  "filled_camera_rear_base_height_mm": 34,
+  "pi_tray_outer_x_mm": [
+    12,
+    156
+  ],
+  "no_front_removable_lid": true,
+  "no_snap_hooks": true,
+  "physical_fit_tested": false,
+  "front_exterior_chamfer_mm": 3,
+  "side_cutout_chamfer_mm": 0.5,
+  "pi_translation_z_mm": 2.3,
+  "battery_translation_z_mm": 4.6,
+  "carrier_base_z_mm": [
+    96.8,
+    99.6
+  ],
+  "carrier_mount_centers_xz_mm": [
+    [
+      18,
+      101
+    ],
+    [
+      150,
+      101
+    ]
+  ],
+  "carrier_fastener_direction": "Straight through open rear; two M3x16 with washers",
+  "source_archive_sha256": "b6a5a9fc8d9b9eb57bd4ed566b1e2a5b14f0389f668b3cf0cfb1bae564be2df0",
+  "assembly_order": [
+    "Install inserts in empty parts",
+    "Bolt Pi to carrier on bench",
+    "Thread straps, seat and strap battery on bench; connect USB lead",
+    "Route/disconnect CSI as required before moving carrier",
+    "Slide complete carrier through open rear and tighten two rear-facing M3x16 screws",
+    "Slide rear lid down; mount on frame"
+  ],
+  "camera_ribbon_length_mm": 290,
+  "connected_service_travel_mm": 70,
+  "insert_specifications": {
+    "M2": {
+      "outside_diameter_mm": 3.2,
+      "length_mm": 4.0,
+      "pilot_mm": 2.9,
+      "quantity": 4
+    },
+    "M2.5": {
+      "outside_diameter_mm": 3.5,
+      "length_mm": 4.0,
+      "pilot_mm": 3.2,
+      "quantity": 4
+    },
+    "M3": {
+      "outside_diameter_mm": 5.0,
+      "length_mm": 6.0,
+      "pilot_mm": 4.7,
+      "quantity": 11
+    },
+    "M5": {
+      "outside_diameter_mm": 7.0,
+      "length_mm": 10.0,
+      "pilot_mm": 6.6,
+      "quantity": 2
+    }
+  },
+  "changed_print_parts": [
+    "04"
+  ],
+  "camera_print_plane_local_x_mm": 53
+}

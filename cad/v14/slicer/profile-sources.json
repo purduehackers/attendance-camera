@@ -1,0 +1,23 @@
+{
+  "release": "https://github.com/bambulab/BambuStudio/releases/tag/v02.09.01.70",
+  "profiles": {
+    "machine/Bambu Lab H2D Pro 0.4 nozzle.json": "e609c545afb5aed184fa59b2664478acbfc3864ff2fe60815bfec7cf334a2a55",
+    "machine/fdm_bbl_3dp_002_common.json": "1155134a56c94be6865f1b7e90534b76fff90c73da87d18e2b07f040da7a7b2e",
+    "machine/fdm_machine_common.json": "8adb536acf0fda1ff91e437d6581a2e501ac98b8eea4004115edfd059498c64e",
+    "machine/Bambu Lab H2D Pro 0.4 nozzle template machine_start_gcode.json": "569bc373e144add471b14262874d2445b11987b2620f061b537911d306e5d4f8",
+    "machine/Bambu Lab H2D Pro 0.4 nozzle template machine_end_gcode.json": "4c2beda5ce4a2856a59a58ba070ce405d55b0608684b1fe91fc5d7e6d735879d",
+    "machine/Bambu Lab H2D Pro 0.4 nozzle template layer_change_gcode.json": "43a993bd7130ae3eb3a5fb2e3f8f26b6978a9b8b97e87191b992b2c7dca52506",
+    "machine/Bambu Lab H2D Pro 0.4 nozzle template time_lapse_gcode.json": "17d7ceb6a92d9508929881385b313d989fab86351a0b15c12f4f8df63ae6b161",
+    "machine/Bambu Lab H2D Pro 0.4 nozzle template wrapping_detection_gcode.json": "44cef7dcd2666e5a82bea4b872f78456ff68f33defa2c7311a9bcf62f89e6751",
+    "machine/Bambu Lab H2D Pro 0.4 nozzle template change_filament_gcode.json": "739d55ba3bc61422c0da77b4400447ae6f75d7fb0f7be3b4dc867e952d76ec28",
+    "process/0.20mm Standard @BBL H2DP.json": "d3a63a6d133199eea21f9086577cac345364c6b022085f7cefbf7aa58816084c",
+    "process/fdm_process_dual_0.20_nozzle_0.4.json": "8015670b40629f69ec2a2bff47d549d778e95ee545350e5fa9f60f8d8cbf2adc",
+    "process/fdm_process_dual_common.json": "df8e9a0a63217304c8c196a6bbfd0806abdf0cb46cbdc3fa972c784075028ac3",
+    "process/fdm_process_common.json": "01aade8883965f60ec3e481680946a13d1656ed94741d887125938edf4d3e36b",
+    "filament/Generic PETG @BBL H2DP.json": "21713767c291ff874b6870c67c93f7e5de1921233a4e311a6f797802754d66e6",
+    "filament/Generic PETG @base.json": "6f6c6f213537cf75ab87f5eae7454a876ca268208d70f6b241c5396224a95b1a",
+    "filament/fdm_filament_pet.json": "43761b3156ac2390a255dbf299ac7c013556c1579473eae4f347611b0f203d64",
+    "filament/fdm_filament_common.json": "20cd180533ef29214dea72fb96173758719a263f6109a781a5ecdd22b6ba771f",
+    "filament/fdm_filament_template_direct_dual.json": "05ff9da1b376c751939f1fc9d9d151cbb5ae042364c47dfba20191dbe4902b03"
+  }
+}

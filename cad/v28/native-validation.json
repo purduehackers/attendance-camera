@@ -1,0 +1,62 @@
+{
+  "document": "Attendance camera v28 - thin magnetic prototype",
+  "parts": [
+    {
+      "part": "01-main-chassis",
+      "solid": true,
+      "volume_mm3": 217185.9438385044,
+      "volume_difference_mm3": 0.009719705325551331
+    },
+    {
+      "part": "F1-yellow-logo",
+      "solid": true,
+      "volume_mm3": 351.3199539573352,
+      "volume_difference_mm3": 4.899902705801651e-11
+    },
+    {
+      "part": "F2-yellow-logo",
+      "solid": true,
+      "volume_mm3": 1405.5607742926313,
+      "volume_difference_mm3": 6.957634468562901e-11
+    },
+    {
+      "part": "02-magnetic-cover",
+      "solid": true,
+      "volume_mm3": 155056.68305968205,
+      "volume_difference_mm3": 3.4924596548080444e-10
+    },
+    {
+      "part": "05-camera-cap",
+      "solid": true,
+      "volume_mm3": 15296.743779131177,
+      "volume_difference_mm3": 2.1827872842550278e-11
+    },
+    {
+      "part": "03-clamp-1",
+      "solid": true,
+      "volume_mm3": 83961.93921723322,
+      "volume_difference_mm3": 0.0007385790086118504
+    },
+    {
+      "part": "04-pressure-shoe-1",
+      "solid": true,
+      "volume_mm3": 1951.445131173707,
+      "volume_difference_mm3": 1.5006662579253316e-11
+    },
+    {
+      "part": "03-clamp-2",
+      "solid": true,
+      "volume_mm3": 83961.93921723287,
+      "volume_difference_mm3": 0.0007385786739178002
+    },
+    {
+      "part": "04-pressure-shoe-2",
+      "solid": true,
+      "volume_mm3": 1951.4451311736927,
+      "volume_difference_mm3": 2.864908310584724e-11
+    }
+  ],
+  "passed": true,
+  "step_sha256": "6074d53d2d303495230fa2c0cd2b6d0201caaaad33bceb39663e9d52aa96013c",
+  "f3d_sha256": "c2531c99e0d05381ecaa731b33700405cf138589437eaf2a047878d2c76e4ccc"
+}
