@@ -63,7 +63,6 @@ together. [Metrics](Metrics.md) covers both live exporters and scrape setup.
 From a checkout with Bun 1.4.0 and uv, build and test the app.
 
 ```sh
-bun install --frozen-lockfile --ignore-scripts
 make test-gateway
 ```
 

@@ -1,7 +1,7 @@
 # Run from the repository root. The relay embeds the dashboard at compile time.
 .DEFAULT_GOAL := help
 .NOTPARALLEL:
-.PHONY: help setup demo build dashboard check test test-camera test-worker \
+.PHONY: help setup setup-web demo build dashboard check test test-camera test-worker \
         test-gateway test-transport test-hardware check-assets
 
 help:
@@ -11,15 +11,17 @@ help:
 	@echo "make check      Run all checks, including both integration suites"
 	@echo "make test-{camera,worker,gateway,transport,hardware}   Run one suite"
 
-setup:
+setup: setup-web
 	uv sync --locked --inexact
-	bun install --frozen-lockfile --ignore-scripts
 	cargo fetch --locked
+
+setup-web:
+	bun install --frozen-lockfile --ignore-scripts
 
 demo:
 	uv run --locked attendance-server serve --demo
 
-dashboard:
+dashboard: setup-web
 	bun run build
 
 build: dashboard

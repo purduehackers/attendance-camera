@@ -9,7 +9,6 @@ The private Python dashboard on loopback remains available for diagnostics.
 
 ```bash
 cd ../..  # From apps/dashboard to the repository root
-bun install --frozen-lockfile --ignore-scripts
 make test-gateway
 ```
 
