@@ -16,9 +16,11 @@ The [Bun gateway](Gateway.md) is enabled privately on phack.sh. Both paths
 export [Prometheus metrics](Metrics.md). Private TLS, synthetic streaming and
 a real Prometheus scrape passed. Shared Caddy, DNS and the Pi remain unchanged.
 
-The worker now processes one frame at a time with six ONNX threads on one CPU socket and
-a 90 fps ceiling. On a 640×480 stream it uses the full frame at 128×96.
-The [server replays](Head-detection.md#vga-at-90-fps) include a viewer,
+The worker starts with six ONNX threads on one CPU socket. Under sustained
+CPU contention it switches to four independent single-threaded calls.
+Both modes use the same full-precision model and a 90 fps ceiling. On a
+640×480 stream the detector uses the full frame at 128×96.
+The [server replays](Head-detection.md#shared-server-load) include a viewer,
 a temporary database and the actual worker. The Pi stayed offline.
 Turning it on alone resumes 1080p30. Switching modes requires the
 [Pi capture check](Install.md#higher-frame-rates) and a framing check.
@@ -29,7 +31,18 @@ was already flagged for reconciliation and still needs a headcount.
 
 ## Worker rollback
 
-The server still uses the earlier directory layout. The low-latency rollout
+The server still uses the earlier directory layout. The December 15 evening
+backup is `local/head-backups/20261215T234151Z-pre-adaptive/` on phack.sh.
+To roll back, stop `attendance-server`, copy the four files under
+`src/attendance_camera/` and `local/server.toml` from that directory to
+their corresponding paths, then start the worker. Leave the current database
+and environment intact. The original `local/models/v8n-head-dynamic.onnx`
+remains in place. To disable only adaptive scheduling set
+`inference_fallback_jobs = 0` and restart the worker.
+
+### Earlier six-thread deployment
+
+The earlier low-latency rollout
 updated `src/attendance_camera/{config,inference,runtime,vision}.py`,
 the inference settings in `local/server.toml` and the
 [worker CPU affinity](Server.md#models-and-performance). The matching backups are

@@ -2,12 +2,13 @@
 
 ## HD camera profile and earlier live checks
 
-The mounted camera uses [head-live.example.toml](../../apps/worker/config/head-live.example.toml)
-and the existing dynamic wesjos YOLOv8n export. The file
+The mounted camera uses the [live profile](../../apps/worker/config/head-live.example.toml)
+and the dynamic wesjos YOLOv8n weights. The source file
 `local/models/v8n-head-dynamic.onnx` has SHA-256
 `8b78edd9332390bd3f45d8e3ad03e02e313a998900f3b00d60b449784f02fa97`.
 The export command in the November benchmark below produces dynamic inputs.
-The server needs ONNX Runtime only for inference.
+The server uses the [optimized graph](#skipping-unused-box-calculations).
+ONNX Runtime handles inference in both modes.
 
 The last live Pi configuration sends 1080p30 H.264 over RTSP. The PH server decodes to 1280×720 for
 the live stream. The model takes a 224×126 image with one row of padding above
@@ -92,7 +93,7 @@ from 192×128. It preserves the original preview and maps head boxes back to
 that frame. The model, detection threshold, minimum head size, tracker and
 crossing configuration stay the same. HD keeps its 224×128 input.
 
-One inference job uses six ONNX threads. The worker calls the detector
+The primary inference job uses six ONNX threads. The worker calls the detector
 directly when there is only one job. This eliminates a queue handoff on
 each frame. The capture thread, bounded buffer and viewer remain independent.
 The benchmark sweeps on phack.sh included different numbers of concurrent
@@ -101,9 +102,81 @@ With the scheduler free to use either socket, five threads gave a good
 balance of latency and CPU use. Keeping six threads on six physical cores
 sharing the same socket improved the longer replay. The
 [phack.sh CPU settings](Server.md#models-and-performance) apply to the
-worker only. The model and runtime are unchanged.
+worker only.
 
-### December 15 latency measurements
+### Skipping unused box calculations
+
+The [exporter](../../apps/worker/scripts/gate_head.py) verifies the pinned
+graph and weights, then runs classification before box regression. At each
+scale, a maximum class logit below −2 means every probability is below
+0.12. The worker accepts thresholds of 0.15 or higher. That scale can
+skip box regression. A frame with no score at or above 0.15 skips box
+decoding too. Coordinates below 0.15 are unspecified in this export.
+The live threshold stays at 0.30. There is no change to precision, weights,
+image geometry, size filtering, NMS or tracking.
+
+Build once on a development machine with the pinned source available.
+The script refuses to overwrite files. With the source above and ONNX
+1.23.2, the SHA-256 of the deployed file is
+`8244bdf2ca6fb9cc65aae89e16e11cd38c4108ac986b8194fdc363f6acc9d83d`.
+
+```sh
+uv run --no-project --with onnx==1.23.2 python apps/worker/scripts/gate_head.py \
+  local/models/v8n-head-dynamic.onnx local/models/v8n-head-gated.onnx
+sed 's/v8n-head-dynamic.onnx/v8n-head-gated.onnx/' \
+  apps/worker/config/head-live.example.toml > local/test-gated.toml
+uv run python apps/worker/scripts/benchmark_quality.py local/head-evaluation/frames \
+  --annotations local/head-evaluation/annotations.json --config local/test-gated.toml \
+  --baseline apps/worker/config/head-live.example.toml --require-identical
+```
+
+Check each target host and thread count on identical inputs. After verifying
+the export, change only `model_path` in the private worker configuration to
+`local/models/v8n-head-gated.onnx`. Preserve the original model for rollback.
+The worker needs no ONNX export dependencies.
+
+### Shared server load
+
+The December 15 evening tests found all 24 logical CPUs busy on phack.sh.
+At 90 fps, a single slow call can make later frames queue up. The worker
+now [switches schedules](Server.md#models-and-performance) when this
+persists. Under contention it runs up to four single-threaded calls on
+different frames. It preserves capture order for tracking and counting.
+The CPU affinity and half-second capture buffer stayed the same.
+
+| Evening replay with motion and a JPEG viewer | Analyzed / input | Median delay | p95 delay | Mean CPU cores |
+| --- | ---: | ---: | ---: | ---: |
+| Previous six-thread worker, VGA90, 25 s | 950 / 2,250 | 536.6 ms | 574.0 ms | 3.00 |
+| Adaptive worker, VGA90, 24 s | 2,160 / 2,160 | 50.5 ms | 126.4 ms | 3.41 |
+| Adaptive worker, VGA90, 450 ms stall, 24 s | 2,160 / 2,160 | 51.8 ms | 212.5 ms | 3.41 |
+| Adaptive worker, 1080p30, 12 s | 360 / 360 | 93.9 ms | 118.9 ms | 2.88 |
+| Installed adaptive worker, VGA90, 75 s | 6,750 / 6,750 | 47.8 ms | 73.2 ms | 3.40 |
+
+The installed worker analyzed 89.95 fps including the final 32.8 ms drain.
+Median detection plus tracking took 35.4 ms. The slowest server delay was
+148.9 ms. The viewer received 5,609 previews while counting kept every
+frame. No frame finished within 10 ms during this run. The quieter host
+measurements below predate the change. A new quiet-host comparison is
+still needed. All tests used an isolated worker and temporary database
+with the Pi offline.
+
+With four fixed jobs, two nine-second runs of the original model had
+median delays of 51.8 and 52.4 ms. The optimized graph gave 44.1 and
+48.9 ms. Most of the gain over the overloaded six-thread worker came
+from avoiding the queue. Other schedules had higher tail latency or
+lost frames. Passing `--threads` or `--jobs` to the replay disables
+automatic switching for fixed comparisons.
+
+On phack.sh both thread counts reproduced the original boxes, scores,
+tracking centers and counts exactly on 763 frames. The set includes 12
+resized stills, 300 H.264 frames at three resolutions, 270 frames of
+simulated crossings, 90 with two opposing heads and 91 near the edges.
+The two 24-second replays also produced identical output hashes with
+and without the stall. On the development Mac, changing thread counts
+shifted some coordinates by up to 0.00019 pixels without changing any
+matches or events. These checks all reuse the same six stills.
+
+### Earlier December 15 latency measurements
 
 Delay starts at scheduled H.264 delivery and ends after tracking and counting.
 It includes decoding, image conversion and queue time. The API's

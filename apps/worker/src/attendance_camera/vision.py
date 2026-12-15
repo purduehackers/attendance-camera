@@ -134,7 +134,9 @@ class HeadModel:
         # Choose per frame so reconnecting at HD never inherits the VGA geometry.
         # Both dimensions divide by five, preserving the whole view without padding.
         if (width, height) == (640, 480) and self.fast_vga:
-            canvas = cv2.resize(rotated, (128, 96))
+            # At exactly 5:1 OpenCV's bilinear sample lands on the middle
+            # pixel of each block. Gather it directly in the tensor copy below.
+            canvas = rotated[2::5, 2::5]
             ratio, left, top = 0.2, 0, 0
         else:
             canvas, ratio, left, top = self.letterbox(rotated, image_scale)
@@ -167,14 +169,13 @@ class HeadModel:
         values = values[np.isfinite(values).all(axis=1) & (values[:, 4] >= threshold)]
         if not len(values):
             return sv.Detections.empty()
-        centers, sizes = values[:, :2], values[:, 2:4]
-        boxes = np.concatenate((centers - sizes / 2, centers + sizes / 2), axis=1)
+        centers, half = values[:, :2], values[:, 2:4] / 2
+        boxes = np.concatenate((centers - half, centers + half), axis=1)
         boxes = (boxes - [left, top, left, top]) / ratio
         if rotation == 180:
             boxes = np.column_stack((width - boxes[:, 2], height - boxes[:, 3],
                                      width - boxes[:, 0], height - boxes[:, 1]))
-        boxes[:, [0, 2]] = boxes[:, [0, 2]].clip(0, width)
-        boxes[:, [1, 3]] = boxes[:, [1, 3]].clip(0, height)
+        np.clip(boxes, 0, [width, height, width, height], out=boxes)
         good = (boxes[:, 2] > boxes[:, 0]) & (boxes[:, 3] > boxes[:, 1])
         return sv.Detections(xyxy=boxes[good].astype(np.float32), confidence=values[good, 4],
                              class_id=np.zeros(int(good.sum()), dtype=int))

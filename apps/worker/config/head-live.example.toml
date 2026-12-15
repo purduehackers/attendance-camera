@@ -3,6 +3,7 @@ host = "127.0.0.1"
 port = 8000
 database = "local/attendance.sqlite3"
 detector = "head"
+# phack.sh uses v8n-head-gated.onnx after the checks in docs/software/Head-detection.md.
 model_path = "local/models/v8n-head-dynamic.onnx"
 head_input_size = 224
 head_input_height = 128
@@ -14,6 +15,8 @@ head_min_height = 0.12
 confidence = 0.30
 inference_jobs = 1
 inference_threads = 6
+# If one job falls behind, run up to four independent single-threaded calls.
+inference_fallback_jobs = 4
 # Processing ceiling. The incoming stream determines the actual rate.
 fps = 90
 

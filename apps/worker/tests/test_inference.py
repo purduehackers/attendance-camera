@@ -106,3 +106,83 @@ def test_stale_capture_is_dropped_before_model_call():
     stream = ordered_inference(capture, None, Settings(), threading.Event())
     assert next(stream) == (None, None, 0, "camera frames are stale")
     stream.close()
+
+
+def test_fallback_requires_slow_calls_and_backlog_at_the_source_rate():
+    from attendance_camera.inference import InferenceFallback
+
+    profile = Settings(detector="head", fps=90, inference_threads=6, inference_fallback_jobs=4)
+    for invalid in (
+        {"inference_jobs": 2}, {"inference_threads": 3}, {"inference_fallback_jobs": 1},
+        {"fps": 12}, {"detector": "yolox_person"},
+    ):
+        with pytest.raises(ValueError):
+            Settings(**(profile.model_dump() | invalid))
+
+    fallback = InferenceFallback(None, 4)
+    for _ in range(5):
+        fallback.observe(1, 0.8, 8, 90)  # Fast inference during a TCP burst.
+        fallback.observe(1, 0.8, 20, 30)  # A slower source still has time to spare.
+    assert not fallback.active
+    for _ in range(4):
+        fallback.observe(1, 0.986, 14, 90)  # Over budget, no backlog.
+    assert not fallback.active
+    fallback.observe(1, 0.9, 7, 90)
+    for _ in range(2):
+        fallback.observe(1, 0.9, 20, 90)
+    assert not fallback.active
+    fallback.observe(1, 0.9, 20, 90)
+    assert fallback.active and fallback.switches == 1
+    assert fallback.retry_at == 61
+    for _ in range(8):
+        fallback.observe_parallel(2, 1.98, 18, 90)  # Too early to retry.
+        fallback.observe_parallel(4, 3.9, 18, 90)  # Backlog remains.
+    assert fallback.retry_at == 61
+    for _ in range(8):
+        fallback.observe_parallel(5, 4.98, 18, 90)
+    assert fallback.retry_at == 5
+
+
+def test_fallback_drains_in_order_before_returning_to_inline(monkeypatch):
+    from attendance_camera import inference
+
+    profile = Settings(detector="head", fps=90, inference_threads=6, inference_fallback_jobs=2)
+    capture = LatestFrame("unused", capacity=10)
+    capture.source_fps = 90
+    main = threading.get_ident()
+    stop = threading.Event()
+    released = threading.Event()
+    for i in range(1, 11):
+        capture.generation = int(i > 4)
+        capture._push(i, time.monotonic() - 0.1, i / 90)
+
+    def detect(model, image):
+        if model == "inline":
+            assert threading.get_ident() == main
+            return model, 25 if image <= 3 else 5
+        assert threading.get_ident() != main
+        if image == 4:
+            assert released.wait(2)
+        elif image == 5:
+            released.set()
+        return model, 32
+
+    monkeypatch.setattr(inference, "_detect", detect)
+    fallback = inference.InferenceFallback("parallel", 2)
+    stream = ordered_inference(capture, "inline", profile, stop, fallback=fallback)
+    results = []
+    try:
+        for _ in range(10):
+            packet, model, _, error = next(stream)
+            assert error is None
+            results.append((packet.sequence, packet.generation, model))
+            if packet.sequence == 4:
+                fallback.retry_at = time.monotonic() - 1
+    finally:
+        stop.set()
+        stream.close()
+    assert fallback.switches == 1 and not fallback.active
+    assert [(i, gen) for i, gen, _ in results] == [(i, int(i > 4)) for i in range(1, 11)]
+    modes = [model for _, _, model in results]
+    assert modes[:5] == ["inline"] * 3 + ["parallel"] * 2
+    assert modes[6:] == ["inline"] * 4

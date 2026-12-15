@@ -54,10 +54,19 @@ class Settings(BaseModel):
     confidence: float = Field(0.4, ge=0.15, le=0.9)
     inference_jobs: int = Field(1, ge=1, le=6)
     inference_threads: int = Field(3, ge=1, le=32)
+    inference_fallback_jobs: Literal[0, 2, 3, 4, 5, 6] = 0
     calibration: Calibration = Field(default_factory=Calibration)
 
     @model_validator(mode="after")
     def validate_network(self):
+        if self.inference_fallback_jobs and (
+            self.inference_jobs != 1 or self.inference_threads < self.inference_fallback_jobs
+            or self.detector != "head" or self.fps < 30
+        ):
+            raise ValueError(
+                "inference_fallback_jobs requires one head job at >=30 fps "
+                "with at least as many threads as fallback jobs."
+            )
         if self.head_vga_fast and (self.detector != "head" or self.head_image_scale != 1):
             raise ValueError("head_vga_fast requires the single-pass head detector at full scale.")
         if self.detector == "head_ensemble" and self.head_secondary_model_path is None:

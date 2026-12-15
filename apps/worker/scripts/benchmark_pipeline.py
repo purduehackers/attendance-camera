@@ -7,6 +7,7 @@ HTTP listener or real attendance session. This tests throughput, not accuracy.
 import argparse
 from contextlib import ExitStack
 from fractions import Fraction
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -116,10 +117,14 @@ def run(args, threads, packets):
     settings.fps = args.ceiling or settings.fps
     settings.inference_threads = threads
     settings.inference_jobs = args.jobs or settings.inference_jobs
+    if args.jobs is not None or args.threads is not None:
+        # A fixed concurrency sweep must not silently change modes mid-run.
+        settings.inference_fallback_jobs = 0
     settings.camera_url = "rtsp://127.0.0.1:1/benchmark"
     total = args.seconds * args.fps
     source = PacedSource(packets, args.fps, total, args.burst_ms / 1000)
     times, lag, completed, pts = [], [], [], []
+    results = hashlib.sha256()
     with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
         stack.enter_context(patch("attendance_camera.capture.av.open", return_value=source))
         store = Store(Path(tmp) / "benchmark.sqlite3")
@@ -134,6 +139,9 @@ def run(args, threads, packets):
             pts.append(values[5])
             times.append(runtime.inference_ms)
             lag.append(1000 * (time.monotonic() - source.start - values[5]))
+            # Exclude wall time and JPEG metadata. Compare identical replays
+            # on this host, including the centers supplied to the counter.
+            results.update(json.dumps([values[0], *values[4:]], allow_nan=False).encode())
 
         runtime.process = process
         wall = time.monotonic()
@@ -170,6 +178,9 @@ def run(args, threads, packets):
                         "fps": args.fps,
                         "threads": threads,
                         "jobs": settings.inference_jobs,
+                        "fallback_jobs": settings.inference_fallback_jobs,
+                        "fallback_switches": runtime.fallback.switches if runtime.fallback else 0,
+                        "results_sha256": results.hexdigest(),
                         "head_vga_fast": settings.head_vga_fast,
                         "ceiling": settings.fps,
                         "burst_ms": args.burst_ms,

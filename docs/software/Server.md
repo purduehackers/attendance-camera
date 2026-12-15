@@ -120,10 +120,23 @@ VGA preview. The flag requires a full-scale single-pass detector. Fixed
 exports retain their configured dimensions. Set it to false for the
 previous dynamic letterbox behavior.
 
-One frame runs inline on the counting thread with six ONNX threads.
-Capture and preview run independently. Multiple inference jobs remain
-available for other CPU profiles. ByteTrack receives the results in order.
-The worker caps analysis at 90 fps.
+The primary session runs one frame at a time with six ONNX threads.
+`inference_fallback_jobs = 4` enables a second session with the same model.
+When three calls in a row exceed the source frame interval and the last
+frame is over two intervals old, up to four single-threaded calls can
+run concurrently. The worker drains them in order before retrying the
+primary session. After two seconds, eight consecutive calls taking less
+than two intervals and finishing within three intervals of receipt trigger
+an early retry. Otherwise the worker retries after a minute. ByteTrack,
+counts and SQLite stay on one thread. The worker caps analysis at 90 fps.
+
+The authenticated `/api/status` reports the current `inference_jobs` and
+`inference_threads`. `inference_fallback_switches` counts transitions into
+parallel mode since startup. Omit `inference_fallback_jobs` or set it to
+zero to use fixed concurrency. The live example works with the original
+dynamic model. The production worker uses the
+[optimized graph](Head-detection.md#skipping-unused-box-calculations) with
+both sessions.
 
 On phack.sh the [optional systemd override](../../deploy/server/attendance-server.service.d/phack-cpu.conf.example)
 limits this service to CPUs 0, 2, 4, 6, 8 and 10. On this dual Xeon host

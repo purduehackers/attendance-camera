@@ -263,3 +263,27 @@ def test_fast_vga_requires_full_scale_single_model():
         Settings(head_vga_fast=True, detector="head", head_image_scale=0.8)
     with pytest.raises(ValueError, match="head_vga_fast"):
         Settings(head_vga_fast=True, detector="yolox_person", head_image_scale=1)
+
+
+def test_vga_pixel_gather_matches_bilinear_tensor_exactly():
+    import cv2
+    from attendance_camera.vision import HeadModel
+
+    rng = np.random.default_rng(713)
+    frame = rng.integers(0, 256, (480, 672, 3), dtype=np.uint8)[:, :640]
+    model = HeadModel.__new__(HeadModel)
+    model.input_name = "images"
+    model.fast_vga = True
+
+    class Session:
+        def run(self, _, inputs):
+            assert np.array_equal(inputs["images"], expected)
+            return [np.zeros((1, 5, 1), dtype=np.float32)]
+
+    model.session = Session()
+    for rotation in (0, 180):
+        source = frame[::-1, ::-1] if rotation else frame
+        canvas = cv2.resize(source, (128, 96), interpolation=cv2.INTER_LINEAR)
+        expected = np.ascontiguousarray(canvas[:, :, ::-1].transpose(2, 0, 1)[None], dtype=np.float32)
+        expected /= 255
+        model.detect(frame, rotation, image_scale=1)

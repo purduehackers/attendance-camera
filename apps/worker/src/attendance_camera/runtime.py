@@ -7,7 +7,7 @@ import numpy as np
 
 from .config import Calibration, Settings
 from .counting import CrossingCounter
-from .inference import ordered_inference
+from .inference import InferenceFallback, ordered_inference
 from .store import Store
 from .overlays import annotate
 
@@ -20,6 +20,7 @@ class Runtime:
         self.encode_lock = threading.Lock()
         self.stream_epoch = 0
         self.capture = None
+        self.fallback = None
         # Body centers and head centers need independently checked boundaries.
         # Preserve the legacy person's calibration for rollback, but never treat
         # it as validation of a newly enabled head backend.
@@ -77,6 +78,7 @@ class Runtime:
         with self.lock:
             age = time.monotonic() - self.last_frame if self.last_frame is not None else None
             fresh = self.state in ("running", "demo") and age is not None and age < 3
+            parallel = self.fallback and self.fallback.active
             return {
                 "mode": "demo" if self.settings.demo else "camera",
                 "state": self.state,
@@ -89,8 +91,9 @@ class Runtime:
                 "inference_ms": self.inference_ms,
                 "detector": self.settings.detector,
                 "fps_limit": self.settings.fps,
-                "inference_jobs": self.settings.inference_jobs,
-                "inference_threads": self.settings.inference_threads,
+                "inference_jobs": self.fallback.jobs if parallel else self.settings.inference_jobs,
+                "inference_threads": 1 if parallel else self.settings.inference_threads,
+                "inference_fallback_switches": self.fallback.switches if self.fallback else 0,
                 "source_fps": self.capture.source_fps if fresh and self.capture else None,
                 "detections": self.detection_count,
                 "calibrated": self.calibrated,
@@ -194,10 +197,16 @@ class Runtime:
             from .capture import LatestFrame
             from .vision import make_detector, make_tracker, track_centers
 
-            if self.settings.inference_jobs > 1 or self.settings.head_vga_fast:
+            fallback_jobs = self.settings.inference_fallback_jobs
+            if self.settings.inference_jobs > 1 or self.settings.head_vga_fast or fallback_jobs:
                 # Keep preprocessing from multiplying the ONNX concurrency.
                 cv2.setNumThreads(1)
             detector = make_detector(self.settings)
+            if fallback_jobs:
+                single = self.settings.model_copy(
+                    update={"inference_threads": 1, "inference_fallback_jobs": 0}
+                )
+                self.fallback = InferenceFallback(make_detector(single), fallback_jobs)
             # Buffer half a second at full rate to absorb TCP bursts. Slow
             # profiles still sample just the newest frame on each tick.
             full_rate = self.settings.fps >= 30
@@ -209,7 +218,7 @@ class Runtime:
             previous_sequence, previous_generation = 0, -1
             previous_time = None
             for packet, detections, detector_ms, error in ordered_inference(
-                capture, detector, self.settings, self.stop_event
+                capture, detector, self.settings, self.stop_event, fallback=self.fallback
             ):
                 started = time.monotonic()
                 if packet is None:

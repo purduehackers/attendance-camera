@@ -4,6 +4,7 @@ These are development examples. They cannot measure real crossing accuracy.
 """
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -52,15 +53,22 @@ def motion(packets, references, width, height, fps):
 def score(detector, frames):
     totals = dict(true_positive=0, false_positive=0, false_negative=0)
     overlaps = []
+    digest = hashlib.sha256()
     count = 0
     for image, boxes in frames:
         predicted = detector.detect(image)
+        # Include empty frames and ordering. Equal IoU averages can otherwise
+        # hide a confidence change, a shifted box or a different NMS decision.
+        digest.update(len(predicted).to_bytes(4, "little"))
+        digest.update(predicted.xyxy.tobytes())
+        digest.update(predicted.confidence.tobytes())
         result = match_boxes(predicted.xyxy, predicted.confidence, boxes)
         for key in totals:
             totals[key] += result[key]
         overlaps.extend(result["matched_iou"])
         count += 1
-    return dict(frames=count, **totals, mean_matched_iou=np.mean(overlaps) if overlaps else None)
+    return dict(frames=count, **totals, mean_matched_iou=np.mean(overlaps) if overlaps else None,
+                detections_sha256=digest.hexdigest())
 
 
 def main():
@@ -70,10 +78,14 @@ def main():
     profile = Path(__file__).resolve().parents[1] / "config/head-live.example.toml"
     parser.add_argument("--config", type=Path, default=profile)
     parser.add_argument("--baseline", type=Path, help="Score another profile on identical packets")
+    parser.add_argument("--require-identical", action="store_true",
+                        help="Fail if any box or confidence differs from the baseline")
     parser.add_argument("--width", type=int, choices=[640, 1280, 1920], default=640)
     parser.add_argument("--height", type=int, help="Defaults to 480 for VGA and 16:9 for HD")
     parser.add_argument("--fps", type=int, default=90)
     args = parser.parse_args()
+    if args.require_identical and not args.baseline:
+        parser.error("--require-identical needs --baseline")
     w, h = args.width, args.height
     if h is None:
         h = 480 if w == 640 else w * 9 // 16
@@ -104,6 +116,8 @@ def main():
     if args.baseline:
         result["baseline"] = evaluate(args.baseline)
     print(json.dumps(result, indent=2))
+    if args.require_identical and result["candidate"] != result["baseline"]:
+        raise SystemExit("Detection mismatch on identical frames")
 
 
 if __name__ == "__main__":
