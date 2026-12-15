@@ -21,7 +21,7 @@ Open `http://127.0.0.1:8000`. Demo mode generates rectangles in memory, makes no
 | `install/mediamtx-release.json` | Release provenance and archive/binary checksums |
 | `cad/scripts/` | Fusion modeling, inspection and export scripts |
 | `tests/` | Configuration validation tests |
-| `scripts/check_artifacts.py` | Read-only v9 manifest and mesh checks |
+| `scripts/check_artifacts.py` | Read-only v9–v29 export checks |
 
 ## Checks
 
@@ -30,7 +30,7 @@ From the repository root:
 ```sh
 python3 -m unittest discover -s tests -p test_config.py -v
 uv run pytest -q
-uv run ruff check src/attendance_camera tests/test_counting.py tests/test_store.py tests/test_server.py tests/test_vision.py
+uv run ruff check src tests scripts/benchmark_pipeline.py
 python3 scripts/check_artifacts.py
 bash -n install/install.sh
 shellcheck install/install.sh
@@ -38,7 +38,7 @@ shellcheck install/install.sh
 
 GitHub Actions runs the unit, artifact and shell syntax checks, the server tests, and parses the Python files without importing Fusion. Server tests cover hysteresis, direction, expired tracks, region exits, synthetic ByteTrack integration, persistence, corrections, exclusive database ownership, authenticated API access and reconnect state. The mesh checker verifies closed edges, consistent winding, a single connected component and positive volume. Neither synthetic tests nor valid meshes establish real-world counting accuracy or printed strength.
 
-For CAD editing, see the [CAD guide](../../cad/README.md). The native v9 F3D is the primary editable artifact; the historical scripts are not a verified one-command rebuild.
+For CAD editing, see the [CAD guide](../../cad/README.md). The native v29 F3D is the primary editable artifact; the historical scripts are not a verified one-command rebuild.
 
 ## Local configuration
 

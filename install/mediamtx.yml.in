@@ -4,7 +4,7 @@ logDestinations: [stdout]
 authMethod: internal
 authInternalUsers:
   - user: any
-    ips: [100.64.0.0/10]
+    ips: [100.64.0.0/10__OTHER_READERS__]
     permissions:
       - action: read
         path: cam
@@ -15,7 +15,7 @@ pprof: false
 playback: false
 
 rtsp: true
-rtspAddress: __TAILSCALE_IP__:8554
+rtspAddress: __RTSP_ADDRESS__
 rtspTransports: [tcp]
 rtspEncryption: "no"
 
@@ -37,10 +37,10 @@ paths:
     sourceOnDemand: false
     record: false
     rpiCameraCamID: 0
-    rpiCameraWidth: 1920
-    rpiCameraHeight: 1080
-    rpiCameraFPS: 30
+    __SENSOR_MODE__rpiCameraWidth: __WIDTH__
+    rpiCameraHeight: __HEIGHT__
+    rpiCameraFPS: __FPS__
     rpiCameraCodec: hardwareH264
     rpiCameraH264Profile: baseline
-    rpiCameraIDRPeriod: 30
+    rpiCameraIDRPeriod: __FPS__
     rpiCameraBitrate: 8000000

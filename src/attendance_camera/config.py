@@ -39,16 +39,26 @@ class Settings(BaseModel):
     camera_url: str = Field("", repr=False)
     database: Path = Path("local/attendance.sqlite3")
     model_path: Path = Path("local/models/yolox_tiny.onnx")
+    detector: Literal["yolox_person", "head_ensemble", "head"] = "yolox_person"
+    head_secondary_model_path: Path | None = None
+    head_input_size: int = Field(640, ge=192, le=1280, multiple_of=32)
+    head_input_height: int | None = Field(None, ge=128, le=1280, multiple_of=32)
+    head_image_scale: float = Field(0.65, ge=0.25, le=1)
+    head_min_width: float = Field(0.12, ge=0, le=0.5)
+    head_min_height: float = Field(0.12, ge=0, le=0.5)
     token: str = Field("", repr=False)
     allowed_hosts: list[str] = Field(default_factory=lambda: ["localhost", "127.0.0.1", "[::1]"])
     demo: bool = False
-    fps: float = Field(6, ge=2, le=30)
+    fps: float = Field(6, ge=2, le=90)
     confidence: float = Field(0.4, ge=0.15, le=0.9)
+    inference_jobs: int = Field(1, ge=1, le=6)
     inference_threads: int = Field(3, ge=1, le=32)
     calibration: Calibration = Field(default_factory=Calibration)
 
     @model_validator(mode="after")
     def validate_network(self):
+        if self.detector == "head_ensemble" and self.head_secondary_model_path is None:
+            raise ValueError("head_ensemble requires head_secondary_model_path.")
         address = ipaddress.ip_address(self.host)
         if not address.is_loopback and len(self.token) < 24:
             raise ValueError(

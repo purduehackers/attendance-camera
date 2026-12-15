@@ -1,0 +1,13 @@
+[Unit]
+Description=Existing Tailscale IPv4 RTSP endpoint during IPv6 migration
+Requires=camera-feed.service
+After=camera-feed.service
+PartOf=camera-feed.service
+
+[Socket]
+ListenStream=__TAILSCALE_IP__:8554
+IPAddressDeny=any
+IPAddressAllow=100.64.0.0/10
+
+[Install]
+WantedBy=camera-feed.service

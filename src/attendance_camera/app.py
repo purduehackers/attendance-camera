@@ -108,11 +108,19 @@ def create_app(settings: Settings, start_worker: bool = True) -> FastAPI:
 
     @app.get("/api/preview.jpg")
     def preview():
-        runtime = app.state.runtime
-        with runtime.lock:
-            if not runtime.preview or not runtime.status()["fresh"]:
-                raise HTTPException(503, "No fresh camera image available.")
-            return Response(runtime.preview, media_type="image/jpeg")
+        image = app.state.runtime.image()
+        if not image:
+            raise HTTPException(503, "No fresh camera image available.")
+        return Response(image, media_type="image/jpeg")
+
+    @app.get("/internal/frame")
+    def live_frame(after: int = -1, wait: bool = False):
+        packet = app.state.runtime.image(live=True, after=after, wait=wait)
+        if packet is None:
+            return Response(status_code=503)
+        if not packet:
+            return Response(status_code=204)
+        return Response(packet, media_type="application/octet-stream")
 
     @app.put("/api/calibration")
     def calibration(value: Calibration):

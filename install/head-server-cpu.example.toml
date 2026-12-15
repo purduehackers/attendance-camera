@@ -1,0 +1,28 @@
+# Smaller full-precision canvas for the Xeon X5650 server.
+# About 1 processed fps under measured shared load, despite the 2 fps target.
+# The camera must be restored and video counting validated before use.
+host = "127.0.0.1"
+port = 8000
+database = "local/attendance.sqlite3"
+detector = "head_ensemble"
+model_path = "local/models/deepghs-n.onnx"
+head_secondary_model_path = "local/models/v8n-head-dynamic.onnx"
+head_input_size = 416
+head_image_scale = 1.0
+head_min_width = 0.12
+head_min_height = 0.12
+confidence = 0.4
+inference_threads = 3
+fps = 2
+
+[calibration]
+x_min = 0.32
+y_min = 0.018
+x_max = 0.69
+y_max = 0.504
+axis = "y"
+position = 0.5390946502
+inside = "positive"
+deadband = 0.07
+confirmation_frames = 2
+max_gap_seconds = 1.5

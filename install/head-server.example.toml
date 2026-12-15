@@ -1,0 +1,29 @@
+# Experimental overhead head detector. See docs/software/Head-detection.md.
+# Do not mark this doorway calibrated until a controlled video walk-through.
+host = "127.0.0.1"
+port = 8000
+database = "local/attendance.sqlite3"
+detector = "head_ensemble"
+model_path = "local/models/deepghs-n.onnx"
+head_secondary_model_path = "local/models/v8n-head.onnx"
+head_input_size = 640
+head_image_scale = 0.65
+head_min_width = 0.12
+head_min_height = 0.12
+confidence = 0.4
+inference_threads = 3
+fps = 4
+
+# Manually placed doorway reference from the November 15 screenshots.
+# inside="positive" is a placeholder; video must establish actual direction.
+[calibration]
+x_min = 0.32
+y_min = 0.018
+x_max = 0.69
+y_max = 0.504
+axis = "y"
+position = 0.5390946502
+inside = "positive"
+deadband = 0.07
+confirmation_frames = 2
+max_gap_seconds = 1.5

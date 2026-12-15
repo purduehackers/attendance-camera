@@ -1,0 +1,29 @@
+# Single-pass CPU profile for the overhead camera installed on December 14.
+host = "127.0.0.1"
+port = 8000
+database = "local/attendance.sqlite3"
+detector = "head"
+model_path = "local/models/v8n-head-dynamic.onnx"
+head_input_size = 224
+head_input_height = 128
+head_image_scale = 1.0
+head_min_width = 0.12
+head_min_height = 0.12
+confidence = 0.30
+inference_jobs = 4
+inference_threads = 1
+# Processing ceiling. The incoming stream determines the actual rate.
+fps = 90
+
+# Head centers move down on entry. Recheck if the mount changes.
+[calibration]
+x_min = 0.21
+x_max = 0.86
+y_min = 0.04
+y_max = 0.96
+axis = "y"
+position = 0.54
+inside = "positive"
+deadband = 0.08
+confirmation_frames = 1
+max_gap_seconds = 0.55

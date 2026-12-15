@@ -1,3 +1,4 @@
+import json
 import threading
 import time
 
@@ -6,14 +7,25 @@ import numpy as np
 
 from .config import Calibration, Settings
 from .counting import CrossingCounter
+from .inference import ordered_inference
 from .store import Store
+from .overlays import annotate
 
 
 class Runtime:
     def __init__(self, settings: Settings, store: Store):
         self.settings, self.store = settings, store
         self.lock = threading.RLock()
-        saved = store.get_setting("calibration")
+        self.frame_ready = threading.Condition(self.lock)
+        self.encode_lock = threading.Lock()
+        self.stream_epoch = 0
+        self.capture = None
+        # Body centers and head centers need independently checked boundaries.
+        # Preserve the legacy person's calibration for rollback, but never treat
+        # it as validation of a newly enabled head backend.
+        self.calibration_key = ("calibration" if settings.detector == "yolox_person"
+                                else f"calibration_{settings.detector}")
+        saved = store.get_setting(self.calibration_key)
         self.calibration = Calibration.model_validate(saved) if saved else settings.calibration
         self.calibrated = bool(saved) or settings.demo
         self.counter = CrossingCounter(self.calibration)
@@ -23,8 +35,13 @@ class Runtime:
         self.detail = ""
         self.last_frame = None
         self.preview = None
+        self.frame_data = None
+        self.live_packet = None
+        self.last_crossing = None
         self.processed = 0
+        self.skipped = 0
         self.inference_ms = None
+        self.detection_count = 0
         self.store.mark_gap()
 
     def start(self):
@@ -42,13 +59,18 @@ class Runtime:
                 self.store.mark_gap()
             self.counter.reset()
             self.preview = None
+            self.frame_data = self.live_packet = self.last_crossing = None
+            self.stream_epoch += 1
+            self.detection_count = 0
             self.state, self.detail = "disconnected", detail
+            self.frame_ready.notify_all()
 
     def update_calibration(self, value: Calibration):
         with self.lock:
-            self.store.set_setting("calibration", value.model_dump())
+            self.store.set_setting(self.calibration_key, value.model_dump())
             self.calibration, self.calibrated = value, True
             self.counter = CrossingCounter(value)
+            self.last_crossing = None
             self.store.mark_gap()
 
     def status(self):
@@ -62,13 +84,22 @@ class Runtime:
                 "fresh": fresh,
                 "frame_age_seconds": age,
                 "processed_frames": self.processed,
+                "captured_frames": self.capture.sequence if self.capture else self.processed,
+                "skipped_frames": self.skipped,
                 "inference_ms": self.inference_ms,
+                "detector": self.settings.detector,
+                "fps_limit": self.settings.fps,
+                "inference_jobs": self.settings.inference_jobs,
+                "inference_threads": self.settings.inference_threads,
+                "source_fps": self.capture.source_fps if fresh and self.capture else None,
+                "detections": self.detection_count,
                 "calibrated": self.calibrated,
                 "calibration": self.calibration.model_dump(),
                 "session": self.store.active(),
             }
 
-    def process(self, centers, frame, captured_at, inference_ms=0):
+    def process(self, centers, frame, captured_at, inference_ms=0, boxes=(), media_time=None,
+                first_centers=()):
         with self.lock:
             if (
                 self.last_frame is not None
@@ -76,33 +107,73 @@ class Runtime:
             ):
                 self.counter.reset()
                 self.store.mark_gap()
-            counts = self.counter.update(centers, captured_at)
+                first_centers = ()
+            timestamp = captured_at if media_time is None else media_time
+            # Only seed new IDs. The preview must show current centers only.
+            if first_centers:
+                self.counter.update(first_centers, timestamp)
+            counts = self.counter.update(centers, timestamp)
             if self.calibrated:
                 self.store.record(*counts)
+                if any(counts):
+                    self.last_crossing = (captured_at, counts)
             self.last_frame = captured_at
             self.processed += 1
             self.inference_ms = round(inference_ms, 1)
+            self.detection_count = len(boxes)
             self.state, self.detail = ("demo" if self.settings.demo else "running"), ""
-            self.preview = self._preview(frame, centers)
+            self.preview = self.live_packet = None
+            self.frame_data = (frame, centers, boxes, self.calibration, self.calibrated)
+            self.frame_ready.notify_all()
 
-    def _preview(self, frame, centers):
-        # A single annotated JPEG stays in RAM and is replaced every frame.
-        height, width = frame.shape[:2]
-        image = cv2.resize(frame, (800, max(1, round(height * 800 / width))))
-        h, w = image.shape[:2]
-        c = self.calibration
-        a, b = (int(c.x_min * w), int(c.y_min * h)), (int(c.x_max * w), int(c.y_max * h))
-        cv2.rectangle(image, a, b, (160, 160, 160), 1)
-        if c.axis == "y":
-            line = int((c.y_min + c.position * (c.y_max - c.y_min)) * h)
-            cv2.line(image, (a[0], line), (b[0], line), (0, 210, 255), 2)
-        else:
-            line = int((c.x_min + c.position * (c.x_max - c.x_min)) * w)
-            cv2.line(image, (line, a[1]), (line, b[1]), (0, 210, 255), 2)
-        for _, x, y in centers:
-            cv2.circle(image, (int(x * w), int(y * h)), 5, (90, 235, 130), -1)
-        ok, encoded = cv2.imencode(".jpg", image, [cv2.IMWRITE_JPEG_QUALITY, 70])
-        return encoded.tobytes() if ok else None
+    def image(self, live=False, after=None, wait=False):
+        """Encode once per frame on demand. Every box travels with its own image."""
+        if wait:
+            with self.frame_ready:
+                self.frame_ready.wait_for(
+                    lambda: self.processed != after or self.frame_data is None, timeout=0.25
+                )
+        # Serialize encoders, never inference. Hold references to a single
+        # immutable result while processing continues on newer frames.
+        with self.encode_lock:
+            with self.lock:
+                if self.frame_data is None or time.monotonic() - self.last_frame >= 2:
+                    return None
+                if self.processed == after:
+                    return b""
+                cached = self.live_packet if live else self.preview
+                if cached is not None:
+                    return cached
+                data, epoch, captured = self.frame_data, self.stream_epoch, self.last_frame
+                frame, centers, boxes, calibration, calibrated = data
+                if live:
+                    crossing = None
+                    if self.last_crossing and captured - self.last_crossing[0] < 2:
+                        crossing = self.last_crossing[1]
+                    meta = {
+                        "sequence": self.processed,
+                        "captured": round((time.time() - (time.monotonic() - captured)) * 1000),
+                        "calibration": calibration.model_dump(), "calibrated": calibrated,
+                        "boxes": boxes, "crossing": crossing, "inference_ms": self.inference_ms,
+                    }
+            if not live:
+                frame = annotate(frame, calibration, boxes, centers, calibrated, width=800)
+            ok, encoded = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 62 if live else 72])
+            if not ok:
+                return None
+            packet = encoded.tobytes()
+            if live:
+                header = json.dumps(meta, separators=(",", ":"), allow_nan=False).encode()
+                packet = header + b"\n" + packet
+            with self.lock:
+                if epoch != self.stream_epoch or time.monotonic() - captured >= 2:
+                    return None
+                if self.frame_data is data:
+                    if live:
+                        self.live_packet = packet
+                    else:
+                        self.preview = packet
+                return packet
 
     def _run(self):
         if self.settings.demo:
@@ -114,52 +185,74 @@ class Runtime:
         if not self.settings.model_path.is_file():
             self.state, self.detail = "model_missing", "Run attendance-server fetch-model first."
             return
+        if (self.settings.detector == "head_ensemble"
+                and not self.settings.head_secondary_model_path.is_file()):
+            self.state, self.detail = "model_missing", "Install both head detection ONNX models."
+            return
         capture = None
         try:
             from .capture import LatestFrame
-            from .vision import PersonDetector, make_tracker
+            from .vision import make_detector, make_tracker, track_centers
 
-            detector = PersonDetector(self.settings.model_path, self.settings.inference_threads)
-            tracker = make_tracker(self.settings.fps, self.settings.confidence)
-            capture = LatestFrame(self.settings.camera_url)
+            if self.settings.inference_jobs > 1:
+                # Keep preprocessing from multiplying the ONNX concurrency.
+                cv2.setNumThreads(1)
+            detector = make_detector(self.settings)
+            # Buffer half a second at full rate to absorb TCP bursts. Slow
+            # profiles still sample just the newest frame on each tick.
+            full_rate = self.settings.fps >= 30
+            capacity = int(self.settings.fps / 2) + 1 if full_rate else 1
+            capture = LatestFrame(self.settings.camera_url, capacity=capacity,
+                                  max_width=1280 if self.settings.detector == "head" else None)
+            self.capture = capture
             capture.start()
-            previous_sequence = previous_generation = -1
-            while not self.stop_event.is_set():
+            previous_sequence, previous_generation = 0, -1
+            previous_time = None
+            for packet, detections, detector_ms, error in ordered_inference(
+                capture, detector, self.settings, self.stop_event
+            ):
                 started = time.monotonic()
-                packet, error = capture.snapshot()
-                if packet is None or started - packet[2] > 3:
+                if packet is None:
+                    if error is None and self.last_frame is not None and started - self.last_frame < 3:
+                        continue
                     self.gap(error or "camera frames are stale")
                     previous_generation = -1
-                    self.stop_event.wait(0.1)
                     continue
-                sequence, generation, captured_at, frame = packet
-                if sequence == previous_sequence:
-                    self.stop_event.wait(0.01)
+                sequence, generation, captured_at, media_time, frame = packet
+                self.skipped += sequence - previous_sequence - 1
+                previous_sequence = sequence
+                if started - captured_at > 3:
+                    self.skipped += 1
+                    self.gap("inference is too slow, newest frame is stale")
+                    previous_generation = -1
                     continue
                 if generation != previous_generation:
-                    tracker.reset()
+                    rate = min(capture.source_fps or 30, self.settings.fps)
+                    tracker = make_tracker(rate, self.settings.confidence,
+                                           fast_crossings=self.settings.detector == "head")
+                    previous_time = None
                     with self.lock:
                         self.counter.reset()
-                        if previous_sequence != -1:
+                        if self.processed:
                             self.store.mark_gap()
-                previous_sequence, previous_generation = sequence, generation
-                detections = detector.detect(frame)
-                tracked = tracker.update(detections, timestamp=captured_at)
+                previous_generation = generation
                 height, width = frame.shape[:2]
-                centers = [
-                    (
-                        int(key),
-                        float((box[0] + box[2]) / 2 / width),
-                        float((box[1] + box[3]) / 2 / height),
-                    )
-                    for key, box in zip(tracked.tracker_id, tracked.xyxy)
-                    if key >= 0
+                centers, first = track_centers(
+                    tracker, detections, media_time, width, height,
+                    recover_first=(self.settings.detector == "head" and previous_time is not None
+                                   and media_time - previous_time <= self.calibration.max_gap_seconds),
+                )
+                previous_time = media_time
+                label = "person" if self.settings.detector == "yolox_person" else "head"
+                boxes = [
+                    (float(b[0] / width), float(b[1] / height), float(b[2] / width),
+                     float(b[3] / height), float(score), label)
+                    for b, score in zip(detections.xyxy, detections.confidence)
+                    if score >= self.settings.confidence
                 ]
-                if time.monotonic() - captured_at > 3:
-                    self.gap("inference is too slow; newest frame is stale")
-                else:
-                    self.process(centers, frame, captured_at, (time.monotonic() - started) * 1000)
-                self.stop_event.wait(max(0, 1 / self.settings.fps - (time.monotonic() - started)))
+                tracking_ms = (time.monotonic() - started) * 1000
+                self.process(centers, frame, captured_at,
+                             detector_ms + tracking_ms, boxes, media_time, first)
         except Exception as exc:
             self.gap(f"processing stopped ({type(exc).__name__}); check model and configuration")
             self.state = "error"

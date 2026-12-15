@@ -10,6 +10,7 @@ requires-python = ">=3.12,<3.14"
 dependencies = [
   "fastapi>=0.162,<0.163",
   "uvicorn>=0.54,<0.55",
+  "av>=19,<20",
   "numpy>=2,<3",
   "onnxruntime>=1.31,<2",
   "opencv-python>=4.12,<5",

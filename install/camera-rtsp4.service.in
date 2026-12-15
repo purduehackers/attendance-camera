@@ -1,0 +1,13 @@
+[Unit]
+Description=Forward IPv4 RTSP clients to the local MediaMTX IPv6 listener
+Requires=camera-feed.service
+After=camera-feed.service
+PartOf=camera-feed.service
+
+[Service]
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd --exit-idle-time=30s [__TAILSCALE_IPV6__]:8554
+DynamicUser=yes
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true

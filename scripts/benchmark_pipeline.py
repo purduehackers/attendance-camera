@@ -1,0 +1,231 @@
+"""Replay camera stills as paced in-memory H.264 through the actual worker.
+
+Run in an isolated process. No camera connection, recording, production database,
+HTTP listener or real attendance session. This tests throughput, not accuracy.
+"""
+
+import argparse
+from contextlib import ExitStack
+from fractions import Fraction
+import json
+from pathlib import Path
+import tempfile
+import threading
+import time
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import av
+import cv2
+import numpy as np
+
+from attendance_camera.config import load_settings
+from attendance_camera.runtime import Runtime
+from attendance_camera.store import Store
+
+
+def fit_frame(image, width, height):
+    """Crop to the requested aspect ratio, then scale without stretching heads."""
+    h, w = image.shape[:2]
+    rw, rh = min(w, round(h * width / height)), min(h, round(w * height / width))
+    x, y = (w - rw) // 2, (h - rh) // 2
+    return cv2.resize(image[y : y + rh, x : x + rw], (width, height), interpolation=cv2.INTER_AREA)
+
+
+def make_packets(paths, width, fps, height=None, motion=False):
+    """Encode two short GOPs once, reusing them to isolate decoder and worker CPU."""
+    height = height or width * 9 // 16
+    images = [fit_frame(cv2.imread(str(p)), width, height) for p in paths]
+    encoder = av.CodecContext.create("libx264", "w")
+    encoder.width, encoder.height = width, height
+    encoder.pix_fmt = "yuv420p"
+    encoder.bit_rate = 8_000_000
+    encoder.thread_count = 2
+    encoder.time_base = Fraction(1, fps)
+    encoder.framerate = Fraction(fps, 1)
+    encoder.options = {
+        "preset": "ultrafast",
+        "tune": "zerolatency",
+        "profile": "baseline",
+        "x264-params": f"keyint={fps}:scenecut=0:repeat-headers=1",
+    }
+    packets = []
+    random = np.random.default_rng(123)
+    for i in range(2 * fps):
+        image = images[i * len(images) // (2 * fps)]
+        if motion:
+            # Keep the decoder busy between scene changes. This is a load test,
+            # never a simulation of real people crossing the threshold.
+            pan = int(width * 0.04 * np.sin(np.pi * i / fps))
+            noisy = np.roll(image, pan, axis=1).astype(np.int16)
+            noisy += random.integers(-6, 7, size=(height, width, 1), dtype=np.int16)
+            image = noisy.clip(0, 255).astype(np.uint8)
+        frame = av.VideoFrame.from_ndarray(image, format="bgr24")
+        frame.pts = i
+        packets.extend(bytes(p) for p in encoder.encode(frame))
+    packets.extend(bytes(p) for p in encoder.encode(None))
+    assert len(packets) == fps * 2
+    return packets
+
+
+class PacedSource:
+    def __init__(self, packets, fps, total, burst):
+        self.packets, self.fps, self.total, self.burst = packets, fps, total, burst
+        self.stop = threading.Event()
+        self.streams = SimpleNamespace(video=[SimpleNamespace(average_rate=fps)])
+        self.start = None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        pass
+
+    def decode(self, video=0):
+        decoder = av.CodecContext.create("h264", "r")
+        decoder.thread_type = "SLICE"
+        decoder.thread_count = 2
+        self.cpu = time.process_time()
+        self.start = time.monotonic()
+        for index in range(self.total):
+            if self.stop.is_set():
+                return
+            due = self.start + index / self.fps
+            if self.burst and index == self.total // 2:
+                due += self.burst
+            self.stop.wait(max(0, due - time.monotonic()))
+            packet = av.Packet(self.packets[index % len(self.packets)])
+            packet.pts = packet.dts = index
+            packet.time_base = Fraction(1, self.fps)
+            yield from decoder.decode(packet)
+        yield from decoder.decode(None)
+        self.stop.wait(10)
+
+
+def run(args, threads, packets):
+    settings = load_settings(args.config)
+    settings.fps = args.ceiling or settings.fps
+    settings.inference_threads = threads
+    settings.inference_jobs = args.jobs or settings.inference_jobs
+    settings.camera_url = "rtsp://127.0.0.1:1/benchmark"
+    total = args.seconds * args.fps
+    source = PacedSource(packets, args.fps, total, args.burst_ms / 1000)
+    times, lag, completed, pts = [], [], [], []
+    with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
+        stack.enter_context(patch("attendance_camera.capture.av.open", return_value=source))
+        store = Store(Path(tmp) / "benchmark.sqlite3")
+        runtime = Runtime(settings, store)
+        runtime.update_calibration(settings.calibration)
+        store.start(1)
+        original = runtime.process
+
+        def process(*values):
+            original(*values)
+            completed.append(time.monotonic() - source.start)
+            pts.append(values[5])
+            times.append(runtime.inference_ms)
+            lag.append(1000 * (time.monotonic() - source.start - values[5]))
+
+        runtime.process = process
+        wall = time.monotonic()
+        seen, last = 0, 0
+        runtime.start()
+        try:
+            while time.monotonic() - wall < args.seconds + 12:
+                if runtime.state in ("model_missing", "error", "disconnected"):
+                    raise RuntimeError(runtime.detail)
+                if source.start and time.monotonic() - source.start > args.seconds + 3:
+                    raise TimeoutError("worker did not drain")
+                if not runtime.processed:
+                    time.sleep(0.005)
+                    continue
+                if not args.no_viewer:
+                    frame = runtime.image(live=True, wait=True, after=last)
+                    if frame:
+                        last = json.loads(frame.split(b"\n", 1)[0])["sequence"]
+                        seen += 1
+                else:
+                    time.sleep(0.002)
+                if len(times) + runtime.skipped >= total and (args.no_viewer or last == len(times)):
+                    break
+            else:
+                raise TimeoutError(f"worker stalled: {runtime.state} {runtime.processed}")
+            elapsed = time.monotonic() - source.start
+            assert runtime.capture.sequence == total == len(times) + runtime.skipped
+            assert all(b > a for a, b in zip(pts, pts[1:])), "out-of-order tracking"
+            print(
+                json.dumps(
+                    {
+                        "width": args.width,
+                        "height": args.height,
+                        "fps": args.fps,
+                        "threads": threads,
+                        "jobs": settings.inference_jobs,
+                        "ceiling": settings.fps,
+                        "burst_ms": args.burst_ms,
+                        "motion": args.motion,
+                        "mbps": round(sum(map(len, packets)) * 8 / 2e6, 2),
+                        "processed_fps": round(len(times) / elapsed, 2),
+                        "last_second_lag_ms": round(float(np.median(lag[-args.fps :])), 1),
+                        "completed_at_end": sum(t <= args.seconds for t in completed),
+                        "drain_ms": round(max(0, completed[-1] - args.seconds) * 1000, 1),
+                        "input": runtime.capture.sequence,
+                        "processed": len(times),
+                        "skipped": runtime.skipped,
+                        "jpeg": seen,
+                        "seconds": round(elapsed, 2),
+                        "worker_step_ms_p50_p95": np.round(
+                            np.percentile(times, [50, 95]), 1
+                        ).tolist(),
+                        "lag_ms_p50_p95_max": np.round(
+                            np.percentile(lag, [50, 95, 100]), 1
+                        ).tolist(),
+                        "cpu_cores": round((time.process_time() - source.cpu) / elapsed, 2),
+                    }
+                ),
+                flush=True,
+            )
+        finally:
+            runtime.stop_event.set()
+            source.stop.set()
+            runtime.stop()
+            store.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("frames", type=Path)
+    parser.add_argument("--config", type=Path, default=Path("install/head-live.example.toml"))
+    parser.add_argument("--width", type=int, choices=[640, 1280, 1920], default=1280)
+    parser.add_argument(
+        "--height", type=int, help="Defaults to 16:9. Use 480 with --width 640 for VGA."
+    )
+    parser.add_argument("--fps", type=int, choices=range(30, 91), default=45)
+    parser.add_argument(
+        "--ceiling", type=int, choices=range(30, 91), help="Worker sampling ceiling"
+    )
+    parser.add_argument("--seconds", type=int, default=10)
+    parser.add_argument("--threads", nargs="+", type=int, choices=[1, 2, 3, 4], default=None)
+    parser.add_argument(
+        "--jobs",
+        type=int,
+        choices=range(1, 7),
+        help="Concurrent ONNX calls, default from the worker configuration",
+    )
+    parser.add_argument("--burst-ms", type=int, default=0)
+    parser.add_argument(
+        "--motion", action="store_true", help="Add panning and noise before H.264 encoding"
+    )
+    parser.add_argument("--no-viewer", action="store_true")
+    args = parser.parse_args()
+    files = sorted(args.frames.glob("frame-*.png"))
+    if not files or args.seconds < 2 or args.burst_ms < 0:
+        parser.error("Expected frame-*.png, at least two seconds and a nonnegative burst.")
+    cv2.setNumThreads(1)
+    if args.height is None:
+        args.height = args.width * 9 // 16
+    if (args.width, args.height) not in {(640, 360), (640, 480), (1280, 720), (1920, 1080)}:
+        parser.error("Choose 640x360, 640x480, 1280x720 or 1920x1080")
+    packets = make_packets(files, args.width, args.fps, args.height, args.motion)
+    for threads in args.threads or [load_settings(args.config).inference_threads]:
+        run(args, threads, packets)
