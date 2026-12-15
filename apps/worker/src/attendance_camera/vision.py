@@ -108,7 +108,7 @@ class HeadModel:
     """
 
     def __init__(self, model: Path, threads: int = 3, input_size: int = 640,
-                 input_height: int | None = None):
+                 input_height: int | None = None, *, fast_vga: bool = False):
         options = ort.SessionOptions()
         options.intra_op_num_threads = threads
         options.inter_op_num_threads = 1
@@ -124,12 +124,28 @@ class HeadModel:
                 raise ValueError("Head model input dimensions do not match the configured shape.")
         self.input_name, self.input_size = tensor.name, input_size
         self.dynamic_width = not isinstance(tensor.shape[3], int)
+        self.fast_vga = fast_vga and self.dynamic_width and not isinstance(tensor.shape[2], int)
 
     def detect(self, frame, rotation=0, image_scale=0.65, threshold=0.4):
         if rotation not in (0, 180):
             raise ValueError("Supported head model rotations are 0 and 180 degrees.")
         height, width = frame.shape[:2]
         rotated = cv2.rotate(frame, cv2.ROTATE_180) if rotation else frame
+        # Choose per frame so reconnecting at HD never inherits the VGA geometry.
+        # Both dimensions divide by five, preserving the whole view without padding.
+        if (width, height) == (640, 480) and self.fast_vga:
+            canvas = cv2.resize(rotated, (128, 96))
+            ratio, left, top = 0.2, 0, 0
+        else:
+            canvas, ratio, left, top = self.letterbox(rotated, image_scale)
+        tensor = np.ascontiguousarray(canvas[:, :, ::-1].transpose(2, 0, 1)[None],
+                                     dtype=np.float32)
+        tensor /= 255
+        predictions = self.session.run(None, {self.input_name: tensor})[0]
+        return self.decode(predictions, ratio, left, top, width, height, rotation, threshold)
+
+    def letterbox(self, rotated, image_scale):
+        height, width = rotated.shape[:2]
         ratio = min(self.input_size / width, self.input_height / height) * image_scale
         rw, rh = max(1, round(width * ratio)), max(1, round(height * ratio))
         # Keep every resized pixel. Trim only complete 32-pixel stride blocks
@@ -140,11 +156,8 @@ class HeadModel:
             canvas_width = min(canvas_width, max(192, (rw + 31) // 32 * 32))
         left, top = (canvas_width - rw) // 2, (self.input_height - rh) // 2
         canvas = np.full((self.input_height, canvas_width, 3), 114, dtype=np.uint8)
-        canvas[top:top + rh, left:left + rw] = cv2.resize(rotated, (rw, rh))
-        tensor = np.ascontiguousarray(canvas[:, :, ::-1].transpose(2, 0, 1)[None],
-                                     dtype=np.float32) / 255
-        predictions = self.session.run(None, {self.input_name: tensor})[0]
-        return self.decode(predictions, ratio, left, top, width, height, rotation, threshold)
+        cv2.resize(rotated, (rw, rh), dst=canvas[top:top + rh, left:left + rw])
+        return canvas, ratio, left, top
 
     @staticmethod
     def decode(predictions, ratio, left, top, width, height, rotation, threshold):
@@ -176,7 +189,8 @@ class HeadDetector:
 
     def __init__(self, settings):
         self.primary = HeadModel(settings.model_path, settings.inference_threads,
-                                 settings.head_input_size, settings.head_input_height)
+                                 settings.head_input_size, settings.head_input_height,
+                                 fast_vga=settings.head_vga_fast)
         self.secondary = None
         if settings.detector == "head_ensemble":
             self.secondary = HeadModel(settings.head_secondary_model_path,
@@ -186,20 +200,24 @@ class HeadDetector:
 
     def detect(self, frame):
         s = self.settings
-        views = [(self.primary, 0)]
+        detected = self.primary.detect(frame, 0, s.head_image_scale, s.confidence)
         if self.secondary is not None:
-            views.extend([(self.primary, 180), (self.secondary, 0)])
-        detected = sv.Detections.merge([
-            model.detect(frame, rotation, s.head_image_scale, s.confidence)
-            for model, rotation in views
-        ])
+            detected = sv.Detections.merge([
+                detected,
+                self.primary.detect(frame, 180, s.head_image_scale, s.confidence),
+                self.secondary.detect(frame, 0, s.head_image_scale, s.confidence),
+            ])
         if not len(detected):
             return detected
         height, width = frame.shape[:2]
         sizes = detected.xyxy[:, 2:4] - detected.xyxy[:, :2]
         keep = ((sizes[:, 0] >= width * s.head_min_width)
                 & (sizes[:, 1] >= height * s.head_min_height))
-        return detected[keep].with_nms(threshold=0.40 if s.detector == "head" else 0.45)
+        if not keep.all():
+            detected = detected[keep]
+        if len(detected) < 2:
+            return detected
+        return detected.with_nms(threshold=0.40 if s.detector == "head" else 0.45)
 
 
 def make_detector(settings):

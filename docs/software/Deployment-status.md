@@ -16,17 +16,37 @@ The [Bun gateway](Gateway.md) is enabled privately on phack.sh. Both paths
 export [Prometheus metrics](Metrics.md). Private TLS, synthetic streaming and
 a real Prometheus scrape passed. Shared Caddy, DNS and the Pi remain unchanged.
 
-The deployed worker uses four concurrent single-threaded ONNX calls at a
-90 fps ceiling. One tracker consumes results in camera order. The
-[server replays](Head-detection.md#vga-at-90-fps) passed at VGA90 and
-1080p30. The Pi stayed offline and still needs the [capture switch](Install.md#higher-frame-rates).
-Turning it on alone resumes the previous 1080p30 profile.
+The worker now processes one frame at a time with six ONNX threads on one CPU socket and
+a 90 fps ceiling. On a 640×480 stream it uses the full frame at 128×96.
+The [server replays](Head-detection.md#vga-at-90-fps) include a viewer,
+a temporary database and the actual worker. The Pi stayed offline.
+Turning it on alone resumes 1080p30. Switching modes requires the
+[Pi capture check](Install.md#higher-frame-rates) and a framing check.
 
-The restarts preserved every row of the calibration, active session and
-minute tables. Both private metrics sockets reported a healthy worker.
+The restart preserved every calibration, active session and minute row.
+Both private metrics sockets reported a healthy worker. The active session
+was already flagged for reconciliation and still needs a headcount.
+
+## Worker rollback
+
+The server still uses the earlier directory layout. The low-latency rollout
+updated `src/attendance_camera/{config,inference,runtime,vision}.py`,
+the inference settings in `local/server.toml` and the
+[worker CPU affinity](Server.md#models-and-performance). The matching backups are
+under `local/head-backups/20261215T060137Z-pre-fast-vga/` on phack.sh.
+To remove CPU pinning, move `phack-cpu.conf` out of the service drop-in
+directory and run `systemctl --user daemon-reload`. Five ONNX threads
+worked well without pinning. To return to the earlier parallel settings,
+also set `head_vga_fast = false`, `inference_jobs = 4` and `inference_threads = 1`.
+Restart `attendance-server` to apply changes. For a full code rollback,
+stop the worker and restore the four files and matching config together
+before starting it. Keep the current database and environment.
+
+### Preceding parallel worker
+
 The following rollback paths refer to the server layout before the
 [monorepo migration](Server.md#updating-an-existing-checkout). Use them only
-with the earlier checkout (`4433447`). To undo only the 4:3 padding adjustment, restore `src/attendance_camera/vision.py`
+after rolling back the low-latency changes. To undo only the 4:3 padding adjustment, restore `src/attendance_camera/vision.py`
 from `local/head-backups/20261215T050907Z-vga-padding` and restart the worker.
 For a full rollback, also restore `src/attendance_camera/{capture,config,runtime}.py`,
 `pyproject.toml`, `uv.lock` and `local/server.toml` from

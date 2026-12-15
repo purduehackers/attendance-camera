@@ -1,6 +1,6 @@
 # Overhead head detection
 
-## December 14 live profile
+## HD camera profile and earlier live checks
 
 The mounted camera uses [head-live.example.toml](../../apps/worker/config/head-live.example.toml)
 and the existing dynamic wesjos YOLOv8n export. The file
@@ -85,13 +85,85 @@ uv run python apps/worker/scripts/benchmark_pipeline.py local/head-evaluation/fr
 
 ## VGA at 90 fps
 
-The deployed dynamic model uses 192×128 for a 640×480 feed. The 4:3
+The current [worker profile](../../apps/worker/config/head-live.example.toml)
+scales a 640×480 frame directly to 128×96. Each dimension divides by five,
+so no cropping or padding is necessary. This halves the model input area
+from 192×128. It preserves the original preview and maps head boxes back to
+that frame. The model, detection threshold, minimum head size, tracker and
+crossing configuration stay the same. HD keeps its 224×128 input.
+
+One inference job uses six ONNX threads. The worker calls the detector
+directly when there is only one job. This eliminates a queue handoff on
+each frame. The capture thread, bounded buffer and viewer remain independent.
+The benchmark sweeps on phack.sh included different numbers of concurrent
+frames, ONNX threads, thread spin times, CPU affinity and static shapes.
+With the scheduler free to use either socket, five threads gave a good
+balance of latency and CPU use. Keeping six threads on six physical cores
+sharing the same socket improved the longer replay. The
+[phack.sh CPU settings](Server.md#models-and-performance) apply to the
+worker only. The model and runtime are unchanged.
+
+### December 15 latency measurements
+
+Delay starts at scheduled H.264 delivery and ends after tracking and counting.
+It includes decoding, image conversion and queue time. The API's
+`inference_ms` includes only detection and tracking. Neither measures time
+at the sensor, across the Pi network, or from the server to a browser.
+
+| Replay on phack.sh with a JPEG viewer | Analyzed / input | Median delay | p95 delay | Mean CPU cores |
+| --- | ---: | ---: | ---: | ---: |
+| Previous VGA90, four jobs × one thread, 16 s | 1,440 / 1,440 | 33.9 ms | 37.9 ms | 3.34 |
+| VGA90, one job × five threads, 60 s | 5,400 / 5,400 | 8.7 ms | 9.8 ms | 3.31 |
+| VGA90, five threads unpinned, 75 s | 6,750 / 6,750 | 8.6 ms | 10.5 ms | 3.30 |
+| VGA90, six threads on one socket, 90 s | 8,100 / 8,100 | 7.6 ms | 9.1 ms | 3.24 |
+| Post-deployment VGA90, 75 s | 6,750 / 6,750 | 7.6 ms | 9.1 ms | 3.24 |
+| Six threads with a 450 ms stall, 19 s | 1,710 / 1,710 | 7.6 ms | 165.4 ms | 3.19 |
+| 1080p30, six threads on one socket, 12 s | 360 / 360 | 16.2 ms | 20.3 ms | 2.37 |
+
+The 90-second replay produced 8,100 JPEG previews in an isolated process
+with a temporary database. Detection and tracking took 6.4 ms at the median.
+The slowest frame took 73.8 ms from scheduled delivery through counting.
+On the run with a stall, latency peaked at 462.3 ms and returned to 7.0 ms
+in the last second. These are measurements on a shared host, with occasional
+delays longer than the 11.1 ms frame interval.
+
+The post-deployment run used the installed files and private settings in an
+isolated process under the same CPU affinity. All 6,750 frames were analyzed
+and encoded for the viewer. Of all inputs, **97.91%** completed counting in
+under 10 ms and **98.81%** within one frame interval. The worst delay was
+66.2 ms. The Pi remained offline for these tests.
+
+### Quality checks
+
+We scored both profiles on the same six manually labeled stills and on
+identical H.264 packets from those stills with horizontal motion and noise.
+A match requires at least 0.5 intersection over union (IoU). A misplaced
+box can produce both a missed label and an unmatched prediction.
+
+| Server replay | Matches / labeled heads | Unmatched predictions | Mean IoU of matches |
+| --- | ---: | ---: | ---: |
+| VGA stills, previous profile | 3 / 4 | 1 | 0.830 |
+| VGA stills, current profile | 4 / 4 | 0 | 0.841 |
+| VGA motion, previous profile | 87 / 120 | 21 | 0.782 |
+| VGA motion, current profile | 120 / 120 | 0 | 0.848 |
+| HD motion, both profiles | 40 / 40 | 0 | 0.846 |
+
+The motion samples repeat the same subjects. Results vary with the encoder
+and platform. The Mac matched 119 of 120 on the new profile. A separate
+local test shifted the central head up and back down over 9, 18, 36 and
+72 frames per leg. Both profiles counted one exit then one entry each
+time. These tests guide tuning. Check real crossings, partial heads, pairs,
+framing and direction after the Pi comes online.
+
+### Previous 192×128 profile
+
+The preceding dynamic model uses 192×128 for a 640×480 feed. The 4:3
 image occupies 171×128 pixels, with 10 pixels of left padding and 11
 on the right. The worker removes a whole 32-pixel block of unused padding
 without cropping the picture. HD stays at 224×128. At 90 fps a new frame
 arrives every 11.1 ms.
 
-On December 15 the final VGA profile processed 5,400/5,400 frames on
+On December 15 the earlier 192×128 profile processed 5,400/5,400 frames on
 phack.sh in 60.03 s, with 33.0 ms median delay, 36.3 ms p95, and 3.24
 CPU cores on average. An additional replay with a 450 ms delivery stall
 processed 2,250/2,250. Both tests used paced synthetic motion and a viewer.
@@ -127,7 +199,7 @@ ONNX calls only inside the replay process. The production implementation
 now runs this schedule in the worker and the benchmark imports it directly. The test checks that timestamps
 advance strictly and that every decoded frame is accounted for.
 
-**Worker implementation.** Four single-threaded jobs share the model.
+**Earlier implementation.** Four single-threaded jobs shared the model.
 At most five results are outstanding. A 46-frame capture buffer absorbs
 short bursts and evicts oldest frames if overloaded. Only the ordered
 consumer updates tracking, counts, SQLite and preview metadata. Inference
@@ -138,7 +210,7 @@ Use changes in the frame counters to measure actual throughput.
 
 Before trimming the padding, the production implementation processed
 5,400/5,400 frames with 38.0 ms median delay, 42.6 ms p95 and 3.72 CPU cores
-on average. The final three results drained in 30 ms. The same worker
+on average. The last three results drained in 30 ms. The same worker
 processed 300/300 at 1080p30 with a 450 ms stall. A post-deployment isolated
 VGA90 replay using the original configuration and a 450 ms stall processed
 3,600/3,600 in 40.03 s. All replays used temporary databases.
@@ -150,15 +222,25 @@ previews while counting continues. This measurement excludes public internet
 delivery and browser rendering.
 
 Benchmark the current worker with the model and the original stills available.
+For the same CPU placement on phack.sh, run the benchmark in a shell started
+with `taskset -c 0,2,4,6,8,10 bash` after verifying the socket layout.
+Compare the median and p95 delay alongside `input_under_10ms_pct` and
+`input_within_frame_interval_pct`. Both percentages use every input frame
+as the denominator, including any skipped frames. The second uses the
+source frame interval, which is 11.1 ms at 90 fps.
 
 ```sh
 benchmark_attendance_vga() {
   OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 uv run python apps/worker/scripts/benchmark_pipeline.py \
     local/head-evaluation/frames --width 640 --height 480 --fps 90 --motion "$@"
 }
-benchmark_attendance_vga --jobs 1 --threads 4 --seconds 25
-benchmark_attendance_vga --jobs 4 --threads 1 --seconds 60
-benchmark_attendance_vga --jobs 4 --threads 1 --seconds 40 --burst-ms 450
+benchmark_attendance_vga --seconds 60
+benchmark_attendance_vga --seconds 25 --burst-ms 450
+benchmark_attendance_vga --jobs 1 --threads 4 5 6 --seconds 15
+
+# Optional comparison against a saved pre-tuning profile on identical packets.
+uv run python apps/worker/scripts/benchmark_quality.py local/head-evaluation/frames \
+  --annotations local/head-evaluation/annotations.json --baseline local/previous.toml
 ```
 
 The Pi stayed offline. The [camera vendor's mode table](https://www.waveshare.com/wiki/RPi_Camera_%28G%29)

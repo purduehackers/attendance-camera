@@ -12,11 +12,35 @@ from attendance_camera.inference import ordered_inference
 
 def test_live_profile_and_legacy_defaults():
     settings = load_settings(Path(__file__).resolve().parents[1] / "config/head-live.example.toml")
-    assert (settings.fps, settings.inference_jobs, settings.inference_threads) == (90, 4, 1)
+    assert (settings.fps, settings.inference_jobs, settings.inference_threads) == (90, 1, 6)
+    assert settings.head_vga_fast and not Settings().head_vga_fast
     assert Settings().inference_jobs == 1
     for invalid in ({"fps": 91}, {"inference_jobs": 0}, {"inference_jobs": 7}):
         with pytest.raises(ValueError):
             Settings(**invalid)
+
+
+def test_single_job_runs_inline_and_preserves_sequence_and_generation():
+    capture = LatestFrame("unused", capacity=4)
+    stop = threading.Event()
+    caller = threading.get_ident()
+
+    def detect(image):
+        assert threading.get_ident() == caller
+        return image + 1
+
+    for i in range(3):
+        capture.generation = int(i > 1)
+        capture._push(i, time.monotonic(), i / 90)
+    stream = ordered_inference(capture, SimpleNamespace(detect=detect), Settings(fps=90), stop)
+    try:
+        for i in range(3):
+            packet, result, elapsed, error = next(stream)
+            assert (packet.sequence, packet.generation, result) == (i + 1, int(i > 1), i + 1)
+            assert elapsed >= 0 and error is None
+    finally:
+        stop.set()
+        stream.close()
 
 
 def test_parallel_completion_cannot_reorder_images_or_cross_reconnects():

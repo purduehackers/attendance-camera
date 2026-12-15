@@ -76,7 +76,7 @@ systemctl --user enable --now attendance-server.service
 systemctl --user status attendance-server.service
 ```
 
-If a non-login automation shell cannot connect to the user bus, set `XDG_RUNTIME_DIR=/run/user/$(id -u)` and `DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus` in that project-user shell. The unit has a 2 GiB memory cap and four-CPU quota. It runs one application worker. A database file lock prevents a second process from counting the same camera into that database.
+If a non-login automation shell cannot connect to the user bus, set `XDG_RUNTIME_DIR=/run/user/$(id -u)` and `DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus` in that project-user shell. The unit requests a 2 GiB memory cap and a four-CPU quota. The host did not delegate the CPU controller to the user service at the last check, so monitor CPU usage independently. It runs one application worker. A database file lock prevents a second process from counting the same camera into that database.
 
 Use `journalctl --user -u attendance-server.service` for diagnostics. Stop it with `systemctl --user disable --now attendance-server.service`. To update, stop the unit, update the checkout, run `~/.local/bin/uv sync --locked --no-dev`, then restart it. The deployed project account has its own uv and Python installation. Back up the aggregate database while stopped. Camera passwords and model binaries are not part of a source backup.
 
@@ -113,10 +113,26 @@ A session survives application restart, but is flagged for reconciliation. Disco
 ## Models and performance
 
 The [live head profile](../../apps/worker/config/head-live.example.toml) uses one dynamic
-ONNX detector at 224×128 for HD and 192×128 for VGA. The PH server downsizes the 1080p30 input to 720p
-and accepts 640×480 directly. Up to four concurrent ONNX calls run with
-one CPU thread each. The 90 fps limit is a ceiling. A single ByteTrack
-instance receives their results in capture order.
+ONNX detector. The PH server downsizes the 1080p30 input to 720p for
+preview and uses a 224×128 model input. For 640×480 frames,
+`head_vga_fast = true` uses 128×96 for the detector and keeps the original
+VGA preview. The flag requires a full-scale single-pass detector. Fixed
+exports retain their configured dimensions. Set it to false for the
+previous dynamic letterbox behavior.
+
+One frame runs inline on the counting thread with six ONNX threads.
+Capture and preview run independently. Multiple inference jobs remain
+available for other CPU profiles. ByteTrack receives the results in order.
+The worker caps analysis at 90 fps.
+
+On phack.sh the [optional systemd override](../../deploy/server/attendance-server.service.d/phack-cpu.conf.example)
+limits this service to CPUs 0, 2, 4, 6, 8 and 10. On this dual Xeon host
+these are six distinct physical cores on socket 0. This does not reserve
+the cores. Check `lscpu -p=cpu,core,socket` before reusing the override.
+For this host, copy it to `~/.config/systemd/user/attendance-server.service.d/phack-cpu.conf`,
+reload the user manager and restart the worker during an idle window.
+Leave the override out on other machines until you measure them.
+
 A 46-frame buffer absorbs short bursts with the oldest frames dropped on
 overflow. Preview encoding runs outside the counting lock. Check `captured_frames`,
 `processed_frames` and `skipped_frames` in `/api/status` for throughput.

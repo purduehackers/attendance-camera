@@ -205,6 +205,7 @@ def test_vga_trims_only_padding_and_does_not_change_hd_or_fixed_inputs():
     model.session, model.input_name = Session(), "images"
     model.input_size, model.input_height = 224, 128
     model.dynamic_width = True
+    model.fast_vga = False
     vga = np.zeros((480, 640, 3), dtype=np.uint8)
     result = model.detect(vga, image_scale=1)
     assert np.allclose(result.xyxy, [[160, 120, 480, 360]])
@@ -212,3 +213,53 @@ def test_vga_trims_only_padding_and_does_not_change_hd_or_fixed_inputs():
     model.dynamic_width = False
     model.detect(vga, image_scale=1)
     assert widths == [192, 224, 224]
+
+
+def test_fast_vga_preserves_entire_view_and_switches_back_to_hd(monkeypatch):
+    from types import SimpleNamespace
+
+    from attendance_camera import vision
+
+    shapes = []
+    input_spec = SimpleNamespace(name="images", shape=["batch", 3, "height", "width"])
+
+    class Session:
+        def get_inputs(self):
+            return [input_spec]
+
+        def run(self, _, inputs):
+            tensor = inputs["images"]
+            h, w = tensor.shape[-2:]
+            shapes.append((w, h))
+            if (w, h) == (128, 96):
+                # Edges survive resizing and RGB conversion, with no letterbox.
+                assert np.allclose(tensor[0, :, 0, 0], [1, 0, 0])
+                assert np.allclose(tensor[0, :, -1, -1], [0, 0, 1])
+                return [np.array([[[64], [48], [64], [48], [0.8]]])]
+            return [np.zeros((1, 5, 1))]
+
+    monkeypatch.setattr(vision.ort, "InferenceSession", lambda *a, **kw: Session())
+    model = vision.HeadModel("unused", 1, 224, 128, fast_vga=True)
+    frame = np.zeros((480, 640, 3), dtype=np.uint8)
+    frame[:5, :5, 2] = frame[-5:, -5:, 0] = 255
+    hd = np.zeros((720, 1280, 3), dtype=np.uint8)
+    for _ in range(2):
+        result = model.detect(frame, image_scale=1)
+        assert np.allclose(result.xyxy, [[160, 120, 480, 360]])
+        model.detect(hd, image_scale=1)
+
+    input_spec.shape = [1, 3, 128, 224]
+    fixed = vision.HeadModel("unused", 1, 224, 128, fast_vga=True)
+    fixed.detect(frame, image_scale=1)
+    assert shapes == [(128, 96), (224, 128)] * 2 + [(224, 128)]
+
+
+def test_fast_vga_requires_full_scale_single_model():
+    import pytest
+
+    from attendance_camera.config import Settings
+
+    with pytest.raises(ValueError, match="head_vga_fast"):
+        Settings(head_vga_fast=True, detector="head", head_image_scale=0.8)
+    with pytest.raises(ValueError, match="head_vga_fast"):
+        Settings(head_vga_fast=True, detector="yolox_person", head_image_scale=1)

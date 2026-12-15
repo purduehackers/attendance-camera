@@ -1,0 +1,5 @@
+# Optional, specific to phack.sh's dual Xeon X5650 topology.
+# Recheck lscpu -p=cpu,core,socket before installing as phack-cpu.conf.
+# One hardware thread per physical core on socket 0. No exclusive reservation.
+[Service]
+CPUAffinity=0 2 4 6 8 10

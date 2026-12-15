@@ -2,6 +2,7 @@
 
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor, wait
+from contextlib import nullcontext
 import time
 
 
@@ -27,7 +28,13 @@ def ordered_inference(capture, detector, settings, stop):
         with capture.ready:
             capture.ready.notify_all()
 
-    with ThreadPoolExecutor(max_workers=jobs, thread_name_prefix="onnx") as pool:
+    # A single call already uses ONNX's intra-op threads. Keep its result on
+    # this thread instead of handing every frame to an idle executor and back.
+    executor = (
+        ThreadPoolExecutor(max_workers=jobs, thread_name_prefix="onnx")
+        if jobs > 1 else nullcontext()
+    )
+    with executor as pool:
         while not stop.is_set():
             oldest = pending[0][1] if pending else None
             if oldest and (oldest.done() or len(pending) >= jobs + 1):
@@ -58,7 +65,12 @@ def ordered_inference(capture, detector, settings, stop):
                     pending.popleft()[1].cancel()
                 yield None, None, 0, "camera frames are stale"
                 continue
-            future = pool.submit(_detect, detector, packet.image)
-            future.add_done_callback(wake_reader)
-            pending.append((packet, future))
             deadline = max(deadline, now - catch_up) + 1 / settings.fps
+            if pool is None:
+                detections, duration = _detect(detector, packet.image)
+                if not stop.is_set():
+                    yield packet, detections, duration, None
+            else:
+                future = pool.submit(_detect, detector, packet.image)
+                future.add_done_callback(wake_reader)
+                pending.append((packet, future))

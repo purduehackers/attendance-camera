@@ -194,7 +194,7 @@ class Runtime:
             from .capture import LatestFrame
             from .vision import make_detector, make_tracker, track_centers
 
-            if self.settings.inference_jobs > 1:
+            if self.settings.inference_jobs > 1 or self.settings.head_vga_fast:
                 # Keep preprocessing from multiplying the ONNX concurrency.
                 cv2.setNumThreads(1)
             detector = make_detector(self.settings)

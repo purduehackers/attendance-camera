@@ -6,12 +6,14 @@ detector = "head"
 model_path = "local/models/v8n-head-dynamic.onnx"
 head_input_size = 224
 head_input_height = 128
+# Only dynamic models with 640x480 input use the full-frame 128x96 path.
+head_vga_fast = true
 head_image_scale = 1.0
 head_min_width = 0.12
 head_min_height = 0.12
 confidence = 0.30
-inference_jobs = 4
-inference_threads = 1
+inference_jobs = 1
+inference_threads = 6
 # Processing ceiling. The incoming stream determines the actual rate.
 fps = 90
 

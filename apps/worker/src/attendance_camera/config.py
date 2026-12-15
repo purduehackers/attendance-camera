@@ -43,6 +43,7 @@ class Settings(BaseModel):
     head_secondary_model_path: Path | None = None
     head_input_size: int = Field(640, ge=192, le=1280, multiple_of=32)
     head_input_height: int | None = Field(None, ge=128, le=1280, multiple_of=32)
+    head_vga_fast: bool = False
     head_image_scale: float = Field(0.65, ge=0.25, le=1)
     head_min_width: float = Field(0.12, ge=0, le=0.5)
     head_min_height: float = Field(0.12, ge=0, le=0.5)
@@ -57,6 +58,8 @@ class Settings(BaseModel):
 
     @model_validator(mode="after")
     def validate_network(self):
+        if self.head_vga_fast and (self.detector != "head" or self.head_image_scale != 1):
+            raise ValueError("head_vga_fast requires the single-pass head detector at full scale.")
         if self.detector == "head_ensemble" and self.head_secondary_model_path is None:
             raise ValueError("head_ensemble requires head_secondary_model_path.")
         address = ipaddress.ip_address(self.host)

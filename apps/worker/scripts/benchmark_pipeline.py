@@ -24,12 +24,21 @@ from attendance_camera.runtime import Runtime
 from attendance_camera.store import Store
 
 
-def fit_frame(image, width, height):
-    """Crop to the requested aspect ratio, then scale without stretching heads."""
+def crop_bounds(image, width, height):
     h, w = image.shape[:2]
     rw, rh = min(w, round(h * width / height)), min(h, round(w * height / width))
-    x, y = (w - rw) // 2, (h - rh) // 2
+    return (w - rw) // 2, (h - rh) // 2, rw, rh
+
+
+def fit_frame(image, width, height):
+    """Crop to the requested aspect ratio, then scale without stretching heads."""
+    x, y, rw, rh = crop_bounds(image, width, height)
     return cv2.resize(image[y : y + rh, x : x + rw], (width, height), interpolation=cv2.INTER_AREA)
+
+
+def motion_transform(index, count, width, fps):
+    """Source image and horizontal shift shared by the encoder and label scorer."""
+    return index * count // (2 * fps), int(width * 0.04 * np.sin(np.pi * index / fps))
 
 
 def make_packets(paths, width, fps, height=None, motion=False):
@@ -52,11 +61,11 @@ def make_packets(paths, width, fps, height=None, motion=False):
     packets = []
     random = np.random.default_rng(123)
     for i in range(2 * fps):
-        image = images[i * len(images) // (2 * fps)]
+        source, pan = motion_transform(i, len(images), width, fps)
+        image = images[source]
         if motion:
             # Keep the decoder busy between scene changes. This is a load test,
             # never a simulation of real people crossing the threshold.
-            pan = int(width * 0.04 * np.sin(np.pi * i / fps))
             noisy = np.roll(image, pan, axis=1).astype(np.int16)
             noisy += random.integers(-6, 7, size=(height, width, 1), dtype=np.int16)
             image = noisy.clip(0, 255).astype(np.uint8)
@@ -161,6 +170,7 @@ def run(args, threads, packets):
                         "fps": args.fps,
                         "threads": threads,
                         "jobs": settings.inference_jobs,
+                        "head_vga_fast": settings.head_vga_fast,
                         "ceiling": settings.fps,
                         "burst_ms": args.burst_ms,
                         "motion": args.motion,
@@ -180,6 +190,13 @@ def run(args, threads, packets):
                         "lag_ms_p50_p95_max": np.round(
                             np.percentile(lag, [50, 95, 100]), 1
                         ).tolist(),
+                        # Use the full input count so dropping frames cannot help the score.
+                        "input_under_10ms_pct": round(
+                            100 * sum(ms < 10 for ms in lag) / total, 2
+                        ),
+                        "input_within_frame_interval_pct": round(
+                            100 * sum(ms <= 1000 / args.fps for ms in lag) / total, 2
+                        ),
                         "cpu_cores": round((time.process_time() - source.cpu) / elapsed, 2),
                     }
                 ),
@@ -206,7 +223,7 @@ if __name__ == "__main__":
         "--ceiling", type=int, choices=range(30, 91), help="Worker sampling ceiling"
     )
     parser.add_argument("--seconds", type=int, default=10)
-    parser.add_argument("--threads", nargs="+", type=int, choices=[1, 2, 3, 4], default=None)
+    parser.add_argument("--threads", nargs="+", type=int, choices=range(1, 9), default=None)
     parser.add_argument(
         "--jobs",
         type=int,
