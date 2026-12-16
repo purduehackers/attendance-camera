@@ -125,9 +125,12 @@ The primary session runs one frame at a time with six ONNX threads.
 When three calls in a row exceed the source frame interval and the last
 frame is over two intervals old, up to four single-threaded calls can
 run concurrently. The worker drains them in order before retrying the
-primary session. After two seconds, eight consecutive calls taking less
-than two intervals and finishing within three intervals of receipt trigger
-an early retry. Otherwise the worker retries after a minute. ByteTrack,
+primary session. After 100 ms it starts checking for recovery. Eight
+consecutive calls taking less than two intervals and finishing within
+three intervals of receipt trigger an early retry. If it switches to
+parallel again within five seconds of the last switch, it waits two
+seconds before checking for recovery. A minute in parallel triggers an
+unconditional retry. ByteTrack,
 counts and SQLite stay on one thread. The worker caps analysis at 90 fps.
 
 The authenticated `/api/status` reports the current `inference_jobs` and

@@ -134,13 +134,36 @@ def test_fallback_requires_slow_calls_and_backlog_at_the_source_rate():
     fallback.observe(1, 0.9, 20, 90)
     assert fallback.active and fallback.switches == 1
     assert fallback.retry_at == 61
-    for _ in range(8):
-        fallback.observe_parallel(2, 1.98, 18, 90)  # Too early to retry.
-        fallback.observe_parallel(4, 3.9, 18, 90)  # Backlog remains.
+    for i in range(1, 9):
+        now = 1 + i / 90
+        fallback.observe_parallel(now, now - 0.02, 18, 90)  # Too early.
     assert fallback.retry_at == 61
-    for _ in range(8):
-        fallback.observe_parallel(5, 4.98, 18, 90)
-    assert fallback.retry_at == 5
+    for i in range(10, 17):
+        now = 1 + i / 90
+        fallback.observe_parallel(now, now - 0.02, 18, 90)
+    fallback.observe_parallel(1.2, 1.1, 18, 90)  # Backlog resets the streak.
+    for i in range(1, 9):
+        assert fallback.retry_at == 61
+        now = 1.2 + i / 90
+        fallback.observe_parallel(now, now - 0.02, 18, 90)
+    assert fallback.retry_at == now
+
+
+def test_fallback_delays_repeated_retries_while_contention_persists():
+    from attendance_camera.inference import InferenceFallback
+
+    fallback = InferenceFallback(None, 4)
+    for start, delay in [(10, 0.1), (11, 2), (14, 2), (21, 0.1)]:
+        fallback.active = False
+        for i in range(3):
+            now = start + i * 0.03
+            fallback.observe(now, now - 0.06, 30, 90)
+        assert fallback.active
+        assert fallback.probe_after == pytest.approx(now + delay)
+        for i in range(10):
+            t = now + delay + i / 90
+            fallback.observe_parallel(t, t - 0.03, 28, 90)
+        assert fallback.retry_at == now + 60
 
 
 def test_fallback_drains_in_order_before_returning_to_inline(monkeypatch):

@@ -287,3 +287,23 @@ def test_vga_pixel_gather_matches_bilinear_tensor_exactly():
         expected = np.ascontiguousarray(canvas[:, :, ::-1].transpose(2, 0, 1)[None], dtype=np.float32)
         expected /= 255
         model.detect(frame, rotation, image_scale=1)
+
+
+def test_single_head_nms_matches_supervision():
+    from attendance_camera.vision import suppress_heads
+
+    # A cluster, tied winners, a second person, and the two IoU boundaries.
+    for boxes, scores in [
+        ([[0, 0, 20, 10], [1, 0, 20, 10], [1, 0, 19, 10]], [.3, .9, .7]),
+        ([[0, 0, 20, 10], [1, 0, 20, 10]], [.9, .9]),
+        ([[0, 0, 20, 10], [30, 0, 40, 10], [1, 0, 19, 10]], [.6, .9, .5]),
+        ([[0, 0, 20, 10], [0, 0, 8, 10]], [.8, .6]),
+        ([[0, 0, 20, 10], [0, 0, 9, 10]], [.8, .6]),
+    ]:
+        d = sv.Detections(xyxy=np.array(boxes, np.float32), confidence=np.array(scores, np.float32),
+                          class_id=np.zeros(len(scores), dtype=int))
+        for threshold in (0.4, 0.45):
+            expected = d.with_nms(threshold=threshold)
+            actual = suppress_heads(d, threshold)
+            for key in ("xyxy", "confidence", "class_id"):
+                assert np.array_equal(getattr(actual, key), getattr(expected, key))

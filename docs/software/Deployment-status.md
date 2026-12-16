@@ -31,7 +31,21 @@ was already flagged for reconciliation and still needs a headcount.
 
 ## Worker rollback
 
-The server still uses the earlier directory layout. The December 15 evening
+The December 15 late-evening deployment uses the sparse FP32 graph and
+checks for recovery sooner after a brief CPU stall. Both inference modes
+matched the previous detector on 763 frames. The installed model is
+`local/models/v8n-head-sparse.onnx`. See the [replay results](Head-detection.md#quiet-server-replays).
+
+The server still uses the earlier directory layout. To undo this update,
+stop `attendance-server` and restore `src/attendance_camera/inference.py`,
+`src/attendance_camera/vision.py` and `local/server.toml` from
+`local/head-backups/20261216T034731Z-pre-sparse/` on phack.sh.
+Start the worker again. This selects the preserved `v8n-head-gated.onnx`.
+Keep the current SQLite database and environment.
+
+### Previous adaptive deployment
+
+The December 15 evening
 backup is `local/head-backups/20261215T234151Z-pre-adaptive/` on phack.sh.
 To roll back, stop `attendance-server`, copy the four files under
 `src/attendance_camera/` and `local/server.toml` from that directory to

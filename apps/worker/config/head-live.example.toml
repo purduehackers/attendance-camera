@@ -3,7 +3,7 @@ host = "127.0.0.1"
 port = 8000
 database = "local/attendance.sqlite3"
 detector = "head"
-# phack.sh uses v8n-head-gated.onnx after the checks in docs/software/Head-detection.md.
+# phack.sh uses v8n-head-sparse.onnx after the checks in docs/software/Head-detection.md.
 model_path = "local/models/v8n-head-dynamic.onnx"
 head_input_size = 224
 head_input_height = 128

@@ -124,6 +124,7 @@ def run(args, threads, packets):
     total = args.seconds * args.fps
     source = PacedSource(packets, args.fps, total, args.burst_ms / 1000)
     times, lag, completed, pts = [], [], [], []
+    parallel_frames = 0
     results = hashlib.sha256()
     with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
         stack.enter_context(patch("attendance_camera.capture.av.open", return_value=source))
@@ -134,11 +135,14 @@ def run(args, threads, packets):
         original = runtime.process
 
         def process(*values):
+            nonlocal parallel_frames
             original(*values)
             completed.append(time.monotonic() - source.start)
             pts.append(values[5])
             times.append(runtime.inference_ms)
             lag.append(1000 * (time.monotonic() - source.start - values[5]))
+            if runtime.fallback and runtime.fallback.active:
+                parallel_frames += 1
             # Exclude wall time and JPEG metadata. Compare identical replays
             # on this host, including the centers supplied to the counter.
             results.update(json.dumps([values[0], *values[4:]], allow_nan=False).encode())
@@ -170,6 +174,8 @@ def run(args, threads, packets):
             elapsed = time.monotonic() - source.start
             assert runtime.capture.sequence == total == len(times) + runtime.skipped
             assert all(b > a for a, b in zip(pts, pts[1:])), "out-of-order tracking"
+            under_10 = sum(ms < 10 for ms in lag)
+            cpu_cores = (time.process_time() - source.cpu) / elapsed
             print(
                 json.dumps(
                     {
@@ -180,6 +186,8 @@ def run(args, threads, packets):
                         "jobs": settings.inference_jobs,
                         "fallback_jobs": settings.inference_fallback_jobs,
                         "fallback_switches": runtime.fallback.switches if runtime.fallback else 0,
+                        "fallback_active_frames": parallel_frames,
+                        "packets_sha256": hashlib.sha256(b"".join(packets)).hexdigest(),
                         "results_sha256": results.hexdigest(),
                         "head_vga_fast": settings.head_vga_fast,
                         "ceiling": settings.fps,
@@ -196,19 +204,19 @@ def run(args, threads, packets):
                         "jpeg": seen,
                         "seconds": round(elapsed, 2),
                         "worker_step_ms_p50_p95": np.round(
-                            np.percentile(times, [50, 95]), 1
+                            np.percentile(times, [50, 95]), 3
                         ).tolist(),
                         "lag_ms_p50_p95_max": np.round(
-                            np.percentile(lag, [50, 95, 100]), 1
+                            np.percentile(lag, [50, 95, 100]), 3
                         ).tolist(),
+                        "lag_ms_p99": round(float(np.percentile(lag, 99)), 3),
                         # Use the full input count so dropping frames cannot help the score.
-                        "input_under_10ms_pct": round(
-                            100 * sum(ms < 10 for ms in lag) / total, 2
-                        ),
+                        "input_under_10ms": under_10,
+                        "input_under_10ms_pct": round(100 * under_10 / total, 2),
                         "input_within_frame_interval_pct": round(
                             100 * sum(ms <= 1000 / args.fps for ms in lag) / total, 2
                         ),
-                        "cpu_cores": round((time.process_time() - source.cpu) / elapsed, 2),
+                        "cpu_cores": round(cpu_cores, 2),
                     }
                 ),
                 flush=True,

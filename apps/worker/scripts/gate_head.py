@@ -17,7 +17,88 @@ GRAPH_SHA256 = "b927803dce6e3b4064e8dbe2a1fab36e612f2489599519a65f6bbe3a941f985b
 FLOOR = 0.15
 
 
-def gate_head(source: Path, output: Path):
+def sparse_decode(model):
+    """Decode only eligible anchors, keeping all scores in the original layout."""
+    score = model.graph.node[-1].input[1]
+    gate = next(n for n in model.graph.node if n.name == "decode")
+    graph = next(a.g for a in gate.attribute if a.name == "else_branch")
+    old = list(graph.node)
+
+    def index(name):
+        return next(
+            i for i, n in enumerate(old) if n.output[0] == "/model.22/" + name + "_output_0"
+        )
+
+    # The input graph is checked by digest. Keep the three scale gates
+    # and concatenate their regression logits in original anchor order.
+    logits = old[index("Concat_3")]
+    nodes = old[: index("Concat_3") + 1]
+
+    def const(name, value, dtype=T.INT64):
+        shape, values = ([len(value)], value) if isinstance(value, list) else ([], [value])
+        graph.initializer.append(h.make_tensor(name, dtype, shape, values))
+        return name
+
+    def op(kind, out, *args, **kwargs):
+        nodes.append(h.make_node(kind, list(args), [out], **kwargs))
+        return out
+
+    # Distribution Focal Loss decodes each anchor separately. Retaining
+    # the union across the batch preserves batch shape and every candidate.
+    best = op("ReduceMax", "per_anchor", score, axes=[0, 1], keepdims=0)
+    keep = op("GreaterOrEqual", "keep", best, const("min_score", FLOOR, T.FLOAT))
+    keys = op("NonZero", "keys", keep)
+    idx = op("Squeeze", "indices", keys, const("axis0", [0]))
+    taken = op("Gather", "selected_logits", logits.output[0], idx, axis=2)
+    dfl = old[index("dfl/Reshape") : index("dfl/conv/Conv") + 1]
+    dfl[0].input[0] = taken
+    dfl[0].input[1] = const("dist_shape", [0, 4, 16, -1])
+    nodes.extend(dfl)
+    distances = op("Reshape", "distances", dfl[-1].output[0], const("box_shape", [0, 4, -1]))
+    nodes.append(
+        h.make_node(
+            "Split", [distances], [old[index(x)].output[0] for x in ("Slice", "Slice_1")], axis=1
+        )
+    )
+
+    # Feature map dimensions halve twice. That gives 16:4:1 anchor
+    # counts for strides 8, 16 and 32. Recover each retained integer
+    # grid position from its row-major index, then add half a cell.
+    shape = op("Shape", "score_shape", score)
+    count = op("Gather", "count", shape, const("axis2", 2))
+    unit = op("Div", "unit", count, const("parts", 21))
+    p4 = op("Mul", "p4_start", unit, const("sixteen", 16))
+    p5 = op("Mul", "p5_start", unit, const("twenty", 20))
+    first = op("Less", "first", idx, p4)
+    mid = op("Less", "mid", idx, p5)
+    start = op("Where", "start", first, const("zero", 0), op("Where", "tail_start", mid, p4, p5))
+    tail_step = op("Where", "tail_step", mid, "sixteen", const("thirty_two", 32))
+    step = op("Where", "step", first, const("eight", 8), tail_step)
+    feature = next(n.output[0] for n in nodes if n.name == "scale0")
+    width = op("Gather", "width", op("Shape", "first_shape", feature), const("axis3", 3))
+    cols = op("Div", "cols", op("Mul", "pixels", width, "eight"), step)
+    rel = op("Sub", "relative", idx, start)
+    x = op("Mod", "x", rel, cols)
+    y = op("Div", "y", rel, cols)
+    xy = op("Cast", "xy", op("Concat", "coords", x, y, axis=0), to=T.FLOAT)
+    centers = op("Add", "centers", xy, const("half", 0.5, T.FLOAT))
+    op("Reshape", old[index("Unsqueeze_15")].output[0], centers, const("center_shape", [1, 2, -1]))
+    boxes = old[index("Sub") :]
+    boxes[-1].input[1] = op("Cast", "strides", step, to=T.FLOAT)
+    boxes[-1].output[0] = "selected_boxes"
+    nodes.extend(boxes)
+
+    # Restore the original output tensor. Only the below-floor XYWH
+    # slots are unspecified, just as in the existing gated model.
+    dims = op("Mul", "full_dims", shape, const("channels", [1, 4, 1]))
+    zeros = op("ConstantOfShape", "zero_boxes", dims)
+    expanded = op("Expand", "expanded", idx, op("Shape", "selected_shape", "selected_boxes"))
+    op("ScatterElements", graph.output[0].name, zeros, expanded, "selected_boxes", axis=2)
+    del graph.node[:]
+    graph.node.extend(nodes)
+
+
+def gate_head(source: Path, output: Path, *, sparse=False):
     model = onnx.load_from_string(source.read_bytes())
     graph = model.graph
     if [(op.domain, op.version) for op in model.opset_import] != [("", 17)] or sha256(
@@ -91,6 +172,8 @@ def gate_head(source: Path, output: Path):
     del graph.initializer[:]
     graph.initializer.extend(weights.values())
     model.metadata_props.add(key="min_detection_threshold", value=str(FLOOR))
+    if sparse:
+        sparse_decode(model)
     onnx.checker.check_model(model)
     data = model.SerializeToString()
     with output.open("xb") as f:
@@ -102,5 +185,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--sparse",
+        action="store_true",
+        help="Skip distance decoding for anchors below the confidence floor",
+    )
     args = parser.parse_args()
-    gate_head(args.source, args.output)
+    gate_head(args.source, args.output, sparse=args.sparse)

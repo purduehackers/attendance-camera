@@ -112,28 +112,73 @@ scale, a maximum class logit below −2 means every probability is below
 0.12. The worker accepts thresholds of 0.15 or higher. That scale can
 skip box regression. A frame with no score at or above 0.15 skips box
 decoding too. Coordinates below 0.15 are unspecified in this export.
-The live threshold stays at 0.30. There is no change to precision, weights,
-image geometry, size filtering, NMS or tracking.
+The sparse export gathers only locations with a score of at least 0.15
+in any batch member, decodes their box distances and scatters the results
+back in the original order. It preserves every score. The live threshold
+stays at 0.30. The weights, precision, framing and tracking stay the same.
+
+The worker also checks whether the area shared by all candidate boxes
+exceeds half the area of their enclosing rectangle. If so, every pair
+exceeds the suppression threshold and a unique top score wins. Ties,
+separate heads and ambiguous overlaps use the normal Supervision NMS path.
 
 Build once on a development machine with the pinned source available.
 The script refuses to overwrite files. With the source above and ONNX
 1.23.2, the SHA-256 of the deployed file is
-`8244bdf2ca6fb9cc65aae89e16e11cd38c4108ac986b8194fdc363f6acc9d83d`.
+`480133e114a965f05082bf535bb82bee711a2520c09f49064a1e55b75455f448`.
 
 ```sh
-uv run --no-project --with onnx==1.23.2 python apps/worker/scripts/gate_head.py \
-  local/models/v8n-head-dynamic.onnx local/models/v8n-head-gated.onnx
-sed 's/v8n-head-dynamic.onnx/v8n-head-gated.onnx/' \
-  apps/worker/config/head-live.example.toml > local/test-gated.toml
+uv run --no-project --with onnx==1.23.2 python apps/worker/scripts/gate_head.py --sparse \
+  local/models/v8n-head-dynamic.onnx local/models/v8n-head-sparse.onnx
+uv run --with onnx==1.23.2 python apps/worker/scripts/verify_head_export.py \
+  local/models/v8n-head-dynamic.onnx local/models/v8n-head-sparse.onnx
+sed 's/v8n-head-dynamic.onnx/v8n-head-sparse.onnx/' \
+  apps/worker/config/head-live.example.toml > local/test-sparse.toml
 uv run python apps/worker/scripts/benchmark_quality.py local/head-evaluation/frames \
-  --annotations local/head-evaluation/annotations.json --config local/test-gated.toml \
+  --annotations local/head-evaluation/annotations.json --config local/test-sparse.toml \
   --baseline apps/worker/config/head-live.example.toml --require-identical
 ```
 
 Check each target host and thread count on identical inputs. After verifying
 the export, change only `model_path` in the private worker configuration to
-`local/models/v8n-head-gated.onnx`. Preserve the original model for rollback.
-The worker needs no ONNX export dependencies.
+`local/models/v8n-head-sparse.onnx`. Preserve the original model for rollback.
+The worker needs no ONNX export dependencies. Omit `--sparse` to rebuild
+the preceding `v8n-head-gated.onnx` version.
+
+### Quiet server replays
+
+On December 15 we alternated the preceding worker and the new worker on
+phack.sh. Each run used 6,750 identical H.264 inputs at 640×480 and 90 fps,
+the service's CPU affinity, an active JPEG viewer and a temporary database.
+Delay starts at scheduled packet delivery and includes decoding, queueing,
+detection, tracking and counting. The Pi and browser were outside this test.
+
+| Worker, 75 seconds each | Median | p95 | Inputs under 10 ms | Switches to parallel |
+| --- | ---: | ---: | ---: | ---: |
+| Previous | 7.420 ms | 17.457 ms | 90.43% | 3 |
+| Sparse, staged | 6.740 ms | 8.124 ms | 99.02% | 2 |
+| Previous | 7.355 ms | 9.453 ms | 95.63% | 2 |
+| Sparse, installed | 6.735 ms | 8.183 ms | 98.93% | 2 |
+
+The four runs had identical input and result hashes and zero skipped
+frames. Across 13,500 inputs per version, 93.03% finished in under 10 ms
+before the update and 98.98% after. This percentage varies with host
+load. In two earlier quiet runs the previous worker achieved 96.49% and
+96.30%. The installed worker's p99 was 10.468 ms and the maximum was
+84.197 ms. It used 2.86 CPU cores on average.
+
+The previous worker spent at least two seconds in parallel even after a
+brief slowdown. The updated worker spent 41 and 44 frames in parallel
+across two switches per run. The staged worker kept all 2,160
+frames in a separate 24-second test with a 450 ms delivery stall. Its last
+second returned to 6.8 ms median. The 1080p30 replay processed all 360 frames
+at 14.255 ms median and 16.835 ms p95.
+
+With one and six threads, the sparse export reproduced all raw scores and
+1,948 eligible boxes on 360 server inputs. The worker matched the previous
+boxes, scores, tracking centers and counts on the 763-frame suite below.
+This checks equivalence on the test set. Accuracy on new footage remains
+unmeasured.
 
 ### Shared server load
 
@@ -155,10 +200,8 @@ The CPU affinity and half-second capture buffer stayed the same.
 The installed worker analyzed 89.95 fps including the final 32.8 ms drain.
 Median detection plus tracking took 35.4 ms. The slowest server delay was
 148.9 ms. The viewer received 5,609 previews while counting kept every
-frame. No frame finished within 10 ms during this run. The quieter host
-measurements below predate the change. A new quiet-host comparison is
-still needed. All tests used an isolated worker and temporary database
-with the Pi offline.
+frame. No frame finished within 10 ms during this run. All tests used
+an isolated worker and temporary database with the Pi offline.
 
 With four fixed jobs, two nine-second runs of the original model had
 median delays of 51.8 and 52.4 ms. The optimized graph gave 44.1 and
@@ -300,20 +343,24 @@ with `taskset -c 0,2,4,6,8,10 bash` after verifying the socket layout.
 Compare the median and p95 delay alongside `input_under_10ms_pct` and
 `input_within_frame_interval_pct`. Both percentages use every input frame
 as the denominator, including any skipped frames. The second uses the
-source frame interval, which is 11.1 ms at 90 fps.
+source frame interval, which is 11.1 ms at 90 fps. Compare
+`packets_sha256` and `results_sha256` across runs of the same duration
+to check the input bytes and the outputs supplied to the counter.
+Use the sparse profile created above or the installed `local/server.toml`.
 
 ```sh
 benchmark_attendance_vga() {
   OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 uv run python apps/worker/scripts/benchmark_pipeline.py \
     local/head-evaluation/frames --width 640 --height 480 --fps 90 --motion "$@"
 }
-benchmark_attendance_vga --seconds 60
-benchmark_attendance_vga --seconds 25 --burst-ms 450
-benchmark_attendance_vga --jobs 1 --threads 4 5 6 --seconds 15
+benchmark_attendance_vga --config local/test-sparse.toml --seconds 75
+benchmark_attendance_vga --config local/test-sparse.toml --seconds 24 --burst-ms 450
+benchmark_attendance_vga --config local/test-sparse.toml --jobs 1 --threads 4 5 6 --seconds 15
 
 # Optional comparison against a saved pre-tuning profile on identical packets.
 uv run python apps/worker/scripts/benchmark_quality.py local/head-evaluation/frames \
-  --annotations local/head-evaluation/annotations.json --baseline local/previous.toml
+  --annotations local/head-evaluation/annotations.json --config local/test-sparse.toml \
+  --baseline local/previous.toml --require-identical
 ```
 
 The Pi stayed offline. The [camera vendor's mode table](https://www.waveshare.com/wiki/RPi_Camera_%28G%29)

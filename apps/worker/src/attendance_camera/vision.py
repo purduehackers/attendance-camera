@@ -181,6 +181,23 @@ class HeadModel:
                              class_id=np.zeros(int(good.sum()), dtype=int))
 
 
+def suppress_heads(detected, threshold):
+    """NMS for multiple boxes of the same head class at IoU 0.40 or 0.45."""
+    # Every pair covers the common intersection and fits inside the envelope.
+    # If that lower bound exceeds 0.5, only the best box can survive NMS.
+    boxes = detected.xyxy.astype(np.float64)
+    lo, hi = boxes.min(axis=0), boxes.max(axis=0)
+    w, h = lo[2:] - hi[:2]
+    width, height = hi[2:] - lo[:2]
+    if threshold <= 0.45 and w > 0 and h > 0 and w * h > 0.5 * width * height:
+        scores = detected.confidence
+        best = scores.argmax()
+        if np.count_nonzero(scores == scores[best]) == 1:
+            return detected[best:best + 1]
+    # Keep Supervision's exact tie-breaking, boundary handling and ordering.
+    return detected.with_nms(threshold=threshold)
+
+
 class HeadDetector:
     """One pass for live inference, or the original three-view ensemble.
 
@@ -218,7 +235,7 @@ class HeadDetector:
             detected = detected[keep]
         if len(detected) < 2:
             return detected
-        return detected.with_nms(threshold=0.40 if s.detector == "head" else 0.45)
+        return suppress_heads(detected, 0.40 if s.detector == "head" else 0.45)
 
 
 def make_detector(settings):

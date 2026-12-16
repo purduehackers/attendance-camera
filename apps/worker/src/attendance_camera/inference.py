@@ -23,6 +23,7 @@ class InferenceFallback:
         self.fast = 0
         self.retry_at = 0.0
         self.probe_after = 0.0
+        self.last_switch = -float("inf")
         self.switches = 0
 
     def observe(self, now, received, duration_ms, fps):
@@ -33,7 +34,11 @@ class InferenceFallback:
         if self.slow >= 3 and now - received > 2 * interval:
             self.active = True
             self.switches += 1
-            self.probe_after = now + 2
+            # A brief scheduling stall can leave a healthy machine spending
+            # two seconds on slower single-threaded calls. Check for recovery
+            # early, but keep the old dwell time if switches recur.
+            self.probe_after = now + (2 if now - self.last_switch < 5 else 0.1)
+            self.last_switch = now
             self.retry_at = now + 60
             self.slow = 0
             self.fast = 0
