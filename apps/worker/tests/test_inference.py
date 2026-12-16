@@ -134,36 +134,53 @@ def test_fallback_requires_slow_calls_and_backlog_at_the_source_rate():
     fallback.observe(1, 0.9, 20, 90)
     assert fallback.active and fallback.switches == 1
     assert fallback.retry_at == 61
-    for i in range(1, 9):
-        now = 1 + i / 90
-        fallback.observe_parallel(now, now - 0.02, 18, 90)  # Too early.
+    fallback.observe_parallel(1.02, 1.0, 18, 90)
+    fallback.observe_parallel(1.04, 1.0, 18, 90)  # Backlog resets the streak.
+    fallback.observe_parallel(1.05, 1.03, 18, 90)
+    fallback.observe_parallel(1.06, 1.03, 28, 90)  # Slow inference resets it too.
+    fallback.observe_parallel(1.07, 1.05, 18, 90)
     assert fallback.retry_at == 61
-    for i in range(10, 17):
-        now = 1 + i / 90
-        fallback.observe_parallel(now, now - 0.02, 18, 90)
-    fallback.observe_parallel(1.2, 1.1, 18, 90)  # Backlog resets the streak.
-    for i in range(1, 9):
-        assert fallback.retry_at == 61
-        now = 1.2 + i / 90
-        fallback.observe_parallel(now, now - 0.02, 18, 90)
-    assert fallback.retry_at == now
+    fallback.observe_parallel(1.08, 1.06, 18, 90)
+    assert fallback.retry_at == 1.08
 
 
-def test_fallback_delays_repeated_retries_while_contention_persists():
+def test_fallback_delays_only_failed_retries():
     from attendance_camera.inference import InferenceFallback
 
     fallback = InferenceFallback(None, 4)
-    for start, delay in [(10, 0.1), (11, 2), (14, 2), (21, 0.1)]:
+
+    def stall(start):
         fallback.active = False
         for i in range(3):
             now = start + i * 0.03
             fallback.observe(now, now - 0.06, 30, 90)
         assert fallback.active
-        assert fallback.probe_after == pytest.approx(now + delay)
-        for i in range(10):
-            t = now + delay + i / 90
-            fallback.observe_parallel(t, t - 0.03, 28, 90)
-        assert fallback.retry_at == now + 60
+        return now
+
+    t = stall(10)
+    # Sustained load keeps the worker in parallel until a minute passes.
+    for i in range(100):
+        now = t + 1 + i / 90
+        fallback.observe_parallel(now, now - 0.03, 28, 90)
+    assert fallback.retry_at == t + 60
+    # Even a forced retry can fail. Repeated failures back off to two
+    # seconds, but a single relapse costs at most 100 ms of cooldown.
+    for delay in (0.1, 0.2, 0.4, 0.8, 1.6, 2, 2):
+        t = stall(fallback.retry_at + 0.1)
+        assert fallback.probe_after == pytest.approx(t + delay)
+        for dt in (0.02, delay - 0.01, delay + 0.01):
+            fallback.observe_parallel(t + dt, t + dt - 0.02, 18, 90)
+            assert fallback.retry_at == t + 60
+        fallback.observe_parallel(t + delay + 0.03, t + delay + 0.01, 18, 90)
+        assert fallback.retry_at == t + delay + 0.03
+    # A separate stall after a second of healthy service recovers immediately.
+    t = stall(fallback.retry_at + 1)
+    assert fallback.probe_after == t
+    fallback.observe_parallel(t + 0.02, t, 18, 90)
+    fallback.observe_parallel(t + 0.04, t + 0.02, 18, 90)
+    assert fallback.retry_at == t + 0.04
+    t = stall(fallback.retry_at + 0.1)
+    assert fallback.probe_after == pytest.approx(t + 0.1)
 
 
 def test_fallback_drains_in_order_before_returning_to_inline(monkeypatch):

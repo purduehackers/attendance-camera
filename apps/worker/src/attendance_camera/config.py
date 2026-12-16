@@ -54,6 +54,7 @@ class Settings(BaseModel):
     confidence: float = Field(0.4, ge=0.15, le=0.9)
     inference_jobs: int = Field(1, ge=1, le=6)
     inference_threads: int = Field(3, ge=1, le=32)
+    inference_pin_threads: bool = False
     inference_fallback_jobs: Literal[0, 2, 3, 4, 5, 6] = 0
     calibration: Calibration = Field(default_factory=Calibration)
 

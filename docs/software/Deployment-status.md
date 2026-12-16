@@ -31,6 +31,20 @@ was already flagged for reconciliation and still needs a headcount.
 
 ## Worker rollback
 
+The latest December 15 update pins each primary ONNX thread to one
+physical core and speeds up recovery after CPU bursts. The model,
+calibration and counting rules are unchanged. See the
+[per-frame traces and replays](Head-detection.md#slow-frames-on-the-shared-server).
+To disable only pinning, set `inference_pin_threads = false` in the
+private worker configuration and restart `attendance-server`.
+
+To undo both scheduling changes, stop `attendance-server`. Restore
+`src/attendance_camera/{config,inference,vision}.py` and `local/server.toml`
+from `local/head-backups/20261216T042800Z-pre-recovery/` on phack.sh.
+Start the worker again. Keep the current SQLite database and environment.
+
+### Previous sparse model deployment
+
 The December 15 late-evening deployment uses the sparse FP32 graph and
 checks for recovery sooner after a brief CPU stall. Both inference modes
 matched the previous detector on 763 frames. The installed model is

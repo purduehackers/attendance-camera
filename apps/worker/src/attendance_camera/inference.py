@@ -23,7 +23,7 @@ class InferenceFallback:
         self.fast = 0
         self.retry_at = 0.0
         self.probe_after = 0.0
-        self.last_switch = -float("inf")
+        self.cooldown = 0.0
         self.switches = 0
 
     def observe(self, now, received, duration_ms, fps):
@@ -33,12 +33,14 @@ class InferenceFallback:
         self.slow = self.slow + 1 if duration_ms > 1000 * interval else 0
         if self.slow >= 3 and now - received > 2 * interval:
             self.active = True
+            # Two nearby stalls need not mean lasting contention. Back off
+            # only after a failed retry, up to the old two-second limit.
+            if self.switches and now - self.retry_at < 0.5:
+                self.cooldown = min(2.0, max(0.1, 2 * self.cooldown))
+            else:
+                self.cooldown = 0.0
+            self.probe_after = now + self.cooldown
             self.switches += 1
-            # A brief scheduling stall can leave a healthy machine spending
-            # two seconds on slower single-threaded calls. Check for recovery
-            # early, but keep the old dwell time if switches recur.
-            self.probe_after = now + (2 if now - self.last_switch < 5 else 0.1)
-            self.last_switch = now
             self.retry_at = now + 60
             self.slow = 0
             self.fast = 0
@@ -48,7 +50,7 @@ class InferenceFallback:
         # leaves ample capacity. Retry sooner once the queue has also cleared.
         if now >= self.probe_after and now - received < 3 / fps and duration_ms < 2000 / fps:
             self.fast += 1
-            if self.fast >= 8:
+            if self.fast >= 2:
                 self.retry_at = now
         else:
             self.fast = 0

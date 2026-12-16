@@ -6,6 +6,7 @@ HTTP listener or real attendance session. This tests throughput, not accuracy.
 
 import argparse
 from contextlib import ExitStack
+import csv
 from fractions import Fraction
 import hashlib
 import json
@@ -20,6 +21,7 @@ import av
 import cv2
 import numpy as np
 
+from attendance_camera import inference
 from attendance_camera.config import load_settings
 from attendance_camera.runtime import Runtime
 from attendance_camera.store import Store
@@ -96,6 +98,7 @@ class PacedSource:
         decoder.thread_type = "SLICE"
         decoder.thread_count = 2
         self.cpu = time.process_time()
+        self.epoch = time.time()
         self.start = time.monotonic()
         for index in range(self.total):
             if self.stop.is_set():
@@ -110,6 +113,48 @@ class PacedSource:
             yield from decoder.decode(packet)
         yield from decoder.decode(None)
         self.stop.wait(10)
+
+
+class TimingTrace:
+    """Record timings in memory, without retaining frames or writing during the run."""
+
+    def __init__(self, runtime, source):
+        self.runtime = runtime
+        self.source = source
+        self.detect = inference._detect
+        self.pending = {}
+        self.rows = []
+
+    def timed_detect(self, detector, image):
+        start = time.monotonic()
+        cpu = time.thread_time()
+        result = self.detect(detector, image)
+        end = time.monotonic()
+        fallback = self.runtime.fallback
+        # The call triggering a switch still ran inline. Identify the actual
+        # detector here, before the consumer updates the schedule.
+        mode = "fallback" if fallback and detector is fallback.detector else "primary"
+        self.pending[id(image)] = start, end, time.thread_time() - cpu, mode
+        return result
+
+    def record(self, image, received, pts, lag):
+        start, end, cpu, mode = self.pending.pop(id(image))
+        due = self.source.start + pts
+        self.rows.append((
+            round(pts * self.source.fps), round(self.source.epoch + pts, 6), mode,
+            round(1000 * (received - due), 3), round(1000 * (start - received), 3),
+            round(1000 * (end - start), 3), round(lag - 1000 * (end - due), 3),
+            round(1000 * cpu, 3), round(lag, 3), int(lag >= 10),
+        ))
+
+    def write(self, file):
+        output = csv.writer(file)
+        output.writerow((
+            "input_index", "due_unix_s", "mode", "delivery_decode_ms", "convert_queue_ms",
+            "detector_ms", "ordered_result_tracking_count_ms", "caller_cpu_ms",
+            "lag_ms", "missed_10ms",
+        ))
+        output.writerows(self.rows)
 
 
 def run(args, threads, packets):
@@ -133,19 +178,28 @@ def run(args, threads, packets):
         runtime.update_calibration(settings.calibration)
         store.start(1)
         original = runtime.process
+        trace = None
+        if args.trace:
+            trace = TimingTrace(runtime, source)
+            trace_file = stack.enter_context(args.trace.open("x", newline=""))
+            stack.enter_context(patch.object(inference, "_detect", trace.timed_detect))
 
         def process(*values):
             nonlocal parallel_frames
             original(*values)
             completed.append(time.monotonic() - source.start)
             pts.append(values[5])
-            times.append(runtime.inference_ms)
             lag.append(1000 * (time.monotonic() - source.start - values[5]))
+            if trace:
+                trace.record(values[1], values[2], values[5], lag[-1])
             if runtime.fallback and runtime.fallback.active:
                 parallel_frames += 1
             # Exclude wall time and JPEG metadata. Compare identical replays
             # on this host, including the centers supplied to the counter.
             results.update(json.dumps([values[0], *values[4:]], allow_nan=False).encode())
+            # The main thread uses this length to decide when it can read
+            # the trace and digest, including runs without a preview.
+            times.append(runtime.inference_ms)
 
         runtime.process = process
         wall = time.monotonic()
@@ -176,6 +230,8 @@ def run(args, threads, packets):
             assert all(b > a for a, b in zip(pts, pts[1:])), "out-of-order tracking"
             under_10 = sum(ms < 10 for ms in lag)
             cpu_cores = (time.process_time() - source.cpu) / elapsed
+            if trace:
+                trace.write(trace_file)
             print(
                 json.dumps(
                     {
@@ -254,7 +310,10 @@ if __name__ == "__main__":
         "--motion", action="store_true", help="Add panning and noise before H.264 encoding"
     )
     parser.add_argument("--no-viewer", action="store_true")
+    parser.add_argument("--trace", type=Path, help="Write per-frame timings to a new CSV file")
     args = parser.parse_args()
+    if args.trace and args.threads and len(args.threads) > 1:
+        parser.error("--trace needs a single thread configuration per output file")
     files = sorted(args.frames.glob("frame-*.png"))
     if not files or args.seconds < 2 or args.burst_ms < 0:
         parser.error("Expected frame-*.png, at least two seconds and a nonnegative burst.")

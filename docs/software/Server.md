@@ -125,13 +125,14 @@ The primary session runs one frame at a time with six ONNX threads.
 When three calls in a row exceed the source frame interval and the last
 frame is over two intervals old, up to four single-threaded calls can
 run concurrently. The worker drains them in order before retrying the
-primary session. After 100 ms it starts checking for recovery. Eight
-consecutive calls taking less than two intervals and finishing within
-three intervals of receipt trigger an early retry. If it switches to
-parallel again within five seconds of the last switch, it waits two
-seconds before checking for recovery. A minute in parallel triggers an
-unconditional retry. ByteTrack,
-counts and SQLite stay on one thread. The worker caps analysis at 90 fps.
+primary session. Two consecutive calls taking less than two intervals
+and finishing within three intervals of receipt trigger an early retry.
+If the worker switches back to parallel within half a second of a retry,
+it waits 100 ms before checking for recovery. Each successive failed
+retry doubles the wait up to two seconds. After half a second without
+a relapse the next stall has no minimum wait. A minute in parallel
+triggers an unconditional retry. ByteTrack, counts and SQLite stay on
+one thread. The worker caps analysis at 90 fps.
 
 The authenticated `/api/status` reports the current `inference_jobs` and
 `inference_threads`. `inference_fallback_switches` counts transitions into
@@ -148,6 +149,15 @@ the cores. Check `lscpu -p=cpu,core,socket` before reusing the override.
 For this host, copy it to `~/.config/systemd/user/attendance-server.service.d/phack-cpu.conf`,
 reload the user manager and restart the worker during an idle window.
 Leave the override out on other machines until you measure them.
+
+With that Linux CPU mask in place, `inference_pin_threads = true` gives
+each of the six threads a separate CPU for the primary detector. This
+option defaults to false. It applies to a single head detection job
+with multiple threads and exactly as many allowed CPUs as threads. The
+caller restores its original mask after detection, including on errors.
+Parallel calls retain access to all six CPUs. Verify the topology before
+enabling pinning. A mask of the correct size could still include two
+hardware threads on the same physical core.
 
 A 46-frame buffer absorbs short bursts with the oldest frames dropped on
 overflow. Preview encoding runs outside the counting lock. Check `captured_frames`,

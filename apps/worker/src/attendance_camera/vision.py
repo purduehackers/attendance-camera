@@ -4,6 +4,7 @@ Tensor conventions follow Megvii's Apache-2.0 YOLOX ONNX deployment documentatio
 See docs/software/Server.md for model provenance and the overhead-view limitations.
 """
 
+import os
 from pathlib import Path
 
 import cv2
@@ -108,10 +109,16 @@ class HeadModel:
     """
 
     def __init__(self, model: Path, threads: int = 3, input_size: int = 640,
-                 input_height: int | None = None, *, fast_vga: bool = False):
+                 input_height: int | None = None, *, fast_vga: bool = False, cpus: tuple[int, ...] = ()):
         options = ort.SessionOptions()
         options.intra_op_num_threads = threads
         options.inter_op_num_threads = 1
+        if cpus:
+            # ORT numbers CPUs from one. The caller takes the first CPU
+            # and the remaining threads each get a separate one.
+            options.add_session_config_entry(
+                "session.intra_op_thread_affinities", ";".join(str(c + 1) for c in cpus[1:])
+            )
         # Briefly spin between operators, then yield idle cores between frames.
         options.add_session_config_entry("session.intra_op.spin_duration_us", "50")
         self.session = ort.InferenceSession(str(model), options, providers=["CPUExecutionProvider"])
@@ -205,10 +212,20 @@ class HeadDetector:
     reflections/screens. Validate them again if the camera moves.
     """
 
+    cpus = ()
+
     def __init__(self, settings):
+        # Opt in only on a verified Linux mask with one CPU per physical
+        # core. Leave the single-thread parallel session free to migrate.
+        if (settings.inference_pin_threads and settings.detector == "head"
+                and settings.inference_jobs == 1 and settings.inference_threads > 1
+                and hasattr(os, "sched_getaffinity")):
+            allowed = sorted(os.sched_getaffinity(0))
+            if len(allowed) == settings.inference_threads:
+                self.cpus = tuple(allowed)
         self.primary = HeadModel(settings.model_path, settings.inference_threads,
                                  settings.head_input_size, settings.head_input_height,
-                                 fast_vga=settings.head_vga_fast)
+                                 fast_vga=settings.head_vga_fast, cpus=self.cpus)
         self.secondary = None
         if settings.detector == "head_ensemble":
             self.secondary = HeadModel(settings.head_secondary_model_path,
@@ -217,6 +234,17 @@ class HeadDetector:
         self.settings = settings
 
     def detect(self, frame):
+        if not self.cpus:
+            return self._detect(frame)
+        # Restore the mask before capture or the fallback pool can start
+        # new threads inheriting just the caller's CPU.
+        os.sched_setaffinity(0, {self.cpus[0]})
+        try:
+            return self._detect(frame)
+        finally:
+            os.sched_setaffinity(0, self.cpus)
+
+    def _detect(self, frame):
         s = self.settings
         detected = self.primary.detect(frame, 0, s.head_image_scale, s.confidence)
         if self.secondary is not None:

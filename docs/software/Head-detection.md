@@ -180,6 +180,67 @@ boxes, scores, tracking centers and counts on the 763-frame suite below.
 This checks equivalence on the test set. Accuracy on new footage remains
 unmeasured.
 
+### Slow frames on the shared server
+
+Use `--trace local/replay.csv` with a single replay configuration and a
+new filename. The benchmark keeps timings in memory and writes one row
+per processed frame at the end. The CSV has no camera images. Check
+`skipped` in the JSON as well. A skipped input still counts against the
+percentage under 10 ms.
+
+Each row records the scheduled packet time, delivery and decode, conversion
+and queueing, the model call, and the remaining time through ordered tracking
+and counting. The final stage includes any wait for earlier results.
+`caller_cpu_ms` covers just the calling thread. The other ONNX threads
+also consume CPU. Use the CSV's `mode` for the detector that ran on each
+frame. The JSON's `fallback_active_frames` measures state after each result
+and includes the primary call that triggered a switch.
+
+In a 65-second 90 fps replay with switching disabled, 117 of 5,850 inputs
+took at least 10 ms. Queueing accounted for the largest increase on 89,
+detection on 27 and a late wake-up on one. Of those 117, 97 were due
+during or near five short CPU bursts from another service. Its peak demand
+reached 18–22 logical CPUs on a 24-CPU host. To correlate traces with
+host load we sampled service CPU counters about every 20 ms, grouped
+samples above five CPUs within 60 ms of each other, and included the
+15 ms before and 180 ms after each burst to cover sampling and recovery.
+These windows help diagnose interference. Every input stays in the score.
+
+The previous schedule could extend an isolated stall by two seconds
+after two nearby slowdowns. In one trace, all 190 calls during that
+parallel interval missed 10 ms. The [recovery policy](Server.md#models-and-performance)
+now increases the wait only after a failed retry. It preserves the
+ordered queue, detector, thresholds, tracking and counting.
+
+We also tested [pinning each primary thread](Server.md#models-and-performance)
+to a distinct physical core. These 75-second tests used the sparse FP32
+model, 640×480 input at 90 fps, motion and a JPEG viewer. CPU load varied.
+
+| Schedule | CPU bursts | Median | p99 | Late inputs | Under 10 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Previous | 3 | 6.775 ms | 14.056 ms | 96 | 98.58% |
+| Faster recovery | 5 | 6.802 ms | 15.572 ms | 104 | 98.46% |
+| Pinned, CPUs 0–10 even | 2 | 6.781 ms | 9.507 ms | 55 | 99.19% |
+| Pinned, CPUs 12–22 even | 3 | 6.869 ms | 10.232 ms | 77 | 98.86% |
+| Faster recovery | 3 | 6.774 ms | 10.197 ms | 73 | 98.92% |
+| Pinned, CPUs 0–10 even | 5 | 6.798 ms | 12.554 ms | 80 | 98.81% |
+| Pinned, CPUs 0–10 even | 2 | 6.804 ms | 9.303 ms | 33 | 99.51% |
+
+With the selected placement, 20,082 of 20,250 frames (99.17%) met the
+target across three trials. Of 168 late frames, 106 overlapped the burst
+windows. The share under 10 ms fell below 99% during the five-burst trial.
+In earlier tests with a second service using several CPUs for seconds at
+a time, faster recovery reached 95.05%. An intermediate policy that kept
+the two-second hold reached 86.55% and 88.37% under heavier contention.
+These are shared-host observations. A quiet average cannot guarantee the
+deadline when other services are busy.
+
+All eleven tuning replays, including the loaded trials, processed every
+input and matched both hashes. The selected configuration matched all
+763 comparison frames and the preceding 1080p30 replay's outputs (360
+frames, 14.343 ms median). A forced switch exercised all four parallel
+threads with the full six-CPU mask and returned to the primary detector.
+
 ### Shared server load
 
 The December 15 evening tests found all 24 logical CPUs busy on phack.sh.
@@ -354,6 +415,7 @@ benchmark_attendance_vga() {
     local/head-evaluation/frames --width 640 --height 480 --fps 90 --motion "$@"
 }
 benchmark_attendance_vga --config local/test-sparse.toml --seconds 75
+benchmark_attendance_vga --config local/test-sparse.toml --seconds 75 --trace local/replay.csv
 benchmark_attendance_vga --config local/test-sparse.toml --seconds 24 --burst-ms 450
 benchmark_attendance_vga --config local/test-sparse.toml --jobs 1 --threads 4 5 6 --seconds 15
 
