@@ -241,6 +241,22 @@ input and matched both hashes. The selected configuration matched all
 frames, 14.343 ms median). A forced switch exercised all four parallel
 threads with the full six-CPU mask and returned to the primary detector.
 
+**Post-deployment verification.** Two more replays of the installed
+worker reached 98.31% and 98.43% under 10 ms. The pooled median was
+6.819 ms, p95 was 8.713 ms and p99 was 10.336 ms. All 13,500 frames
+were processed and the input and result hashes matched the trials.
+Only 24 of 220 late frames ran in parallel. Of the 196 late primary
+frames, the largest extra delay was in detection for 147, conversion
+and queueing for 45, delivery and decoding for three and the remaining
+ordered processing for one. These comparisons use typical stage times
+of 5.1, 0.3, 1.0 and 0.5 ms respectively.
+
+Of the 220 late frames, 64 overlapped the short CPU bursts described
+above. Another workload overlapped 80 of the first run's 114 misses.
+These are timing correlations. The server has no reserved cores. Across
+all five trials on the selected CPU placement the share under 10 ms was
+98.85%, with two trials above 99%. Treat the target as unmet.
+
 ### Shared server load
 
 The December 15 evening tests found all 24 logical CPUs busy on phack.sh.
